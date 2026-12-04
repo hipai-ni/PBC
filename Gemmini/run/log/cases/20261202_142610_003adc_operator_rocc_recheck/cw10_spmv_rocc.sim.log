@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw10_spmv
+MODE=gemmini_rocc
+SCALE=INT32 CSR SpMV (4x5, 8 nonzero entries)
+WORK_UNIT=product
+WORK_COUNT=8
+CYCLES=501
+INSTRET=120
+E2E_CYCLES=2944
+E2E_INSTRET=2335
+CYCLES_PER_WORK_X1000=62625
+E2E_CYCLES_PER_WORK_X1000=368000
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Exact CSR to dense INT8 GEMV with full INT32 output; kernel counts the fenced matmul
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

@@ -1,0 +1,16 @@
+case: cw36_matadd
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=N=3584,reps=64  grid=1  block=1024  active_sm=1/36
+  median_us=27.824  smem_hw_cycles=22624.0  ncu_cycles_max=
+  gflops=8.2438  gbps=98.9258  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS pure compute (grid=1, block=512, 64 reps, 42KB SMEM, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=N=16777216  grid=1152  block=256  active_sm=36/36
+  median_us=514.736  smem_hw_cycles=0.0  ncu_cycles_max=1195185.0
+  gflops=32.5938  gbps=391.1259  sass_tc=0  ncu_dram_pct=90.87
+  max_abs_err=0.0  notes=int4 vectorized grid-stride matadd; INT32 CUDA/HIP portable

@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "run_id": "20261203_105104_590afe_mla_decode",
+  "cli_args": [
+    "--case",
+    "ah34_mla_decode",
+    "--mode",
+    "scalar",
+    "--jobs",
+    "1",
+    "--no-publish",
+    "--tag",
+    "mla_decode"
+  ],
+  "git_commit": "ff720a6",
+  "gemmini_dirty": true,
+  "source_bundle_sha256": "87786969a71377bf6ed453ae01cd62eb00e489ffe5e51c2e8c54e33f00c8f41b",
+  "bundled_files_sha256": {
+    "manifest.json": "8a151f2786c2ba60abdfb2a0509fb1375be767bd57efbc5c8dc58ff29fab4cde",
+    "remote_runner.py": "8e3227f5ee01dc93584c26c3098afb7e09016dca4fff0ef12f9b9e29d23e614e",
+    "src/common/gemmini_bench.h": "3c097d36a64522207792bfc9e055032cc8d115d326f890d1ce07319d1513e2ce",
+    "src/cases/ah34_mla_decode_gemmini.c": "975dcf95f91dbc11277a7dd669fbe0867111d003b468a7c260f167fefb068c92",
+    "app_ref/app/aihot_fp32/ah34_mla_decode/ah34_mla_decode.c": "cbd7cc58f6af209c5fadd44ac399b30fd90b97d30052e09275d55f414e11fe39"
+  },
+  "remote_host": "s202",
+  "remote_rc": 0,
+  "fetch_verify_errors": [],
+  "original_source_bundle_sha256": "9146f5bddcb7fd7f6e22a6f954888b0d88219de50202cc0f02154a578f3e9164"
+}

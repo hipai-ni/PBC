@@ -1,0 +1,15 @@
+WARNING: Option 'experimental_downloader_config' is deprecated: Use --downloader_config instead
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 36 targets (1 packages loaded, 0 targets configured)
+Analyzing: 36 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 36 targets (1 packages loaded, 151 targets configured).
+[87 / 232] Compiling examples/run_coral/coral_host.c; 0s linux-sandbox ... (2 actions, 1 running)
+[156 / 232] Compiling examples/run_coral/l1_mlayer.c; 0s linux-sandbox ... (2 actions, 1 running)
+[213 / 232] [Prepa] ObjCopy examples/run_coral/cw20_MaxPool2D.bin ... (2 actions, 0 running)
+INFO: Found 36 targets...
+INFO: Elapsed time: 3.671s, Critical Path: 0.16s
+INFO: 137 processes: 81 action cache hit, 1 internal, 136 linux-sandbox.
+INFO: Build completed successfully, 137 total actions

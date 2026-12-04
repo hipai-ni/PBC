@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah13_gather
+MODE=rocket_scalar
+SCALE=32x32 FP32 gather from 64x32 table (1024 outputs)
+WORK_UNIT=item
+WORK_COUNT=1024
+CYCLES=7021
+INSTRET=5519
+E2E_CYCLES=7021
+E2E_INSTRET=5519
+CYCLES_PER_WORK_X1000=6856
+E2E_CYCLES_PER_WORK_X1000=6856
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/aihot_fp32/ah13_gather/ah13_gather.c on Rocket RV64GC FPU
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ai32_ah28_mla
+MODE=rocket_scalar
+SCALE=INT32 MLA S=2 D=4 Dc=2 H=1 shift=1
+WORK_UNIT=product
+WORK_COUNT=112
+CYCLES=3254
+INSTRET=1880
+E2E_CYCLES=3254
+E2E_INSTRET=1880
+CYCLES_PER_WORK_X1000=29053
+E2E_CYCLES_PER_WORK_X1000=29053
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Original INT32 fixture, five projections and two attention products
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

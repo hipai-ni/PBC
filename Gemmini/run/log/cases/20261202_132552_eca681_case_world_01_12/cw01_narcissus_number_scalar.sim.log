@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw01_narcissus_number
+MODE=rocket_scalar
+SCALE=INT32 Armstrong numbers (100..999, cap=8)
+WORK_UNIT=candidate
+WORK_COUNT=900
+CYCLES=14016
+INSTRET=7207
+E2E_CYCLES=14016
+E2E_INSTRET=7207
+CYCLES_PER_WORK_X1000=15573
+E2E_CYCLES_PER_WORK_X1000=15573
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/case_world/01_NarcissusNumber/cw01_NarcissusNumber.c on Rocket RV64GC
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

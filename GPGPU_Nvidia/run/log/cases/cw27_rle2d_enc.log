@@ -1,0 +1,16 @@
+case: cw27_rle2d_enc
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=B=256,H=2,W=6,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=107.984  smem_hw_cycles=187663.0  ncu_cycles_max=
+  gflops=1.8207  gbps=14.0726  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS pure compute (grid=1, block=256, 64 reps, 39KB SMEM, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=B=16384,H=16,W=32  grid=64  block=256  active_sm=36/36
+  median_us=459.824  smem_hw_cycles=0.0  ncu_cycles_max=1112331.0
+  gflops=18.2431  gbps=114.8818  sass_tc=0  ncu_dram_pct=26.34
+  max_abs_err=0.0  notes=thread-per-image batched 2D RLE encode (row width <= 32)

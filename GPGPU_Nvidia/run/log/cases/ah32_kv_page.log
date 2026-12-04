@@ -1,0 +1,16 @@
+case: ah32_kv_page
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=N=2048,reps=128  grid=1  block=512  active_sm=1/36
+  median_us=21.104  smem_hw_cycles=36480.0  ncu_cycles_max=
+  gflops=0.0  gbps=198.7445  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident __byte_perm(PRMT) + __popc(POPC) (clock64)
+
+[full | cuda_core | int32] PASS
+  shape=N=16777216  grid=1152  block=256  active_sm=36/36
+  median_us=747.68  smem_hw_cycles=0.0  ncu_cycles_max=1785264.0
+  gflops=0.0  gbps=359.0245  sass_tc=0  ncu_dram_pct=82.4
+  max_abs_err=0.0  notes=native __byte_perm(PRMT) + __popc(POPC) matching ah32_kv_page.c (INT32 CUDA Core)

@@ -1,0 +1,2679 @@
+{
+    "schema_version":  2,
+    "description":  "PBC 跨架构基准用例注册表（79 用例：l1 / aihot_fp32 / case_world，共享 C 参考与双 GPU 源码）",
+    "cases":  [
+                  {
+                      "id":  "l1_simple",
+                      "suite":  "l1",
+                      "ref_c_src":  "ref_c/l1/l1_simple.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/l1/l1_simple.cu",
+                      "hip_src":  "GPGPU_AMD/src/l1/l1_simple.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "onchip":  [
+                                                   "--tier",
+                                                   "custom"
+                                               ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "l1_compute",
+                      "suite":  "l1",
+                      "ref_c_src":  "ref_c/l1/l1_compute.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/l1/l1_compute.cu",
+                      "hip_src":  "GPGPU_AMD/src/l1/l1_compute.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "onchip":  [
+                                                   "--tier",
+                                                   "custom"
+                                               ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "l1_branch1",
+                      "suite":  "l1",
+                      "ref_c_src":  "ref_c/l1/l1_branch1.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/l1/l1_branch1.cu",
+                      "hip_src":  "GPGPU_AMD/src/l1/l1_branch1.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "onchip":  [
+                                                   "--tier",
+                                                   "custom"
+                                               ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "l1_branch2",
+                      "suite":  "l1",
+                      "ref_c_src":  "ref_c/l1/l1_branch2.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/l1/l1_branch2.cu",
+                      "hip_src":  "GPGPU_AMD/src/l1/l1_branch2.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cuda_core_batch"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "onchip":  [
+                                                   "--tier",
+                                                   "custom"
+                                               ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "l1_mlayer",
+                      "suite":  "l1",
+                      "ref_c_src":  "ref_c/l1/l1_mlayer.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/l1/l1_mlayer.cu",
+                      "hip_src":  "GPGPU_AMD/src/l1/l1_mlayer.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "MAC",
+                      "gpu_work_from":  "flops_div_2",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "onchip":  [
+                                                   "--tier",
+                                                   "custom"
+                                               ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "l1_branch3",
+                      "suite":  "l1",
+                      "ref_c_src":  "ref_c/l1/l1_branch3.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/l1/l1_branch3.cu",
+                      "hip_src":  "GPGPU_AMD/src/l1/l1_branch3.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cuda_core_batch"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "onchip":  [
+                                                   "--tier",
+                                                   "custom"
+                                               ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "l1_dep",
+                      "suite":  "l1",
+                      "ref_c_src":  "ref_c/l1/l1_dep.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/l1/l1_dep.cu",
+                      "hip_src":  "GPGPU_AMD/src/l1/l1_dep.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cuda_core_batch"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "onchip":  [
+                                                   "--tier",
+                                                   "custom"
+                                               ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "l1_indirect",
+                      "suite":  "l1",
+                      "ref_c_src":  "ref_c/l1/l1_indirect.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/l1/l1_indirect.cu",
+                      "hip_src":  "GPGPU_AMD/src/l1/l1_indirect.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "onchip":  [
+                                                   "--tier",
+                                                   "custom"
+                                               ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah01_ew_add",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah01_ew_add.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah01_ew_add.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah01_ew_add.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah02_scaling",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah02_scaling.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah02_scaling.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah02_scaling.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah03_ew_silu",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah03_ew_silu.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah03_ew_silu.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah03_ew_silu.hip",
+                      "nvcc_libs":  [
+                                        "-lm"
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah04_swiglu",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah04_swiglu.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah04_swiglu.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah04_swiglu.hip",
+                      "nvcc_libs":  [
+                                        "-lm"
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah05_reduce",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah05_reduce.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah05_reduce.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah05_reduce.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah06_argmax",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah06_argmax.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah06_argmax.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah06_argmax.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah07_cumsum",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah07_cumsum.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah07_cumsum.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah07_cumsum.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                },
+                      "ncu_aggregate":  "sum"
+                  },
+                  {
+                      "id":  "ah08_rmsnorm",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah08_rmsnorm.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah08_rmsnorm.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah08_rmsnorm.hip",
+                      "nvcc_libs":  [
+                                        "-lm"
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah09_rewards",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah09_rewards.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah09_rewards.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah09_rewards.hip",
+                      "nvcc_libs":  [
+                                        "-lm"
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah10_transpose",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah10_transpose.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah10_transpose.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah10_transpose.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah11_rope",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah11_rope.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah11_rope.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah11_rope.hip",
+                      "nvcc_libs":  [
+                                        "-lm"
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah12_causal_mask",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah12_causal_mask.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah12_causal_mask.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah12_causal_mask.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah13_gather",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah13_gather.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah13_gather.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah13_gather.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah14_index_add",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah14_index_add.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah14_index_add.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah14_index_add.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah15_gemv",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah15_gemv.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah15_gemv.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah15_gemv.hip",
+                      "nvcc_libs":  [
+                                        "-lcublas"
+                                    ],
+                      "denom_type":  "product",
+                      "work_unit":  "MAC",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cublas_fp32"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah16_gemm",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah16_gemm.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah16_gemm.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah16_gemm.hip",
+                      "nvcc_libs":  [
+                                        "-lcublas"
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "MAC",
+                      "gpu_work_from":  "flops_div_2",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cublas_fp32",
+                                    "cublas_tf32",
+                                    "cublas_fp16_tc"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah17_maxpool2d",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah17_maxpool2d.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah17_maxpool2d.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah17_maxpool2d.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah18_safety_softmax",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah18_safety_softmax.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah18_safety_softmax.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah18_safety_softmax.hip",
+                      "nvcc_libs":  [
+                                        "-lm"
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah19_online_softmax",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah19_online_softmax.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah19_online_softmax.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah19_online_softmax.hip",
+                      "nvcc_libs":  [
+                                        "-lm"
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah20_topk",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "",
+                      "ref_c_flags":  [
+
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah20_topk.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah20_topk.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah21_turboquant",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah21_turboquant.c",
+                      "ref_c_flags":  [
+                                          "-Dmain=aihot_orig_main"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah21_turboquant.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah21_turboquant.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah22_gaussian",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah22_gaussian.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah22_gaussian.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah22_gaussian.hip",
+                      "nvcc_libs":  [
+                                        "-lm"
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah23_convolution",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah23_convolution.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah23_convolution.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah23_convolution.hip",
+                      "nvcc_libs":  [
+                                        "-lcublas"
+                                    ],
+                      "denom_type":  "product",
+                      "work_unit":  "MAC",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cublas_fp32",
+                                    "cublas_fp16_tc"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                },
+                      "ncu_aggregate":  "sum"
+                  },
+                  {
+                      "id":  "ah24_bp",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah24_bp.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah24_bp.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah24_bp.hip",
+                      "nvcc_libs":  [
+                                        "-lcublas"
+                                    ],
+                      "denom_type":  "product",
+                      "work_unit":  "MAC",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cublas_fp32",
+                                    "cublas_fp16_tc"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                },
+                      "ncu_aggregate":  "sum"
+                  },
+                  {
+                      "id":  "ah25_flash_attn",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah25_flash_attn.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah25_flash_attn.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah25_flash_attn.hip",
+                      "nvcc_libs":  [
+                                        "-lcublas",
+                                        "-lm"
+                                    ],
+                      "denom_type":  "product",
+                      "work_unit":  "product",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cublas_fp32",
+                                    "cublas_fp16_tc"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                },
+                      "ncu_aggregate":  "sum"
+                  },
+                  {
+                      "id":  "ah26_kvcache_attn",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah26_kvcache_attn.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah26_kvcache_attn.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah26_kvcache_attn.hip",
+                      "nvcc_libs":  [
+                                        "-lcublas",
+                                        "-lm"
+                                    ],
+                      "denom_type":  "product",
+                      "work_unit":  "product",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cublas_fp32",
+                                    "cublas_fp16_tc"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                },
+                      "ncu_aggregate":  "sum"
+                  },
+                  {
+                      "id":  "ah27_mha_prefill",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "",
+                      "ref_c_flags":  [
+
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah27_mha_prefill.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah27_mha_prefill.hip",
+                      "nvcc_libs":  [
+                                        "-lcublas",
+                                        "-lm"
+                                    ],
+                      "denom_type":  "product",
+                      "work_unit":  "product",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cublas_fp32",
+                                    "cublas_fp16_tc"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                },
+                      "ncu_aggregate":  "sum"
+                  },
+                  {
+                      "id":  "ah28_mla",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah28_mla_prefill.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah28_mla.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah28_mla.hip",
+                      "nvcc_libs":  [
+                                        "-lcublas",
+                                        "-lm"
+                                    ],
+                      "denom_type":  "product",
+                      "work_unit":  "product",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cublas_fp32",
+                                    "cublas_fp16_tc"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                },
+                      "ncu_aggregate":  "sum"
+                  },
+                  {
+                      "id":  "ah29_mhc",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah29_mhc.c",
+                      "ref_c_flags":  [
+                                          "-Dmain=aihot_orig_main"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah29_mhc.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah29_mhc.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah30_engram",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah30_engram.c",
+                      "ref_c_flags":  [
+                                          "-Dmain=aihot_orig_main"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah30_engram.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah30_engram.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah31_block_scale",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah31_block_scale.c",
+                      "ref_c_flags":  [
+                                          "-Dmain=aihot_orig_main"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah31_block_scale.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah31_block_scale.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "input",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah32_kv_page",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "",
+                      "ref_c_flags":  [
+
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah32_kv_page.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah32_kv_page.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "output",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "ah33_mha_decode",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "",
+                      "ref_c_flags":  [
+
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah33_mha_decode.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah33_mha_decode.hip",
+                      "nvcc_libs":  [
+                                        "-lcublas",
+                                        "-lm"
+                                    ],
+                      "denom_type":  "product",
+                      "work_unit":  "product",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cublas_fp32",
+                                    "cublas_fp16_tc"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                },
+                      "ncu_aggregate":  "sum"
+                  },
+                  {
+                      "id":  "ah34_mla_decode",
+                      "suite":  "aihot_fp32",
+                      "ref_c_src":  "ref_c/aihot_fp32/ah34_mla_decode.c",
+                      "ref_c_flags":  [
+                                          "-DAIHOT_NO_MAIN"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/aihot_fp32/ah34_mla_decode.cu",
+                      "hip_src":  "GPGPU_AMD/src/aihot_fp32/ah34_mla_decode.hip",
+                      "nvcc_libs":  [
+                                        "-lcublas",
+                                        "-lm"
+                                    ],
+                      "denom_type":  "product",
+                      "work_unit":  "product",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core",
+                                    "cublas_fp32",
+                                    "cublas_fp16_tc"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ]
+                                },
+                      "ncu_aggregate":  "sum"
+                  },
+                  {
+                      "id":  "cw01_narcissus",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw01_NarcissusNumber.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw01_narcissus.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw01_narcissus.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "candidate",
+                      "work_unit":  "candidate",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw02_times_table",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw02_l1_times_table.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw02_times_table.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw02_times_table.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "item",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw03_relu",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw03_l1_relu.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw03_relu.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw03_relu.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "item",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw04_clip0_1",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw04_l1_clip0_1.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw04_clip0_1.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw04_clip0_1.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "item",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw05_topk",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw05_topk.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw05_topk.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw05_topk.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "item",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw06_bfs",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw06_BFS.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw06_bfs.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw06_bfs.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "node",
+                      "work_unit":  "node",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw07_dfs",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw07_DFS.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw07_dfs.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw07_dfs.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "node",
+                      "work_unit":  "node",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw08_binsearch",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw08_l1_BinSearch.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw08_binsearch.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw08_binsearch.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "query",
+                      "work_unit":  "query",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw09_cordic",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw09_CORDIC.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw09_cordic.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw09_cordic.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "angle",
+                      "work_unit":  "angle",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw10_spmv",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw10_SpMV.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw10_spmv.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw10_spmv.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "nnz",
+                      "work_unit":  "nnz",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw11_spmm",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw11_SpMM.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw11_spmm.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw11_spmm.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "MAC",
+                      "work_unit":  "MAC",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw12_stencil",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw12_Stencil.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw12_stencil.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw12_stencil.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "cell",
+                      "work_unit":  "cell",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw13_dgeev",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw13_dgeev.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw13_dgeev.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw13_dgeev.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "matrix",
+                      "work_unit":  "matrix",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw14_lin_interp",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw14_linear_interpolation.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw14_lin_interp.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw14_lin_interp.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "knot",
+                      "work_unit":  "knot",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw15_lagrange",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw15_lagrange_interpolation.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw15_lagrange.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw15_lagrange.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "factor",
+                      "work_unit":  "factor",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw16_lsq_linear",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw16_least_square_linear.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw16_lsq_linear.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw16_lsq_linear.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "pair",
+                      "work_unit":  "pair",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw17_solve3",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw17_solve3.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw17_solve3.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw17_solve3.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "system",
+                      "work_unit":  "system",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw18_warp_affine",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw18_warpAffine.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw18_warp_affine.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw18_warp_affine.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "pixel",
+                      "work_unit":  "pixel",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw19_maxpool1d",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw19_MaxPool.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw19_maxpool1d.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw19_maxpool1d.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "window",
+                      "work_unit":  "window",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw20_maxpool2d",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw20_MaxPool2D.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw20_maxpool2d.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw20_maxpool2d.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "window",
+                      "work_unit":  "window",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw21_l2dist",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw21_L2Distance.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw21_l2dist.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw21_l2dist.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "pair",
+                      "work_unit":  "pair",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw23_search_topk",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw23_SearchTopK.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw23_search_topk.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw23_search_topk.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "candidate",
+                      "work_unit":  "candidate",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw24_batchnorm",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw24_BatchNorm.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw24_batchnorm.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw24_batchnorm.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "item",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw25_rle_enc",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw25_rleEncode.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw25_rle_enc.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw25_rle_enc.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "item",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw26_rle_dec",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/26_rleDecode.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw26_rle_dec.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw26_rle_dec.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "out_item",
+                      "work_unit":  "out_item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw27_rle2d_enc",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/27_rle2DEncode.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw27_rle2d_enc.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw27_rle2d_enc.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "pixel",
+                      "work_unit":  "pixel",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw28_rs_enc",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw28_ReedSolomon_encode.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw28_rs_enc.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw28_rs_enc.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "symbol",
+                      "work_unit":  "symbol",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw29_rs_dec",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/29_ReedSolomon_decode.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw29_rs_dec.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw29_rs_dec.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "symbol",
+                      "work_unit":  "symbol",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw30_fir",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw30_fir_lowpass.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw30_fir.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw30_fir.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "sample",
+                      "work_unit":  "sample",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw31_kalman",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw31_kalman_filter.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw31_kalman.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw31_kalman.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "sample",
+                      "work_unit":  "sample",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw32_huff_enc",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/32_Huffman_encode.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw32_huff_enc.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw32_huff_enc.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "symbol",
+                      "work_unit":  "symbol",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw33_huff_dec",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/33_Huffman_decode.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw33_huff_dec.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw33_huff_dec.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "symbol",
+                      "work_unit":  "symbol",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw34_pkt_proc",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw34_packet_proc.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw34_pkt_proc.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw34_pkt_proc.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "packet",
+                      "work_unit":  "packet",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw35_bpc",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw35_bitplane_compression.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw35_bpc.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw35_bpc.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "word",
+                      "work_unit":  "word",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw36_matadd",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw36_matadd.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw36_matadd.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw36_matadd.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "item",
+                      "work_unit":  "item",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw37_knn",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw37_NearestNeigh.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw37_knn.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw37_knn.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "point",
+                      "work_unit":  "point",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  },
+                  {
+                      "id":  "cw38_gauss_elim",
+                      "suite":  "case_world",
+                      "ref_c_src":  "ref_c/case_world/cw38_gaussian_elim.c",
+                      "ref_c_flags":  [
+                                          "-DL1_REFERENCE_ONLY"
+                                      ],
+                      "cu_src":  "GPGPU_Nvidia/src/case_world/cw38_gauss_elim.cu",
+                      "hip_src":  "GPGPU_AMD/src/case_world/cw38_gauss_elim.hip",
+                      "nvcc_libs":  [
+
+                                    ],
+                      "denom_type":  "system",
+                      "work_unit":  "system",
+                      "gpu_work_from":  "denom",
+                      "impls":  [
+                                    "cuda_core"
+                                ],
+                      "tiers":  {
+                                    "sm1":  [
+                                                "--tier",
+                                                "sm1"
+                                            ],
+                                    "full":  [
+                                                 "--tier",
+                                                 "full"
+                                             ],
+                                    "smem":  [
+                                                 "--tier",
+                                                 "smem"
+                                             ]
+                                }
+                  }
+              ]
+}

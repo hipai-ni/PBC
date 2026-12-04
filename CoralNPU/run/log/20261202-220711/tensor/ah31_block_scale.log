@@ -1,0 +1,7 @@
+
+        SystemC 2.3.4-Accellera --- redacted redacted
+        Copyright (c) 1996-2022 by all Contributors,
+        ALL RIGHTS RESERVED
+cycle dut 230
+PASS ah31_block_scale
+SIM_EXIT 0

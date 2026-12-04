@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw35_bitplane_compression
+MODE=rocket_scalar
+SCALE=4 int32 words, 4 DBX planes
+WORK_UNIT=plane
+WORK_COUNT=4
+CYCLES=466
+INSTRET=247
+E2E_CYCLES=466
+E2E_INSTRET=247
+CYCLES_PER_WORK_X1000=116500
+E2E_CYCLES_PER_WORK_X1000=116500
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=direct bpc_dbx_planes call; exact delta, packing and adjacent-plane XOR output
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

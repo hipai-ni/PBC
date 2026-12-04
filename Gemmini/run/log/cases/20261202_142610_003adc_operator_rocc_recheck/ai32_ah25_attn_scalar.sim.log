@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ai32_ah25_attn
+MODE=rocket_scalar
+SCALE=N=8 D=4 INT32 Attention Lite U/T with diagnostic partials
+WORK_UNIT=MAC
+WORK_COUNT=96
+CYCLES=2302
+INSTRET=1116
+E2E_CYCLES=2302
+E2E_INSTRET=1116
+CYCLES_PER_WORK_X1000=23979
+E2E_CYCLES_PER_WORK_X1000=23979
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=current restricted-C U and T entries; exact scores, windows and output
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

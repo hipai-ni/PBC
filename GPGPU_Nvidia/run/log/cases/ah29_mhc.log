@@ -1,0 +1,16 @@
+case: ah29_mhc
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=B=16,D=128,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=810.32  smem_hw_cycles=2261907.0  ncu_cycles_max=
+  gflops=0.0  gbps=2.6083  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident INT32 Sinkhorn(20) + 2-stream mix (clock64)
+
+[full | cuda_core | int32] PASS
+  shape=B=32768,D=256  grid=1152  block=256  active_sm=36/36
+  median_us=2157.184  smem_hw_cycles=0.0  ncu_cycles_max=6035659.0
+  gflops=0.0  gbps=62.462  sass_tc=0  ncu_dram_pct=11.84
+  max_abs_err=0.0  notes=batched INT32 Sinkhorn(20) + 2-stream mix matching ah29_mhc.c (INT32 CUDA Core)

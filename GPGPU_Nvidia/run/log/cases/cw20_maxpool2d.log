@@ -1,0 +1,16 @@
+case: cw20_maxpool2d
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=H=64,W=64,K=2,S=2,reps=128  grid=1  block=512  active_sm=1/36
+  median_us=19.216  smem_hw_cycles=34041.0  ncu_cycles_max=
+  gflops=20.4629  gbps=136.4196  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident 2D INT32 MaxPool2D (+1 pad, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=H=4096,W=4096,K=2,S=2,Out=2048x2048  grid=1152  block=256  active_sm=36/36
+  median_us=207.36  smem_hw_cycles=0.0  ncu_cycles_max=449435.0
+  gflops=60.6815  gbps=404.5432  sass_tc=0  ncu_dram_pct=93.48
+  max_abs_err=0.0  notes=2D signed INT32 MaxPool2D; 1 thread per output window

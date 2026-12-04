@@ -1,0 +1,68 @@
+{
+  "run_id": "20261203_163246_8c78bf_normalized_supplement",
+  "build_only": false,
+  "case_source_commit": "9280d2e",
+  "records": [
+    {
+      "case_id": "ah24_bp_m32",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 65536,
+      "work_unit": "MAC",
+      "cycles": 2519,
+      "e2e_cycles": 44950,
+      "sim_log": "ah24_bp_m32_rocc.sim.log",
+      "log_sha256": "1fa654943445e90d6797c0b1759eb97e9df3c8d58baa71f6843ceda3195b4210",
+      "sim_wall_s": 778.66,
+      "cflags": [
+        "-DBP_DIM=32"
+      ]
+    },
+    {
+      "case_id": "ah15_gemv_onchip",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 8192,
+      "work_unit": "MAC",
+      "cycles": 620,
+      "e2e_cycles": 21949,
+      "sim_log": "ah15_gemv_onchip_rocc.sim.log",
+      "log_sha256": "17d2435154cb10498c91e0e90462792b66e8762345edbfe4531f1a4a9393a617",
+      "sim_wall_s": 732.7,
+      "cflags": []
+    },
+    {
+      "case_id": "ah23_conv_full_64",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 294912,
+      "work_unit": "MAC",
+      "cycles": 3525,
+      "e2e_cycles": 209998,
+      "sim_log": "ah23_conv_full_64_rocc.sim.log",
+      "log_sha256": "034346aec9c49f7c7a9ec156cc63b636e001c13b5f8670c5e30a40af3bf8482f",
+      "sim_wall_s": 1499.19,
+      "cflags": [
+        "-DCONV_OC=64"
+      ]
+    },
+    {
+      "case_id": "ah23_conv_full_128",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 2359296,
+      "work_unit": "MAC",
+      "cycles": 13077,
+      "e2e_cycles": 803290,
+      "sim_log": "ah23_conv_full_128_rocc.sim.log",
+      "log_sha256": "ec3aae9a8778a7a0365a1030b22dd9cdd9a4eb03ce6ac44a7622e9748e04bea5",
+      "sim_wall_s": 4895.68,
+      "cflags": [
+        "-DCONV_OC=128"
+      ]
+    }
+  ],
+  "source_bundle_sha256": "a7f3b0e93326982fa24e906c9949e3427e3e2b45885f06ad75619b2c91975c47",
+  "simulator_config": "GemminiRocketConfig",
+  "sim_bin_sha256": "719bd95a3f47fe779cb94a5041def849e932753910a1c1c6c607d7ad69e36d3d"
+}

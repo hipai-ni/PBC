@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah15_gemv
+MODE=rocket_scalar
+SCALE=16x16 FP32/INT8-scaled GEMV (256 MAC)
+WORK_UNIT=MAC
+WORK_COUNT=256
+CYCLES=3141
+INSTRET=1934
+E2E_CYCLES=3141
+E2E_INSTRET=1934
+CYCLES_PER_WORK_X1000=12269
+E2E_CYCLES_PER_WORK_X1000=12269
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/aihot_fp32/ah15_gemv/ah15_gemv.c on Rocket RV64GC FPU
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

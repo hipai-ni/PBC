@@ -1,0 +1,24 @@
+MATRIX_CALL launch=1 cycles=2998 mac=262144
+MATRIX_CALL launch=2 cycles=3278 mac=262144
+MATRIX_CALL launch=3 cycles=3977 mac=262144
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah16_gemm_full_64
+MODE=gemmini_rocc
+SCALE=64 cubed INT8 x INT8 -> INT32 GEMM, 3 calls
+WORK_UNIT=MAC
+WORK_COUNT=786432
+CYCLES=10253
+INSTRET=309
+E2E_CYCLES=10253
+E2E_INSTRET=309
+CYCLES_PER_WORK_X1000=13
+E2E_CYCLES_PER_WORK_X1000=13
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Benchmark API entry to fence return, summed across independent launches. Prepared INT8 inputs and exact INT32 output checks are outside timing. Full-width INT32 result, identity scaling, no addend, WS tiling.
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

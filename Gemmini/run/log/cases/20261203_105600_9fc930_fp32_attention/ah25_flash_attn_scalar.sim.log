@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah25_flash_attn
+MODE=rocket_scalar
+SCALE=B1/H2/S16/Dh16 FP32 FlashAttention (noncausal)
+WORK_UNIT=MAC
+WORK_COUNT=16384
+CYCLES=319810
+INSTRET=199664
+E2E_CYCLES=319810
+E2E_INSTRET=199664
+CYCLES_PER_WORK_X1000=19519
+E2E_CYCLES_PER_WORK_X1000=19519
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source FP32 online Softmax; original fixture timed, additional nonconstant V and independent full-matrix reference untimed
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

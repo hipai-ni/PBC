@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=l1_indirect
+MODE=rocket_scalar
+SCALE=N=32 signed indices (28 valid updates) histogram
+WORK_UNIT=item
+WORK_COUNT=32
+CYCLES=678
+INSTRET=527
+E2E_CYCLES=678
+E2E_INSTRET=527
+CYCLES_PER_WORK_X1000=21187
+E2E_CYCLES_PER_WORK_X1000=21187
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/l1/8_indirect/l1_indirect.c on Rocket RV64GC
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

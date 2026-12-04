@@ -1,0 +1,16 @@
+case: cw17_solve3
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=Batch=512,3x3,reps=64  grid=1  block=512  active_sm=1/36
+  median_us=52.224  smem_hw_cycles=126310.0  ncu_cycles_max=
+  gflops=37.6471  gbps=40.1569  sass_tc=0  ncu_dram_pct=
+  max_abs_err=2.384186E-07  notes=smem-resident 3x3 Gauss-Jordan solver (transposed 32 KB SMEM, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=Batch=65536,3x3  grid=256  block=256  active_sm=36/36
+  median_us=15.04  smem_hw_cycles=0.0  ncu_cycles_max=33536.0
+  gflops=261.4468  gbps=278.8766  sass_tc=0  ncu_dram_pct=54.47
+  max_abs_err=2.980232E-08  notes=Batched 3x3 Gauss-Jordan solver with partial pivoting FP32

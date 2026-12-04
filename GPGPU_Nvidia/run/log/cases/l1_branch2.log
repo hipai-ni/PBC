@@ -1,0 +1,28 @@
+case: l1_branch2
+suite: l1
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | uint32] PASS
+  shape=N=2048,out=2816,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=345.84  smem_hw_cycles=910830.0  ncu_cycles_max=
+  gflops=0.379  gbps=3.6005  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS single-seq chunked scan RLE (1 block, 64 reps, clock64)
+
+[full | cuda_core | uint32] PASS
+  shape=N=4194304,out=5767168  grid=1  block=256  active_sm=1/36
+  median_us=20977.9043  smem_hw_cycles=0.0  ncu_cycles_max=57923040.0
+  gflops=0.1999  gbps=1.8994  sass_tc=0  ncu_dram_pct=0.3
+  max_abs_err=0.0  notes=single-sequence 256-thread block-parallel chunked scan RLE (latency mode; exact tail zero)
+
+[smem | cuda_core_batch | uint32] PASS
+  shape=B=256,L=16,reps=64  grid=1  block=1024  active_sm=1/36
+  median_us=60.512  smem_hw_cycles=98592.0  ncu_cycles_max=
+  gflops=4.3321  gbps=38.312  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS 256-seq transposed batch RLE (1 block, 64 reps, clock64)
+
+[full | cuda_core_batch | uint32] PASS
+  shape=B=65536,L=256  grid=1152  block=256  active_sm=36/36
+  median_us=561.696  smem_hw_cycles=0.0  ncu_cycles_max=1304756.0
+  gflops=29.8689  gbps=282.529  sass_tc=0  ncu_dram_pct=65.84
+  max_abs_err=0.0  notes=batch-parallel independent RLE sequences, 1 thread/seq (throughput mode; exact tail zero)

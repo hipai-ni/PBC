@@ -1,0 +1,24 @@
+case: ah16_gemm
+suite: aihot_fp32
+device: AMD Radeon RX 9060 XT (RDNA 4 / gfx1200)
+toolchain: ROCm 7.14.0 (gfx1200), hipBLAS/rocBLAS
+
+[smem | hip_core | fp32] PASS
+  work=2097152.0 MAC  grid=1  block=512  active_cu=2/32
+  elapsed_ms=0.0  cycles_per_work=0.27521371841430664  cycles_source=smem-clk64
+  evidence=ISA_WMMA=0; prop=2740MHz  max_abs_err=0.0
+
+[full | hip_core | fp32] PASS
+  work=8589934592.0 MAC  grid=1024  block=256  active_cu=32/32
+  elapsed_ms=3.8068999  cycles_per_work=0.001373645334970206  cycles_source=hw-sclk
+  evidence=ISA_WMMA=0; live=3100MHz; BW=13GB/s; 4.51TF/s  max_abs_err=0.0
+
+[full | hipblas_fp32 | fp32] PASS
+  work=8589934592.0 MAC  grid=lib_managed  block=lib_managed  active_cu=32/32
+  elapsed_ms=2.2003701  cycles_per_work=0.0007786920119542629  cycles_source=hw-sclk
+  evidence=ISA_WMMA=lib_external; live=3040MHz; BW=23GB/s; 7.81TF/s  max_abs_err=0.0
+
+[full | hipblas_fp16_wmma | fp16_in_fp32_acc_tc] PASS
+  work=8589934592.0 MAC  grid=lib_managed  block=lib_managed  active_cu=32/32
+  elapsed_ms=0.2882  cycles_per_work=9.30448714643717E-05  cycles_source=hw-sclk
+  evidence=ISA_WMMA=lib_external; live=2773MHz; BW=116GB/s; 59.61TF/s  max_abs_err=0.0

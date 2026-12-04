@@ -1,0 +1,735 @@
+# SASS Static Audit (nvidia_geforce_rtx_5060_ti_20261202)
+
+## l1_simple (l1_simple.exe)
+total=656 fp32=0 int32=334 sfu=6 tc=0 err=none
+
+  - _Z21l1_simple_smem_kernelPKiPiijiPy: total=416 fp32=0 int32=215 sfu=4 tc=0
+
+  - _Z21l1_simple_vec4_kernelPK4int4PS_ijPj: total=128 fp32=0 int32=67 sfu=1 tc=0
+
+  - _Z23l1_simple_scalar_kernelPKiPiijPj: total=112 fp32=0 int32=52 sfu=1 tc=0
+
+
+## l1_compute (l1_compute.exe)
+total=704 fp32=0 int32=298 sfu=6 tc=0 err=none
+
+  - _ZN42_GLOBAL__N__d0f3bc34_13_l1_compute_cu_main22l1_compute_smem_kernelEPKjPjiiiPy: total=440 fp32=0 int32=187 sfu=4 tc=0
+
+  - _ZN42_GLOBAL__N__d0f3bc34_13_l1_compute_cu_main22l1_compute_vec4_kernelEPK5uint4PS0_iPj: total=128 fp32=0 int32=47 sfu=1 tc=0
+
+  - _ZN42_GLOBAL__N__d0f3bc34_13_l1_compute_cu_main24l1_compute_scalar_kernelEPKjPjiiS2_: total=136 fp32=0 int32=64 sfu=1 tc=0
+
+
+## l1_branch1 (l1_branch1.exe)
+total=960 fp32=0 int32=462 sfu=6 tc=0 err=none
+
+  - _ZN42_GLOBAL__N__36008300_13_l1_branch1_cu_main22l1_branch1_smem_kernelEPKjPjijjjiPy: total=664 fp32=0 int32=318 sfu=4 tc=0
+
+  - _ZN42_GLOBAL__N__36008300_13_l1_branch1_cu_main22l1_branch1_vec4_kernelEPK5uint4PS0_ijjjPj: total=168 fp32=0 int32=87 sfu=1 tc=0
+
+  - _ZN42_GLOBAL__N__36008300_13_l1_branch1_cu_main24l1_branch1_scalar_kernelEPKjPjijjjS2_: total=128 fp32=0 int32=57 sfu=1 tc=0
+
+
+## l1_branch2 (l1_branch2.exe)
+total=2704 fp32=0 int32=1142 sfu=6 tc=0 err=none
+
+  - _ZN42_GLOBAL__N__24b52cee_13_l1_branch2_cu_main28l1_branch2_batch_smem_kernelEPKjPjPiiiiPy: total=1544 fp32=0 int32=686 sfu=4 tc=0
+
+  - _ZN42_GLOBAL__N__24b52cee_13_l1_branch2_cu_main29l1_branch2_single_smem_kernelEPKjPjPiiiPy: total=504 fp32=0 int32=205 sfu=2 tc=0
+
+  - _ZN42_GLOBAL__N__24b52cee_13_l1_branch2_cu_main23l1_branch2_batch_kernelEPKjPjPiiiS2_: total=320 fp32=0 int32=145 sfu=0 tc=0
+
+  - _ZN42_GLOBAL__N__24b52cee_13_l1_branch2_cu_main24l1_branch2_single_kernelEPKjPjPiiS2_: total=336 fp32=0 int32=106 sfu=0 tc=0
+
+
+## l1_mlayer (l1_mlayer.exe)
+total=2864 fp32=0 int32=1914 sfu=2 tc=0 err=none
+
+  - _ZN41_GLOBAL__N__b2657a1d_12_l1_mlayer_cu_main21l1_mlayer_smem_kernelILi512EEEvPKjS2_PjPy: total=184 fp32=0 int32=81 sfu=0 tc=0
+
+  - _ZN41_GLOBAL__N__b2657a1d_12_l1_mlayer_cu_main21l1_mlayer_smem_kernelILi1024EEEvPKjS2_PjPy: total=136 fp32=0 int32=49 sfu=0 tc=0
+
+  - _ZN41_GLOBAL__N__b2657a1d_12_l1_mlayer_cu_main21l1_mlayer_smem_kernelILi256EEEvPKjS2_PjPy: total=280 fp32=0 int32=160 sfu=0 tc=0
+
+  - _ZN41_GLOBAL__N__b2657a1d_12_l1_mlayer_cu_main21l1_mlayer_smem_kernelILi128EEEvPKjS2_PjPy: total=408 fp32=0 int32=288 sfu=0 tc=0
+
+  - _ZN41_GLOBAL__N__b2657a1d_12_l1_mlayer_cu_main21l1_mlayer_smem_kernelILi64EEEvPKjS2_PjPy: total=664 fp32=0 int32=544 sfu=0 tc=0
+
+  - _ZN41_GLOBAL__N__b2657a1d_12_l1_mlayer_cu_main22l1_mlayer_tiled_kernelEPKjS1_PjiiiS2_: total=1192 fp32=0 int32=792 sfu=2 tc=0
+
+
+## l1_branch3 (l1_branch3.exe)
+total=1016 fp32=2 int32=413 sfu=1 tc=0 err=none
+
+  - _ZN42_GLOBAL__N__9c094b8b_13_l1_branch3_cu_main22l1_branch3_smem_kernelEPKiPiS2_Py: total=616 fp32=2 int32=283 sfu=1 tc=0
+
+  - _ZN42_GLOBAL__N__9c094b8b_13_l1_branch3_cu_main23l1_branch3_batch_kernelEPKiPiS2_iiPj: total=128 fp32=0 int32=43 sfu=0 tc=0
+
+  - _ZN42_GLOBAL__N__9c094b8b_13_l1_branch3_cu_main24l1_branch3_single_kernelEPKiPiS2_iPj: total=272 fp32=0 int32=87 sfu=0 tc=0
+
+
+## l1_dep (l1_dep.exe)
+total=904 fp32=0 int32=452 sfu=2 tc=0 err=none
+
+  - _ZN37_GLOBAL__N__fd5faccd_9_l1_dep_cu_main18l1_dep_smem_kernelEPjS0_jjPy: total=432 fp32=0 int32=201 sfu=2 tc=0
+
+  - _ZN37_GLOBAL__N__fd5faccd_9_l1_dep_cu_main19l1_dep_batch_kernelEPjiijjS0_: total=304 fp32=0 int32=168 sfu=0 tc=0
+
+  - _ZN37_GLOBAL__N__fd5faccd_9_l1_dep_cu_main20l1_dep_single_kernelEPjijjS0_: total=168 fp32=0 int32=83 sfu=0 tc=0
+
+
+## l1_indirect (l1_indirect.exe)
+total=1024 fp32=7 int32=412 sfu=3 tc=0 err=none
+
+  - _ZN43_GLOBAL__N__53349c44_14_l1_indirect_cu_main23l1_indirect_smem_kernelEPKiPjS2_Py: total=944 fp32=7 int32=393 sfu=3 tc=0
+
+  - _ZN43_GLOBAL__N__53349c44_14_l1_indirect_cu_main18l1_indirect_kernelEPKiPjiS2_: total=80 fp32=0 int32=19 sfu=0 tc=0
+
+
+## ah01_ew_add (ah01_ew_add.exe)
+total=744 fp32=95 int32=304 sfu=6 tc=0 err=none
+
+  - _ZN43_GLOBAL__N__49a8c8af_14_ah01_ew_add_cu_main23ew_add_fp32_smem_kernelEPKfS1_PfiiPy: total=520 fp32=70 int32=206 sfu=4 tc=0
+
+  - _ZN43_GLOBAL__N__49a8c8af_14_ah01_ew_add_cu_main18ew_add_fp32_kernelEPKfS1_PfiPj: total=224 fp32=25 int32=98 sfu=2 tc=0
+
+
+## ah02_scaling (ah02_scaling.exe)
+total=632 fp32=61 int32=267 sfu=6 tc=0 err=none
+
+  - _ZN44_GLOBAL__N__9d37dbae_15_ah02_scaling_cu_main24scaling_fp32_smem_kernelEPKfPfifiPy: total=424 fp32=36 int32=179 sfu=4 tc=0
+
+  - _ZN44_GLOBAL__N__9d37dbae_15_ah02_scaling_cu_main19scaling_fp32_kernelEPKfPfifPj: total=208 fp32=25 int32=88 sfu=2 tc=0
+
+
+## ah03_ew_silu (ah03_ew_silu.exe)
+total=720 fp32=235 int32=192 sfu=52 tc=0 err=none
+
+  - _ZN44_GLOBAL__N__5c0f140f_15_ah03_ew_silu_cu_main24ew_silu_fp32_smem_kernelEPKfPfiiPy: total=592 fp32=190 int32=172 sfu=42 tc=0
+
+  - _ZN44_GLOBAL__N__5c0f140f_15_ah03_ew_silu_cu_main19ew_silu_fp32_kernelEPKfPfiPj: total=128 fp32=45 int32=20 sfu=10 tc=0
+
+
+## ah04_swiglu (ah04_swiglu.exe)
+total=808 fp32=259 int32=217 sfu=52 tc=0 err=none
+
+  - _ZN43_GLOBAL__N__221a5758_14_ah04_swiglu_cu_main23swiglu_fp32_smem_kernelEPKfS1_PfiiPy: total=672 fp32=209 int32=194 sfu=42 tc=0
+
+  - _ZN43_GLOBAL__N__221a5758_14_ah04_swiglu_cu_main18swiglu_fp32_kernelEPKfS1_PfiPj: total=136 fp32=50 int32=23 sfu=10 tc=0
+
+
+## ah05_reduce (ah05_reduce.exe)
+total=768 fp32=211 int32=198 sfu=1 tc=0 err=none
+
+  - _ZN43_GLOBAL__N__37f1a893_14_ah05_reduce_cu_main23reduce_fp32_smem_kernelEPKfPfiiiPy: total=520 fp32=168 int32=111 sfu=0 tc=0
+
+  - _ZN43_GLOBAL__N__37f1a893_14_ah05_reduce_cu_main18reduce_fp32_kernelEPKfPfiiPj: total=248 fp32=43 int32=87 sfu=1 tc=0
+
+
+## ah06_argmax (ah06_argmax.exe)
+total=744 fp32=99 int32=207 sfu=0 tc=0 err=none
+
+  - _ZN43_GLOBAL__N__4bfece5d_14_ah06_argmax_cu_main23argmax_fp32_smem_kernelEPKfPiiiiPy: total=488 fp32=69 int32=133 sfu=0 tc=0
+
+  - _ZN43_GLOBAL__N__4bfece5d_14_ah06_argmax_cu_main18argmax_fp32_kernelEPKfPiiiPj: total=256 fp32=30 int32=74 sfu=0 tc=0
+
+
+## ah07_cumsum (ah07_cumsum.exe)
+total=728 fp32=113 int32=207 sfu=0 tc=0 err=none
+
+  - _ZN43_GLOBAL__N__c1489a48_14_ah07_cumsum_cu_main18cumsum_smem_kernelEPKfPfiPy: total=184 fp32=39 int32=45 sfu=0 tc=0
+
+  - _ZN43_GLOBAL__N__c1489a48_14_ah07_cumsum_cu_main25cumsum_add_offsets_kernelEPfPKfiPj: total=104 fp32=8 int32=25 sfu=0 tc=0
+
+  - _ZN43_GLOBAL__N__c1489a48_14_ah07_cumsum_cu_main24cumsum_block_scan_kernelEPKfPfS2_iPj: total=208 fp32=32 int32=64 sfu=0 tc=0
+
+  - _ZN43_GLOBAL__N__c1489a48_14_ah07_cumsum_cu_main26cumsum_single_block_kernelEPKfPfiPj: total=232 fp32=34 int32=73 sfu=0 tc=0
+
+
+## ah08_rmsnorm (ah08_rmsnorm.exe)
+total=1000 fp32=207 int32=352 sfu=14 tc=0 err=none
+
+  - _ZN44_GLOBAL__N__e5f5dde6_15_ah08_rmsnorm_cu_main19rmsnorm_smem_kernelEPKfS1_PffiPy: total=368 fp32=45 int32=144 sfu=3 tc=0
+
+  - _ZN44_GLOBAL__N__e5f5dde6_15_ah08_rmsnorm_cu_main19rmsnorm_fp32_kernelEPKfS1_PfiifPj: total=632 fp32=162 int32=208 sfu=11 tc=0
+
+
+## ah09_rewards (ah09_rewards.exe)
+total=1168 fp32=324 int32=339 sfu=15 tc=0 err=none
+
+  - _ZN44_GLOBAL__N__57a41e49_15_ah09_rewards_cu_main19rewards_smem_kernelEPKfPffiPy: total=360 fp32=85 int32=105 sfu=3 tc=0
+
+  - _ZN44_GLOBAL__N__57a41e49_15_ah09_rewards_cu_main19rewards_fp32_kernelEPKfPfiifPj: total=808 fp32=239 int32=234 sfu=12 tc=0
+
+
+## ah10_transpose (ah10_transpose.exe)
+total=464 fp32=7 int32=269 sfu=2 tc=0 err=none
+
+  - _ZN46_GLOBAL__N__d0a8b089_17_ah10_transpose_cu_main21transpose_smem_kernelEPKfPfiPy: total=304 fp32=7 int32=180 sfu=1 tc=0
+
+  - _ZN46_GLOBAL__N__d0a8b089_17_ah10_transpose_cu_main21transpose_fp32_kernelEPKfPfiiPj: total=160 fp32=0 int32=89 sfu=1 tc=0
+
+
+## ah11_rope (ah11_rope.exe)
+total=592 fp32=80 int32=225 sfu=2 tc=0 err=none
+
+  - _ZN41_GLOBAL__N__2b242a95_12_ah11_rope_cu_main16rope_smem_kernelEPKfS1_S1_PfiPy: total=440 fp32=60 int32=168 sfu=1 tc=0
+
+  - _ZN41_GLOBAL__N__2b242a95_12_ah11_rope_cu_main16rope_fp32_kernelEPKfS1_S1_PfiPj: total=152 fp32=20 int32=57 sfu=1 tc=0
+
+
+## ah12_causal_mask (ah12_causal_mask.exe)
+total=168 fp32=1 int32=56 sfu=0 tc=0 err=none
+
+  - _ZN48_GLOBAL__N__cce43d16_19_ah12_causal_mask_cu_main23causal_mask_smem_kernelEPfiPy: total=104 fp32=1 int32=42 sfu=0 tc=0
+
+  - _ZN48_GLOBAL__N__cce43d16_19_ah12_causal_mask_cu_main18causal_mask_kernelEPfiPj: total=64 fp32=0 int32=14 sfu=0 tc=0
+
+
+## ah13_gather (ah13_gather.exe)
+total=576 fp32=7 int32=289 sfu=4 tc=0 err=none
+
+  - _ZN43_GLOBAL__N__bce43076_14_ah13_gather_cu_main23gather_fp32_smem_kernelEPKfPKiPfiPy: total=400 fp32=7 int32=210 sfu=3 tc=0
+
+  - _ZN43_GLOBAL__N__bce43076_14_ah13_gather_cu_main18gather_fp32_kernelEPKfPKiPfiiPj: total=176 fp32=0 int32=79 sfu=1 tc=0
+
+
+## ah14_index_add (ah14_index_add.exe)
+total=248 fp32=8 int32=64 sfu=0 tc=0 err=none
+
+  - _ZN46_GLOBAL__N__afcac8b1_17_ah14_index_add_cu_main26index_add_fp32_smem_kernelEPfPKiPKfiPy: total=184 fp32=8 int32=46 sfu=0 tc=0
+
+  - _ZN46_GLOBAL__N__afcac8b1_17_ah14_index_add_cu_main21index_add_fp32_kernelEPfPKiPKfiiPj: total=64 fp32=0 int32=18 sfu=0 tc=0
+
+
+## ah15_gemv (ah15_gemv.exe)
+total=1016 fp32=232 int32=239 sfu=0 tc=0 err=none
+
+  - _ZN41_GLOBAL__N__386940d4_12_ah15_gemv_cu_main21gemv_fp32_smem_kernelEPKfS1_PfiPy: total=496 fp32=108 int32=113 sfu=0 tc=0
+
+  - _ZN41_GLOBAL__N__386940d4_12_ah15_gemv_cu_main16gemv_fp32_kernelEPKfS1_PfiiPj: total=520 fp32=124 int32=126 sfu=0 tc=0
+
+
+## ah16_gemm (ah16_gemm.exe)
+total=1080 fp32=320 int32=285 sfu=1 tc=0 err=none
+
+  - _ZN41_GLOBAL__N__86fcac8f_12_ah16_gemm_cu_main21gemm_fp32_smem_kernelEPKfS1_PfiPy: total=256 fp32=64 int32=37 sfu=0 tc=0
+
+  - _ZN41_GLOBAL__N__86fcac8f_12_ah16_gemm_cu_main20float_to_half_kernelEPKfP6__halfy: total=40 fp32=0 int32=10 sfu=0 tc=0
+
+  - _ZN41_GLOBAL__N__86fcac8f_12_ah16_gemm_cu_main22gemm_fp32_tiled_kernelEPKfS1_PfiiiPj: total=784 fp32=256 int32=238 sfu=1 tc=0
+
+
+## ah17_maxpool2d (ah17_maxpool2d.exe)
+total=680 fp32=70 int32=286 sfu=7 tc=0 err=none
+
+  - _ZN46_GLOBAL__N__4d40f05e_17_ah17_maxpool2d_cu_main26maxpool2d_fp32_smem_kernelEPKfPfiPy: total=96 fp32=8 int32=31 sfu=0 tc=0
+
+  - _ZN46_GLOBAL__N__4d40f05e_17_ah17_maxpool2d_cu_main21maxpool2d_fp32_kernelEPKfPfiiiiiiiiiPj: total=584 fp32=62 int32=255 sfu=7 tc=0
+
+
+## ah18_safety_softmax (ah18_safety_softmax.exe)
+total=848 fp32=207 int32=229 sfu=28 tc=0 err=none
+
+  - _ZN51_GLOBAL__N__bfbf7be0_22_ah18_safety_softmax_cu_main31safety_softmax_fp32_smem_kernelEPKfPfiPy: total=504 fp32=156 int32=131 sfu=22 tc=0
+
+  - _ZN51_GLOBAL__N__bfbf7be0_22_ah18_safety_softmax_cu_main26safety_softmax_fp32_kernelEPKfPfiiPj: total=344 fp32=51 int32=98 sfu=6 tc=0
+
+
+## ah19_online_softmax (ah19_online_softmax.exe)
+total=1416 fp32=536 int32=253 sfu=76 tc=0 err=none
+
+  - _ZN51_GLOBAL__N__ae4ee114_22_ah19_online_softmax_cu_main31online_softmax_fp32_smem_kernelEPKfPfiPy: total=800 fp32=329 int32=142 sfu=48 tc=0
+
+  - _ZN51_GLOBAL__N__ae4ee114_22_ah19_online_softmax_cu_main26online_softmax_fp32_kernelEPKfPfiiPj: total=616 fp32=207 int32=111 sfu=28 tc=0
+
+
+## ah20_topk (ah20_topk.exe)
+total=1384 fp32=192 int32=332 sfu=1 tc=0 err=none
+
+  - _ZN41_GLOBAL__N__5467c7dc_12_ah20_topk_cu_main21topk_fp32_smem_kernelEPKfPfPiiPy: total=520 fp32=160 int32=79 sfu=0 tc=0
+
+  - _ZN41_GLOBAL__N__5467c7dc_12_ah20_topk_cu_main16topk_fp32_kernelEPKfPfPiiiiPj: total=864 fp32=32 int32=253 sfu=1 tc=0
+
+
+## ah21_turboquant (ah21_turboquant.exe)
+total=952 fp32=0 int32=435 sfu=2 tc=0 err=none
+
+  - _ZN47_GLOBAL__N__130e99a3_18_ah21_turboquant_cu_main24turboquant_i_smem_kernelEPKiPiijiPy: total=520 fp32=0 int32=210 sfu=2 tc=0
+
+  - _ZN47_GLOBAL__N__130e99a3_18_ah21_turboquant_cu_main19turboquant_i_kernelEPKiPiiiijPj: total=432 fp32=0 int32=225 sfu=0 tc=0
+
+
+## ah22_gaussian (ah22_gaussian.exe)
+total=768 fp32=209 int32=236 sfu=41 tc=0 err=none
+
+  - _ZN45_GLOBAL__N__c2b8b5c8_16_ah22_gaussian_cu_main25gaussian_fp32_smem_kernelEPfjfiPy: total=464 fp32=123 int32=151 sfu=24 tc=0
+
+  - _ZN45_GLOBAL__N__c2b8b5c8_16_ah22_gaussian_cu_main20gaussian_fp32_kernelEPfijfPj: total=304 fp32=86 int32=85 sfu=17 tc=0
+
+
+## ah23_convolution (ah23_convolution.exe)
+total=1544 fp32=108 int32=702 sfu=19 tc=0 err=none
+
+  - _ZN48_GLOBAL__N__3d8981ef_19_ah23_convolution_cu_main23conv2d_smem_fp32_kernelEPKfS1_PfPy: total=264 fp32=72 int32=32 sfu=0 tc=0
+
+  - _ZN48_GLOBAL__N__3d8981ef_19_ah23_convolution_cu_main22offline_weight_to_halfEPKfP6__halfy: total=40 fp32=0 int32=10 sfu=0 tc=0
+
+  - _ZN48_GLOBAL__N__3d8981ef_19_ah23_convolution_cu_main26im2col_batched_fp16_kernelEPKfP6__halfiiiiiiii: total=288 fp32=0 int32=176 sfu=6 tc=0
+
+  - _ZN48_GLOBAL__N__3d8981ef_19_ah23_convolution_cu_main26im2col_batched_fp32_kernelEPKfPfiiiiiiii: total=288 fp32=0 int32=176 sfu=6 tc=0
+
+  - _ZN48_GLOBAL__N__3d8981ef_19_ah23_convolution_cu_main25conv2d_direct_fp32_kernelEPKfS1_PfiiiiiiiiiPj: total=664 fp32=36 int32=308 sfu=7 tc=0
+
+
+## ah24_bp (ah24_bp.exe)
+total=968 fp32=192 int32=231 sfu=2 tc=0 err=none
+
+  - _ZN39_GLOBAL__N__d215e84c_10_ah24_bp_cu_main19bp_smem_fp32_kernelEPKfS1_S1_PfS2_Py: total=432 fp32=128 int32=49 sfu=0 tc=0
+
+  - _ZN39_GLOBAL__N__d215e84c_10_ah24_bp_cu_main22offline_weight_to_halfEPKfP6__halfy: total=40 fp32=0 int32=10 sfu=0 tc=0
+
+  - _ZN39_GLOBAL__N__d215e84c_10_ah24_bp_cu_main20gemm_tn_tiled_kernelEPKfS1_PfiiiPj: total=168 fp32=16 int32=64 sfu=1 tc=0
+
+  - _ZN39_GLOBAL__N__d215e84c_10_ah24_bp_cu_main20gemm_nt_tiled_kernelEPKfS1_PfiiiPj: total=328 fp32=48 int32=108 sfu=1 tc=0
+
+
+## ah25_flash_attn (ah25_flash_attn.exe)
+total=5120 fp32=1126 int32=1464 sfu=64 tc=64 err=none
+
+  - _ZN47_GLOBAL__N__7e037ea0_18_ah25_flash_attn_cu_main29offline_weight_to_half_kernelEPKfP6__halfy: total=40 fp32=0 int32=9 sfu=0 tc=0
+
+  - _ZN47_GLOBAL__N__7e037ea0_18_ah25_flash_attn_cu_main24row_softmax_scale_kernelEPfP6__halfiif: total=352 fp32=53 int32=101 sfu=6 tc=0
+
+  - _ZN47_GLOBAL__N__7e037ea0_18_ah25_flash_attn_cu_main28flash_attn_wmma_dh128_kernelEPK6__halfS2_S2_Pfif: total=1480 fp32=542 int32=340 sfu=38 tc=64
+
+  - _ZN47_GLOBAL__N__7e037ea0_18_ah25_flash_attn_cu_main27flash_attn_fp32_smem_kernelEPKfS1_S1_PffiPy: total=1536 fp32=339 int32=395 sfu=10 tc=0
+
+  - _ZN47_GLOBAL__N__7e037ea0_18_ah25_flash_attn_cu_main22flash_attn_fp32_kernelEPKfS1_S1_PfiiifPj: total=1712 fp32=192 int32=619 sfu=10 tc=0
+
+
+## ah26_kvcache_attn (ah26_kvcache_attn.exe)
+total=1272 fp32=153 int32=467 sfu=15 tc=0 err=none
+
+  - _ZN49_GLOBAL__N__8ac755d5_20_ah26_kvcache_attn_cu_main29offline_weight_to_half_kernelEPKfP6__halfy: total=40 fp32=0 int32=9 sfu=0 tc=0
+
+  - _ZN49_GLOBAL__N__8ac755d5_20_ah26_kvcache_attn_cu_main24row_softmax_scale_kernelEPfP6__halfiif: total=352 fp32=53 int32=101 sfu=6 tc=0
+
+  - _ZN49_GLOBAL__N__8ac755d5_20_ah26_kvcache_attn_cu_main23kvcache_gqa_fp32_kernelEPKfS1_S1_PfiiiiiifPj: total=880 fp32=100 int32=357 sfu=9 tc=0
+
+
+## ah27_mha_prefill (ah27_mha_prefill.exe)
+total=3000 fp32=484 int32=1000 sfu=33 tc=0 err=none
+
+  - _ZN48_GLOBAL__N__03e1fd82_19_ah27_mha_prefill_cu_main28mha_prefill_fp32_smem_kernelEPKfS1_S1_S1_S1_PffiPy: total=992 fp32=283 int32=213 sfu=12 tc=0
+
+  - _ZN48_GLOBAL__N__03e1fd82_19_ah27_mha_prefill_cu_main22offline_weight_to_halfEPKfP6__halfy: total=40 fp32=0 int32=10 sfu=0 tc=0
+
+  - _ZN48_GLOBAL__N__03e1fd82_19_ah27_mha_prefill_cu_main19fp32_to_fp16_kernelEPKfP6__halfy: total=40 fp32=0 int32=10 sfu=0 tc=0
+
+  - _ZN48_GLOBAL__N__03e1fd82_19_ah27_mha_prefill_cu_main21causal_softmax_kernelEPfP6__halfiif: total=376 fp32=53 int32=123 sfu=7 tc=0
+
+  - _ZN48_GLOBAL__N__03e1fd82_19_ah27_mha_prefill_cu_main27mha_causal_attn_fp32_kernelEPKfS1_S1_PfiiiiifPj: total=848 fp32=100 int32=323 sfu=7 tc=0
+
+  - _ZN48_GLOBAL__N__03e1fd82_19_ah27_mha_prefill_cu_main18merge_heads_kernelEPKfPfiiiPj: total=184 fp32=0 int32=105 sfu=3 tc=0
+
+  - _ZN48_GLOBAL__N__03e1fd82_19_ah27_mha_prefill_cu_main17layout_qkv_kernelEPKfS1_S1_PfS2_S2_iiiiiPj: total=208 fp32=0 int32=117 sfu=3 tc=0
+
+  - _ZN48_GLOBAL__N__03e1fd82_19_ah27_mha_prefill_cu_main20gemm_nn_tiled_kernelEPKfS1_PfiiiPj: total=312 fp32=48 int32=99 sfu=1 tc=0
+
+
+## ah28_mla (ah28_mla.exe)
+total=6368 fp32=1071 int32=2575 sfu=77 tc=0 err=none
+
+  - _ZN40_GLOBAL__N__29914c5b_11_ah28_mla_cu_main20mla_fp32_smem_kernelEPKfS1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_S1_PfffiPy: total=1736 fp32=519 int32=363 sfu=17 tc=0
+
+  - _ZN40_GLOBAL__N__29914c5b_11_ah28_mla_cu_main23act_fp32_to_fp16_kernelEPKfP6__halfyPj: total=56 fp32=0 int32=14 sfu=0 tc=0
+
+  - _ZN40_GLOBAL__N__29914c5b_11_ah28_mla_cu_main29offline_weight_to_half_kernelEPKfP6__halfy: total=40 fp32=0 int32=10 sfu=0 tc=0
+
+  - _ZN40_GLOBAL__N__29914c5b_11_ah28_mla_cu_main25mla_causal_softmax_kernelEPfP6__halfiif: total=384 fp32=53 int32=121 sfu=7 tc=0
+
+  - _ZN40_GLOBAL__N__29914c5b_11_ah28_mla_cu_main22mla_causal_attn_kernelEPKfS1_S1_S1_S1_PfiiiiiifPj: total=2832 fp32=168 int32=1631 sfu=40 tc=0
+
+  - _ZN40_GLOBAL__N__29914c5b_11_ah28_mla_cu_main15mla_rope_kernelEPfPKfS2_iiiPj: total=136 fp32=4 int32=73 sfu=2 tc=0
+
+  - _ZN40_GLOBAL__N__29914c5b_11_ah28_mla_cu_main26mla_rmsnorm_inplace_kernelEPfPKfiifPj: total=400 fp32=71 int32=125 sfu=10 tc=0
+
+  - _ZN40_GLOBAL__N__29914c5b_11_ah28_mla_cu_main20mla_gemm_fp32_kernelEPKfS1_PfiiiPj: total=784 fp32=256 int32=238 sfu=1 tc=0
+
+
+## ah29_mhc (ah29_mhc.exe)
+total=6704 fp32=0 int32=3517 sfu=178 tc=0 err=none
+
+  - _ZN40_GLOBAL__N__bab2228e_11_ah29_mhc_cu_main17mhc_i_smem_kernelEPKiPiS1_iPy: total=5944 fp32=0 int32=3105 sfu=161 tc=0
+
+  - _ZN40_GLOBAL__N__bab2228e_11_ah29_mhc_cu_main12mhc_i_kernelEPKiPiS1_iiPj: total=760 fp32=0 int32=412 sfu=17 tc=0
+
+
+## ah30_engram (ah30_engram.exe)
+total=343 fp32=0 int32=171 sfu=1 tc=0 err=none
+
+  - _ZN43_GLOBAL__N__376ab465_14_ah30_engram_cu_main20engram_i_smem_kernelEPKiS1_S1_PiiiPy: total=215 fp32=0 int32=112 sfu=0 tc=0
+
+  - _ZN43_GLOBAL__N__376ab465_14_ah30_engram_cu_main15engram_i_kernelEPKiS1_S1_PiijiiPj: total=128 fp32=0 int32=59 sfu=1 tc=0
+
+
+## ah31_block_scale (ah31_block_scale.exe)
+total=480 fp32=0 int32=186 sfu=0 tc=0 err=none
+
+  - _ZN48_GLOBAL__N__5ffd4e87_19_ah31_block_scale_cu_main25block_scale_i_smem_kernelEPKiPiS2_iPy: total=96 fp32=0 int32=32 sfu=0 tc=0
+
+  - _ZN48_GLOBAL__N__5ffd4e87_19_ah31_block_scale_cu_main20block_scale_i_kernelEPKiPiS2_iiPj: total=384 fp32=0 int32=154 sfu=0 tc=0
+
+
+## ah32_kv_page (ah32_kv_page.exe)
+total=608 fp32=2 int32=255 sfu=3 tc=0 err=none
+
+  - _ZN44_GLOBAL__N__89a0ee20_15_ah32_kv_page_cu_main26kv_page_intake_smem_kernelEPKjS1_PjPiiPy: total=464 fp32=2 int32=198 sfu=2 tc=0
+
+  - _ZN44_GLOBAL__N__89a0ee20_15_ah32_kv_page_cu_main21kv_page_intake_kernelEPKjS1_PjPiiS2_: total=144 fp32=0 int32=57 sfu=1 tc=0
+
+
+## ah33_mha_decode (ah33_mha_decode.exe)
+total=2624 fp32=212 int32=1151 sfu=32 tc=0 err=none
+
+  - _ZN47_GLOBAL__N__f8691312_18_ah33_mha_decode_cu_main22mha_decode_attn_kernelILb0EEEvPKfS2_S2_PK6__halfS5_PfPS3_iiiiifPj: total=904 fp32=111 int32=318 sfu=6 tc=0
+
+  - _ZN47_GLOBAL__N__f8691312_18_ah33_mha_decode_cu_main29offline_weight_to_half_kernelEPKfP6__halfy: total=40 fp32=0 int32=9 sfu=0 tc=0
+
+  - _ZN47_GLOBAL__N__f8691312_18_ah33_mha_decode_cu_main19fp32_to_fp16_kernelEPKfP6__halfy: total=40 fp32=0 int32=9 sfu=0 tc=0
+
+  - _ZN47_GLOBAL__N__f8691312_18_ah33_mha_decode_cu_main24row_softmax_scale_kernelEPfP6__halfiif: total=352 fp32=53 int32=101 sfu=6 tc=0
+
+  - _ZN47_GLOBAL__N__f8691312_18_ah33_mha_decode_cu_main22append_kv_cache_kernelEPKfS1_PfS2_P6__halfS4_iiiii: total=976 fp32=0 int32=647 sfu=20 tc=0
+
+  - _ZN47_GLOBAL__N__f8691312_18_ah33_mha_decode_cu_main16gemm_fp32_kernelEPKfS1_PfiiiPj: total=312 fp32=48 int32=67 sfu=0 tc=0
+
+
+## ah34_mla_decode (ah34_mla_decode.exe)
+total=3547 fp32=519 int32=1238 sfu=40 tc=0 err=none
+
+  - _ZN47_GLOBAL__N__606e2777_18_ah34_mla_decode_cu_main29offline_weight_to_half_kernelEPKfP6__halfy: total=40 fp32=0 int32=9 sfu=0 tc=0
+
+  - _ZN47_GLOBAL__N__606e2777_18_ah34_mla_decode_cu_main19fp32_to_fp16_kernelEPKfP6__halfy: total=40 fp32=0 int32=9 sfu=0 tc=0
+
+  - _ZN47_GLOBAL__N__606e2777_18_ah34_mla_decode_cu_main21mladec_softmax_kernelEPfP6__halfiif: total=352 fp32=53 int32=101 sfu=6 tc=0
+
+  - _ZN47_GLOBAL__N__606e2777_18_ah34_mla_decode_cu_main30mladec_absorb_attn_fp32_kernelEPKfS1_S1_S1_S1_S1_PfiiiiiiiifPj: total=1403 fp32=176 int32=475 sfu=7 tc=0
+
+  - _ZN47_GLOBAL__N__606e2777_18_ah34_mla_decode_cu_main21mladec_rope_qr_kernelEPfP6__halfPKfS4_iiiPj: total=232 fp32=8 int32=137 sfu=4 tc=0
+
+  - _ZN47_GLOBAL__N__606e2777_18_ah34_mla_decode_cu_main28mladec_rope_append_kr_kernelEPKfS1_S1_PfP6__halfiiiiPj: total=200 fp32=8 int32=107 sfu=2 tc=0
+
+  - _ZN47_GLOBAL__N__606e2777_18_ah34_mla_decode_cu_main29mladec_rmsnorm_inplace_kernelEPfP6__halfPKfiifPj: total=424 fp32=73 int32=135 sfu=10 tc=0
+
+  - _ZN47_GLOBAL__N__606e2777_18_ah34_mla_decode_cu_main28mladec_rmsnorm_append_kernelEPKfS1_PfP6__halfiiiifPj: total=456 fp32=73 int32=147 sfu=10 tc=0
+
+  - _ZN47_GLOBAL__N__606e2777_18_ah34_mla_decode_cu_main23mladec_gemm_fp32_kernelEPKfS1_PfiiiPj: total=400 fp32=128 int32=118 sfu=1 tc=0
+
+
+## cw01_narcissus (cw01_narcissus.exe)
+total=2832 fp32=0 int32=1484 sfu=0 tc=0 err=none
+
+  - _Z26cw01_narcissus_smem_kernelPKiS0_PiS1_iiiPy: total=1152 fp32=0 int32=589 sfu=0 tc=0
+
+  - _Z21cw01_narcissus_kernelPKiS0_PiS1_iiPj: total=1680 fp32=0 int32=895 sfu=0 tc=0
+
+
+## cw02_times_table (cw02_times_table.exe)
+total=576 fp32=0 int32=240 sfu=0 tc=0 err=none
+
+  - _Z28cw02_times_table_smem_kernelPKiPiiiiPy: total=400 fp32=0 int32=158 sfu=0 tc=0
+
+  - _Z23cw02_times_table_kernelPKiPiiiPj: total=176 fp32=0 int32=82 sfu=0 tc=0
+
+
+## cw03_relu (cw03_relu.exe)
+total=696 fp32=0 int32=309 sfu=6 tc=0 err=none
+
+  - _Z21cw03_relu_smem_kernelPKiPiiiPy: total=456 fp32=0 int32=215 sfu=4 tc=0
+
+  - _Z21cw03_relu_vec4_kernelPK4int4PS_iPj: total=128 fp32=0 int32=47 sfu=1 tc=0
+
+  - _Z23cw03_relu_scalar_kernelPKiPiiPj: total=112 fp32=0 int32=47 sfu=1 tc=0
+
+
+## cw04_clip0_1 (cw04_clip0_1.exe)
+total=648 fp32=98 int32=236 sfu=5 tc=0 err=none
+
+  - _Z24cw04_clip0_1_smem_kernelPKfPfiiPy: total=464 fp32=71 int32=178 sfu=4 tc=0
+
+  - _Z24cw04_clip0_1_vec4_kernelPK6float4PS_iPj: total=64 fp32=12 int32=11 sfu=0 tc=0
+
+  - _Z26cw04_clip0_1_scalar_kernelPKfPfiPj: total=120 fp32=15 int32=47 sfu=1 tc=0
+
+
+## cw05_topk (cw05_topk.exe)
+total=1352 fp32=0 int32=467 sfu=0 tc=0 err=none
+
+  - _Z21cw05_topk_smem_kernelPKiPiS1_iPy: total=1144 fp32=0 int32=391 sfu=0 tc=0
+
+  - _Z16cw05_topk_kernelPKiiiiPiS1_Pj: total=208 fp32=0 int32=76 sfu=0 tc=0
+
+
+## cw06_bfs (cw06_bfs.exe)
+total=904 fp32=0 int32=385 sfu=0 tc=0 err=none
+
+  - _Z20cw06_bfs_smem_kernelPKiS0_iS0_PiS1_iPy: total=576 fp32=0 int32=225 sfu=0 tc=0
+
+  - _Z15cw06_bfs_kerneliPKiS0_S0_iPiS1_Pj: total=328 fp32=0 int32=160 sfu=0 tc=0
+
+
+## cw07_dfs (cw07_dfs.exe)
+total=608 fp32=0 int32=204 sfu=0 tc=0 err=none
+
+  - _Z20cw07_dfs_smem_kernelPKiS0_iS0_PiS1_iPy: total=408 fp32=0 int32=126 sfu=0 tc=0
+
+  - _Z15cw07_dfs_kerneliPKiS0_S0_iPiS1_Pj: total=200 fp32=0 int32=78 sfu=0 tc=0
+
+
+## cw08_binsearch (cw08_binsearch.exe)
+total=240 fp32=0 int32=88 sfu=0 tc=0 err=none
+
+  - _Z26cw08_binsearch_smem_kernelPKiS0_PiiPy: total=152 fp32=0 int32=63 sfu=0 tc=0
+
+  - _Z21cw08_binsearch_kernelPKiiS0_PiiPj: total=88 fp32=0 int32=25 sfu=0 tc=0
+
+
+## cw09_cordic (cw09_cordic.exe)
+total=744 fp32=0 int32=606 sfu=0 tc=0 err=none
+
+  - _Z23cw09_cordic_smem_kernelPKiPiS1_S1_iPy: total=400 fp32=0 int32=311 sfu=0 tc=0
+
+  - _Z18cw09_cordic_kernelPKiPiS1_S1_iPj: total=344 fp32=0 int32=295 sfu=0 tc=0
+
+
+## cw10_spmv (cw10_spmv.exe)
+total=624 fp32=0 int32=223 sfu=0 tc=0 err=none
+
+  - _Z21cw10_spmv_smem_kernelPKiS0_S0_S0_PiiiPy: total=352 fp32=0 int32=117 sfu=0 tc=0
+
+  - _Z16cw10_spmv_kerneliPKiS0_S0_S0_PiPj: total=272 fp32=0 int32=106 sfu=0 tc=0
+
+
+## cw11_spmm (cw11_spmm.exe)
+total=632 fp32=0 int32=331 sfu=2 tc=0 err=none
+
+  - _Z21cw11_spmm_smem_kernelPKiS0_S0_S0_PiiPy: total=216 fp32=0 int32=91 sfu=0 tc=0
+
+  - _Z16cw11_spmm_kerneliiPKiS0_S0_S0_PiPj: total=416 fp32=0 int32=240 sfu=2 tc=0
+
+
+## cw12_stencil (cw12_stencil.exe)
+total=856 fp32=49 int32=393 sfu=8 tc=0 err=none
+
+  - _Z24cw12_stencil_smem_kernelPKfPfiPy: total=192 fp32=24 int32=41 sfu=0 tc=0
+
+  - _Z19cw12_stencil_kernelPKfPfiiPj: total=664 fp32=25 int32=352 sfu=8 tc=0
+
+
+## cw13_dgeev (cw13_dgeev.exe)
+total=2880 fp32=499 int32=990 sfu=18 tc=0 err=none
+
+  - _Z17cw13_dgeev_kerneliiPKfPfS1_Pj: total=2120 fp32=363 int32=734 sfu=8 tc=0
+
+  - _Z22cw13_dgeev_smem_kernelPKfPfS1_iPy: total=760 fp32=136 int32=256 sfu=10 tc=0
+
+
+## cw14_lin_interp (cw14_lin_interp.exe)
+total=768 fp32=91 int32=293 sfu=8 tc=0 err=none
+
+  - _Z22cw14_lin_interp_kernelPKfS0_iS0_PfiPj: total=256 fp32=37 int32=84 sfu=3 tc=0
+
+  - _Z27cw14_lin_interp_smem_kernelPKfS0_S0_PfiPy: total=512 fp32=54 int32=209 sfu=5 tc=0
+
+
+## cw15_lagrange (cw15_lagrange.exe)
+total=904 fp32=330 int32=208 sfu=14 tc=0 err=none
+
+  - _Z20cw15_lagrange_kernelPKfS0_iS0_PfiPj: total=216 fp32=30 int32=76 sfu=3 tc=0
+
+  - _Z25cw15_lagrange_smem_kernelPKfS0_S0_PfiPy: total=688 fp32=300 int32=132 sfu=11 tc=0
+
+
+## cw16_lsq_linear (cw16_lsq_linear.exe)
+total=592 fp32=147 int32=116 sfu=5 tc=0 err=none
+
+  - _Z22cw16_lsq_linear_kernelPKfS0_iPfS1_iPj: total=376 fp32=96 int32=104 sfu=4 tc=0
+
+  - _Z27cw16_lsq_linear_smem_kernelPKfS0_PfS1_iPy: total=216 fp32=51 int32=12 sfu=1 tc=0
+
+
+## cw17_solve3 (cw17_solve3.exe)
+total=712 fp32=143 int32=129 sfu=18 tc=0 err=none
+
+  - _Z23cw17_solve3_smem_kernelPKfS0_PfPiiPy: total=312 fp32=56 int32=56 sfu=7 tc=0
+
+  - _Z18cw17_solve3_kernelPKfS0_PfPiiPj: total=400 fp32=87 int32=73 sfu=11 tc=0
+
+
+## cw18_warp_affine (cw18_warp_affine.exe)
+total=744 fp32=106 int32=314 sfu=6 tc=0 err=none
+
+  - _Z28cw18_warp_affine_smem_kernelPKfPfffffffiPy: total=208 fp32=52 int32=38 sfu=0 tc=0
+
+  - _Z23cw18_warp_affine_kernelPKfiiPfiiffffffPj: total=536 fp32=54 int32=276 sfu=6 tc=0
+
+
+## cw19_maxpool1d (cw19_maxpool1d.exe)
+total=432 fp32=7 int32=163 sfu=2 tc=0 err=none
+
+  - _Z26cw19_maxpool1d_smem_kernelPKiPiiPy: total=240 fp32=7 int32=98 sfu=2 tc=0
+
+  - _Z21cw19_maxpool1d_kernelPKiiiiPiPj: total=192 fp32=0 int32=65 sfu=0 tc=0
+
+
+## cw20_maxpool2d (cw20_maxpool2d.exe)
+total=1024 fp32=7 int32=527 sfu=12 tc=0 err=none
+
+  - _Z26cw20_maxpool2d_smem_kernelPKiPiiPy: total=368 fp32=7 int32=188 sfu=3 tc=0
+
+  - _Z21cw20_maxpool2d_kernelPKiiiiiiPiPj: total=656 fp32=0 int32=339 sfu=9 tc=0
+
+
+## cw21_l2dist (cw21_l2dist.exe)
+total=536 fp32=129 int32=41 sfu=4 tc=0 err=none
+
+  - _Z23cw21_l2dist_smem_kernelPKfS0_PfiPy: total=384 fp32=111 int32=13 sfu=2 tc=0
+
+  - _Z18cw21_l2dist_kernelPKfS0_PfiiPj: total=152 fp32=18 int32=28 sfu=2 tc=0
+
+
+## cw23_search_topk (cw23_search_topk.exe)
+total=1408 fp32=0 int32=464 sfu=0 tc=0 err=none
+
+  - _Z28cw23_search_topk_smem_kernelPKiPiS1_iPy: total=1144 fp32=0 int32=391 sfu=0 tc=0
+
+  - _Z23cw23_search_topk_kernelPKiiiiPiS1_Pj: total=264 fp32=0 int32=73 sfu=0 tc=0
+
+
+## cw24_batchnorm (cw24_batchnorm.exe)
+total=688 fp32=123 int32=227 sfu=18 tc=0 err=none
+
+  - _Z26cw24_batchnorm_smem_kernelPKfPffffffiPy: total=288 fp32=38 int32=105 sfu=3 tc=0
+
+  - _Z26cw24_batchnorm_vec4_kernelPK6float4PS_ifffffPj: total=168 fp32=41 int32=43 sfu=7 tc=0
+
+  - _Z28cw24_batchnorm_scalar_kernelPKfPfifffffPj: total=232 fp32=44 int32=79 sfu=8 tc=0
+
+
+## cw25_rle_enc (cw25_rle_enc.exe)
+total=376 fp32=0 int32=105 sfu=0 tc=0 err=none
+
+  - _Z24cw25_rle_enc_smem_kernelPKiPiS1_iPy: total=264 fp32=0 int32=65 sfu=0 tc=0
+
+  - _Z19cw25_rle_enc_kernelPKiiiPiS1_Pj: total=112 fp32=0 int32=40 sfu=0 tc=0
+
+
+## cw26_rle_dec (cw26_rle_dec.exe)
+total=864 fp32=0 int32=273 sfu=0 tc=0 err=none
+
+  - _Z24cw26_rle_dec_smem_kernelPKiPiS1_Py: total=768 fp32=0 int32=238 sfu=0 tc=0
+
+  - _Z19cw26_rle_dec_kernelPKiiiPiiS1_Pj: total=96 fp32=0 int32=35 sfu=0 tc=0
+
+
+## cw27_rle2d_enc (cw27_rle2d_enc.exe)
+total=1312 fp32=0 int32=455 sfu=0 tc=0 err=none
+
+  - _Z26cw27_rle2d_enc_smem_kernelPKiPiS1_Py: total=208 fp32=0 int32=44 sfu=0 tc=0
+
+  - _Z21cw27_rle2d_enc_kernelPKiiiiPiiS1_Pj: total=1104 fp32=0 int32=411 sfu=0 tc=0
+
+
+## cw28_rs_enc (cw28_rs_enc.exe)
+total=3320 fp32=0 int32=1176 sfu=0 tc=0 err=none
+
+  - _Z23cw28_rs_enc_smem_kernelPKhPhPy: total=2024 fp32=0 int32=786 sfu=0 tc=0
+
+  - _Z18cw28_rs_enc_kernelPKhPhiPj: total=1296 fp32=0 int32=390 sfu=0 tc=0
+
+
+## cw29_rs_dec (cw29_rs_dec.exe)
+total=2308 fp32=0 int32=880 sfu=0 tc=0 err=none
+
+  - _Z23cw29_rs_dec_smem_kernelPKhPhPiPy: total=1612 fp32=0 int32=631 sfu=0 tc=0
+
+  - _Z18cw29_rs_dec_kernelPKhPhPiiPj: total=696 fp32=0 int32=249 sfu=0 tc=0
+
+
+## cw30_fir (cw30_fir.exe)
+total=856 fp32=0 int32=442 sfu=2 tc=0 err=none
+
+  - _Z20cw30_fir_smem_kernelPKiS0_PiPy: total=448 fp32=0 int32=307 sfu=2 tc=0
+
+  - _Z22cw30_fir_direct_kernelPKiiS0_iPiPj: total=208 fp32=0 int32=84 sfu=0 tc=0
+
+  - _Z21cw30_fir_tiled_kernelPKiiS0_iPiPj: total=200 fp32=0 int32=51 sfu=0 tc=0
+
+
+## cw31_kalman (cw31_kalman.exe)
+total=1096 fp32=392 int32=173 sfu=31 tc=0 err=none
+
+  - _Z23cw31_kalman_smem_kernelPKfPfS1_ffPy: total=488 fp32=177 int32=63 sfu=14 tc=0
+
+  - _Z18cw31_kalman_kernelPKfPfS1_iiffPj: total=608 fp32=215 int32=110 sfu=17 tc=0
+
+
+## cw32_huff_enc (cw32_huff_enc.exe)
+total=4024 fp32=0 int32=1017 sfu=2 tc=0 err=none
+
+  - _Z25cw32_huff_enc_smem_kernelPKhPhPiS2_Py: total=2312 fp32=0 int32=615 sfu=2 tc=0
+
+  - _Z20cw32_huff_enc_kernelPKhPhPiS2_P14HuffEncScratchiiiPj: total=1712 fp32=0 int32=402 sfu=0 tc=0
+
+
+## cw33_huff_dec (cw33_huff_dec.exe)
+total=712 fp32=0 int32=144 sfu=0 tc=0 err=none
+
+  - _Z25cw33_huff_dec_smem_kernelPKhPKiPK8HuffNodeiiPhPiPy: total=520 fp32=0 int32=77 sfu=0 tc=0
+
+  - _Z20cw33_huff_dec_kernelPKhPKiPK8HuffNodeiPhPiiiiPj: total=192 fp32=0 int32=67 sfu=0 tc=0
+
+
+## cw34_pkt_proc (cw34_pkt_proc.exe)
+total=744 fp32=0 int32=267 sfu=3 tc=0 err=none
+
+  - _Z25cw34_pkt_proc_smem_kernelPKiPiS0_Py: total=640 fp32=0 int32=241 sfu=3 tc=0
+
+  - _Z20cw34_pkt_proc_kernelPKiPiiS0_iPj: total=104 fp32=0 int32=26 sfu=0 tc=0
+
+
+## cw35_bpc (cw35_bpc.exe)
+total=1704 fp32=0 int32=1269 sfu=0 tc=0 err=none
+
+  - _Z20cw35_bpc_smem_kernelPKiPjPiS2_Py: total=1088 fp32=0 int32=909 sfu=0 tc=0
+
+  - _Z15cw35_bpc_kernelPKiPjPiS2_iiiS1_: total=616 fp32=0 int32=360 sfu=0 tc=0
+
+
+## cw36_matadd (cw36_matadd.exe)
+total=584 fp32=2 int32=283 sfu=4 tc=0 err=none
+
+  - _Z23cw36_matadd_smem_kernelPKiS0_PiPy: total=328 fp32=2 int32=154 sfu=2 tc=0
+
+  - _Z23cw36_matadd_vec4_kernelPK4int4S1_PS_iPj: total=136 fp32=0 int32=72 sfu=1 tc=0
+
+  - _Z25cw36_matadd_scalar_kernelPKiS0_PiiPj: total=120 fp32=0 int32=57 sfu=1 tc=0
+
+
+## cw37_knn (cw37_knn.exe)
+total=1032 fp32=0 int32=446 sfu=0 tc=0 err=none
+
+  - _Z20cw37_knn_smem_kernelPKiS0_S0_S0_PiS1_Py: total=592 fp32=0 int32=247 sfu=0 tc=0
+
+  - _Z15cw37_knn_kernelPKiS0_S0_S0_PiS1_iiiPj: total=440 fp32=0 int32=199 sfu=0 tc=0
+
+
+## cw38_gauss_elim (cw38_gauss_elim.exe)
+total=1640 fp32=218 int32=321 sfu=22 tc=0 err=none
+
+  - _Z27cw38_gauss_elim_smem_kernelPKfS0_PfPiPy: total=440 fp32=93 int32=57 sfu=8 tc=0
+
+  - _Z22cw38_gauss_elim_kernelPKfS0_PfPiiPj: total=1200 fp32=125 int32=264 sfu=14 tc=0
+

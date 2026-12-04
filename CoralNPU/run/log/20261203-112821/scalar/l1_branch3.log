@@ -1,0 +1,9 @@
+
+        SystemC 2.3.4-Accellera --- redacted redacted
+        Copyright (c) 1996-2022 by all Contributors,
+        ALL RIGHTS RESERVED
+branch3: in_len=32 out_len=15
+cycle dut: 284
+PASS: l1_branch3 selftest
+
+Info: /OSCI/SystemC: Simulation stopped by user.

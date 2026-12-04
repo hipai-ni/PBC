@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw08_bin_search
+MODE=rocket_scalar
+SCALE=INT32 binary search (n=16, 4 queries)
+WORK_UNIT=query
+WORK_COUNT=4
+CYCLES=322
+INSTRET=191
+E2E_CYCLES=322
+E2E_INSTRET=191
+CYCLES_PER_WORK_X1000=80500
+E2E_CYCLES_PER_WORK_X1000=80500
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/case_world/08_BinSearch/cw08_l1_BinSearch.c on Rocket RV64GC
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

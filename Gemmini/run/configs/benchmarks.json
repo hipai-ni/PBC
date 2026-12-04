@@ -1,0 +1,313 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "id": "ah16_gemm_full_64",
+      "suite": "matrix_bench",
+      "description": "Dense AH16 GEMM shape sweep, Gemmini RoCC INT8",
+      "src": "src/aihot_fp32/ah16_gemm_sweep_gemmini.c",
+      "ref_c": null,
+      "ref_flags": [],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DMATRIX_N=64",
+        "-DMATRIX_REPEATS=3"
+      ],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 786432,
+      "scale_desc": "64 cubed INT8 x INT8 -> INT32 GEMM, 3 calls",
+      "timeout_sec": 3600,
+      "timing_scope": "matrix_call",
+      "fixture": {
+        "generator": "src/aihot_fp32/ah16_gemm_sweep_fixture.py",
+        "header": "src/aihot_fp32/ah16_gemm_sweep_fixture.h"
+      }
+    },
+    {
+      "id": "ah16_gemm_full_128",
+      "suite": "matrix_bench",
+      "description": "Dense AH16 GEMM shape sweep, Gemmini RoCC INT8",
+      "src": "src/aihot_fp32/ah16_gemm_sweep_gemmini.c",
+      "ref_c": null,
+      "ref_flags": [],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DMATRIX_N=128",
+        "-DMATRIX_REPEATS=2"
+      ],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 4194304,
+      "scale_desc": "128 cubed INT8 x INT8 -> INT32 GEMM, 2 calls",
+      "timeout_sec": 3600,
+      "timing_scope": "matrix_call",
+      "fixture": {
+        "generator": "src/aihot_fp32/ah16_gemm_sweep_fixture.py",
+        "header": "src/aihot_fp32/ah16_gemm_sweep_fixture.h"
+      }
+    },
+    {
+      "id": "l1_mlayer_onchip",
+      "suite": "l1",
+      "description": "L1 片上驻留批量矩阵乘，8x16x16 重复 32 次，A/B 预置 scratchpad，批内复用权重，计时后逐 tile 取回 INT32 输出并与 l1_mlayer 同源 C 参考比对",
+      "src": "src/l1/l1_mlayer_onchip_gemmini.c",
+      "ref_c": "ref_c/l1/l1_mlayer.c",
+      "ref_flags": [
+        "-DL1_REFERENCE_ONLY"
+      ],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 65536,
+      "scale_desc": "32 x (M=8 K=16 N=16) resident matmul",
+      "timing_scope": "resident",
+      "ref_deps": [
+        "ref_c/l1/perf_monitor.h"
+      ]
+    },
+    {
+      "id": "ah24_bp_m32",
+      "suite": "aihot_fp32",
+      "description": "AH24 BP full-width RoCC sweep M=K=N=32; all dX+dW compared against host original bp_fp32",
+      "src": "src/aihot_fp32/ah24_bp_sweep_gemmini.c",
+      "ref_c": null,
+      "ref_flags": [],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DBP_DIM=32"
+      ],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 65536,
+      "scale_desc": "M32/K32/N32 BP dX+dW (65536 MAC)",
+      "timing_scope": "matrix_call"
+    },
+    {
+      "id": "ah24_bp_m64",
+      "suite": "aihot_fp32",
+      "description": "AH24 BP full-width RoCC sweep M=K=N=64; all dX+dW compared against host original bp_fp32",
+      "src": "src/aihot_fp32/ah24_bp_sweep_gemmini.c",
+      "ref_c": null,
+      "ref_flags": [],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DBP_DIM=64"
+      ],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 524288,
+      "scale_desc": "M64/K64/N64 BP dX+dW (524288 MAC)",
+      "timeout_sec": 5400,
+      "timing_scope": "matrix_call"
+    },
+    {
+      "id": "ah15_gemv_onchip",
+      "suite": "aihot_fp32",
+      "description": "AH15 片上驻留批量 GEMV，32 次 M=16 K=16 N=1，复用精确 INT8 定标后的 X，每轮独立 INT32 输出经反定标后与同源 FP32 C 精确比对",
+      "src": "src/aihot_fp32/ah15_gemv_onchip_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah15_gemv.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 8192,
+      "scale_desc": "32 x (M=16 K=16 N=1) resident GEMV",
+      "timing_scope": "resident"
+    },
+    {
+      "id": "ah23_conv_full_64",
+      "suite": "conv_bench",
+      "description": "AH23 NCHW valid convolution with explicit im2col and Gemmini WS",
+      "src": "src/aihot_fp32/ah23_conv_sweep_gemmini.c",
+      "ref_c": null,
+      "ref_flags": [],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DCONV_OC=64"
+      ],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 294912,
+      "scale_desc": "N1/C8/OC64/10x10 3x3 valid conv, FP32 dyadic to INT8, INT32 accumulation, FP32 output",
+      "timeout_sec": 2400,
+      "timing_scope": "matrix_call",
+      "fixture": {
+        "generator": "src/aihot_fp32/ah23_conv_sweep_fixture.py",
+        "header": "src/aihot_fp32/ah23_conv_sweep_fixture.h"
+      }
+    },
+    {
+      "id": "ah23_conv_full_128",
+      "suite": "conv_bench",
+      "description": "AH23 NCHW valid convolution with explicit im2col and Gemmini WS",
+      "src": "src/aihot_fp32/ah23_conv_sweep_gemmini.c",
+      "ref_c": null,
+      "ref_flags": [],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DCONV_OC=128"
+      ],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 2359296,
+      "scale_desc": "N1/C16/OC128/10x18 3x3 valid conv, FP32 dyadic to INT8, INT32 accumulation, FP32 output",
+      "timeout_sec": 5400,
+      "timing_scope": "matrix_call",
+      "fixture": {
+        "generator": "src/aihot_fp32/ah23_conv_sweep_fixture.py",
+        "header": "src/aihot_fp32/ah23_conv_sweep_fixture.h"
+      }
+    },
+    {
+      "id": "ah05_reduce_onchip",
+      "suite": "aihot_fp32",
+      "description": "AH05 32x32 resident row sum, 15 fixtures, separate DMA",
+      "src": "src/aihot_fp32/ah_ewise_onchip_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah05_reduce.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DONCHIP_REDUCE=1"
+      ],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 15360,
+      "scale_desc": "15 x (32x32 FP32 row sum) resident batch",
+      "timing_scope": "resident"
+    },
+    {
+      "id": "ah01_ew_add_onchip",
+      "suite": "aihot_fp32",
+      "description": "AH01 N=64 resident elementwise add, 15 fixtures, separate DMA",
+      "src": "src/aihot_fp32/ah_ewise_onchip_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah01_ew_add.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DONCHIP_REDUCE=0"
+      ],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 960,
+      "scale_desc": "15 x (N=64 FP32 elementwise add) resident batch",
+      "timing_scope": "resident"
+    },
+    {
+      "id": "cw10_spmv_onchip",
+      "suite": "case_world",
+      "src": "src/case_world/cw_onchip_gemmini.c",
+      "ref_c": "ref_c/case_world/cw10_SpMV.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DCW_ONCHIP_CASE=10"
+      ],
+      "libs": [],
+      "work_unit": "product",
+      "work_count": 256,
+      "scale_desc": "32 x (4x5 INT32 CSR SpMV, 8 nonzero entries)",
+      "kernel_boundary_aligned": false,
+      "description": "固定输入下重复 32 次的片上驻留批量，用原 C 参考精确校验各轮结果",
+      "timing_scope": "resident"
+    },
+    {
+      "id": "cw11_spmm_onchip",
+      "suite": "case_world",
+      "src": "src/case_world/cw_onchip_gemmini.c",
+      "ref_c": "ref_c/case_world/cw11_SpMM.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DCW_ONCHIP_CASE=11"
+      ],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 480,
+      "scale_desc": "32 x (3x4 * 4x3 INT32 CSR SpMM, 5 nonzero entries)",
+      "kernel_boundary_aligned": false,
+      "description": "固定输入下重复 32 次的片上驻留批量，用原 C 参考精确校验各轮结果",
+      "timing_scope": "resident"
+    },
+    {
+      "id": "cw30_fir_lowpass_onchip",
+      "suite": "case_world",
+      "src": "src/case_world/cw_onchip_gemmini.c",
+      "ref_c": "ref_c/case_world/cw30_fir_lowpass.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DCW_ONCHIP_CASE=30"
+      ],
+      "libs": [],
+      "work_unit": "sample",
+      "work_count": 512,
+      "scale_desc": "32 x (16 INT32 FIR samples, 4 taps)",
+      "kernel_boundary_aligned": false,
+      "description": "固定输入下重复 32 次的片上驻留批量，用原 C 参考精确校验各轮结果",
+      "timing_scope": "resident"
+    },
+    {
+      "id": "ah02_scaling_onchip",
+      "suite": "aihot_fp32",
+      "description": "AH02 N=64 scale 0.5 resident batch, 15 fixtures, separate DMA",
+      "src": "src/aihot_fp32/ah_ewise_onchip_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah02_scaling.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DONCHIP_REDUCE=0",
+        "-DONCHIP_SCALING=1"
+      ],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 960,
+      "scale_desc": "15 x (N=64 FP32 scaling) resident batch",
+      "timing_scope": "resident"
+    }
+  ]
+}

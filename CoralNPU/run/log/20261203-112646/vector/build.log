@@ -1,0 +1,19 @@
+WARNING: Option 'experimental_downloader_config' is deprecated: Use --downloader_config instead
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --copt has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: 38 targets (1 packages loaded, 0 targets configured)
+Analyzing: 38 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 38 targets (1 packages loaded, 818 targets configured).
+[46 / 136] Compiling examples/run_coral/coral_host.c; 0s linux-sandbox ... (2 actions, 1 running)
+ERROR: /home/pony/ref_hw_survey/repos/coralnpu/examples/run_coral/BUILD.bazel:414:19: Linking examples/run_coral/cw07_DFS.elf failed: (Exit 1): gcc failed: error executing CppLink command (from _coralnpu_v2_binary rule target //examples/run_coral:cw07_DFS) toolchain/wrappers/gcc -o bazel-out/k8-fastbuild-ST-dd8dc713f32d/bin/examples/run_coral/cw07_DFS.elf bazel-out/k8-fastbuild-ST-dd8dc713f32d/bin/examples/run_coral/_objs/cw07_DFS/cw07_DFS.o ... (remaining 24 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+/home/pony/.cache/bazel/_bazel_pony/cache/repos/v1/contents/02b7b40f149fff07669ec659e264ba8b293f32dfef8be541c3c59dd80e38ad18/ae4653ca-3644-4112-a513-bff25c2a1197/riscv64-unknown-elf/bin/ld.bfd: cannot find -latomic: No such file or directory
+collect2: error: ld returned 1 exit status
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 1.453s, Critical Path: 0.40s
+INFO: 21 processes: 29 action cache hit, 3 internal, 18 linux-sandbox.
+ERROR: Build did NOT complete successfully

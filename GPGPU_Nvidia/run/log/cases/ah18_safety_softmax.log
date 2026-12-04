@@ -1,0 +1,16 @@
+case: ah18_safety_softmax
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=rows=16,cols=256,reps=64  grid=1  block=512  active_sm=1/36
+  median_us=31.376  smem_hw_cycles=66964.0  ncu_cycles_max=
+  gflops=41.7746  gbps=66.8394  sass_tc=0  ncu_dram_pct=
+  max_abs_err=8.381903E-09  notes=smem-resident 3-pass FP32 safe softmax (clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=rows=4096,cols=4096  grid=1152  block=256  active_sm=36/36
+  median_us=362.048  smem_hw_cycles=0.0  ncu_cycles_max=853683.0
+  gflops=231.6988  gbps=370.718  sass_tc=0  ncu_dram_pct=81.48
+  max_abs_err=5.529728E-09  notes=3-pass warp-shuffle FP32 safe softmax (CUDA Core + SFU expf)

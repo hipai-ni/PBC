@@ -1,0 +1,16 @@
+case: cw11_spmm
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=M=64,K=64,N=32,NNZ=512,reps=128  grid=1  block=256  active_sm=1/36
+  median_us=185.568  smem_hw_cycles=489607.0  ncu_cycles_max=
+  gflops=22.6025  gbps=14.3059  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident CSR SpMM INT32 (20.3 KB SMEM, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=M=4096,K=4096,N=128,NNZ=131072  grid=1152  block=256  active_sm=36/36
+  median_us=43.616  smem_hw_cycles=0.0  ncu_cycles_max=119079.0
+  gflops=769.3147  gbps=120.5812  sass_tc=0  ncu_dram_pct=15.1
+  max_abs_err=0.0  notes=CSR SpMM INT32 wrap; coalesced row-major output grid-stride

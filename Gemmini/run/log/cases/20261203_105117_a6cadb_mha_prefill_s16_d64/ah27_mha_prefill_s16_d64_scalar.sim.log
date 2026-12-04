@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah27_mha_prefill_s16_d64
+MODE=rocket_scalar
+SCALE=S16/D64/H4/KV_MAX32 FP32 MHA Prefill (279552 MAC + 544 score scales)
+WORK_UNIT=product
+WORK_COUNT=279552
+CYCLES=3763750
+INSTRET=1665228
+E2E_CYCLES=3763750
+E2E_INSTRET=1665228
+CYCLES_PER_WORK_X1000=13463
+E2E_CYCLES_PER_WORK_X1000=13463
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source FP32 candidate; Y and all K/V cache words checked
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

@@ -1,0 +1,22 @@
+case: ah34_mla_decode
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[full | cuda_core | fp32] PASS
+  shape=B=64,KV=512,D=2048,H=16,W=1217208320  grid=multi  block=multi  active_sm=36/36
+  median_us=6599.3922  smem_hw_cycles=0.0  ncu_cycles_max=18606875.0
+  gflops=368.885  gbps=17.7162  sass_tc=0  ncu_dram_pct=3.8631196420677845
+  max_abs_err=2.596062E-07  notes=MLA Batch Decode (online absorption): pure FP32 CUDA Core
+
+[full | cublas_fp32 | fp32] PASS
+  shape=B=64,KV=512,D=2048,H=16,W=1217208320  grid=multi_lib  block=multi  active_sm=-1/36
+  median_us=849.568  smem_hw_cycles=0.0  ncu_cycles_max=2237316.0
+  gflops=2865.476  gbps=137.6184  sass_tc=lib_external  ncu_dram_pct=54.67723305067321
+  max_abs_err=3.967434E-07  notes=MLA Batch Decode (online absorption): cuBLAS pedantic FP32 (TC off)
+
+[full | cublas_fp16_tc | fp16_tc+fp32_norm_sm] PASS
+  shape=B=64,KV=512,D=2048,H=16,W=1217208320  grid=multi_lib  block=multi  active_sm=-1/36
+  median_us=386.304  smem_hw_cycles=0.0  ncu_cycles_max=830365.0
+  gflops=6301.8157  gbps=302.6534  sass_tc=lib_external  ncu_dram_pct=75.91250411565997
+  max_abs_err=1.811236E-05  notes=MLA Batch Decode (online absorption): FP16 TC projections & latent attn + FP32 Norm/RoPE/Softmax

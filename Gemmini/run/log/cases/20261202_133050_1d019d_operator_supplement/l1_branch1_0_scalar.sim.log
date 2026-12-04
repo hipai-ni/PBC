@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=l1_branch1_0
+MODE=rocket_scalar
+SCALE=N=32 UINT32 add + saturating branch
+WORK_UNIT=item
+WORK_COUNT=32
+CYCLES=347
+INSTRET=229
+E2E_CYCLES=347
+E2E_INSTRET=229
+CYCLES_PER_WORK_X1000=10843
+E2E_CYCLES_PER_WORK_X1000=10843
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=direct l1_branch1_0 call; wraparound and threshold boundaries checked afterward
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

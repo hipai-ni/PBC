@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah08_rmsnorm
+MODE=rocket_scalar
+SCALE=16x16 FP32 RMSNorm (256 outputs)
+WORK_UNIT=item
+WORK_COUNT=256
+CYCLES=8522
+INSTRET=3912
+E2E_CYCLES=8522
+E2E_INSTRET=3912
+CYCLES_PER_WORK_X1000=33289
+E2E_CYCLES_PER_WORK_X1000=33289
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/aihot_fp32/ah08_rmsnorm/ah08_rmsnorm.c on Rocket RV64GC FPU
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

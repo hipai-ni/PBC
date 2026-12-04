@@ -1,0 +1,4 @@
+/run/configs/host.local.json
+/build/
+__pycache__/
+*.py[cod]

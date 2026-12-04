@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "description": "远端 Gemmini 测试主机配置模板（严禁写入密码、私钥或个人账号；个人账号通过 configs/host.local.json、环境变量或 CLI 参数提供）",
+  "host_alias": "gemmini-host",
+  "ip": "<REMOTE_HOST_IP>",
+  "port": 22,
+  "user": "",
+  "auth_method": "publickey (~/.ssh/id_ed25519)",
+  "ed25519_fingerprint": "<SSH_HOST_FINGERPRINT>",
+  "kit_root": "/home/tools/gemmini_test_env",
+  "remote_work_dir_template": "/home/{user}/gemmini_work",
+  "sim_bin": "/home/tools/gemmini_test_env/sim/simulator-chipyard.harness-GemminiRocketConfig",
+  "gcc_bin": "/opt/riscv-unified/bin/riscv64-unknown-elf-gcc",
+  "objdump_bin": "/opt/riscv-unified/bin/riscv64-unknown-elf-objdump",
+  "gemmini_hw": {
+    "config_name": "GemminiRocketConfig",
+    "isa": "rv64gc",
+    "abi": "lp64d",
+    "dim": 16,
+    "elem_type": "int8_t",
+    "acc_type": "int32_t",
+    "scratchpad_kb": 256,
+    "accumulator_kb": 64,
+    "rocc_custom_opcode": "0x7b (XCUSTOM_ACC=3)"
+  },
+  "defaults": {
+    "jobs": 8,
+    "max_cycles": 100000000,
+    "timeout_sec": 1200
+  }
+}

@@ -1,0 +1,16 @@
+case: cw31_kalman
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=B=256,N=12,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=38.608  smem_hw_cycles=62173.0  ncu_cycles_max=
+  gflops=40.7393  gbps=61.109  sass_tc=0  ncu_dram_pct=
+  max_abs_err=4.768372E-07  notes=in-SMEM/LDS pure compute (grid=1, block=256, 64 reps, 36KB SMEM, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=B=65536,N=64  grid=256  block=256  active_sm=36/36
+  median_us=516.64  smem_hw_cycles=0.0  ncu_cycles_max=1248395.0
+  gflops=64.9474  gbps=97.4211  sass_tc=0  ncu_dram_pct=38.5
+  max_abs_err=4.768372E-07  notes=batched 1D scalar Kalman filter (1 thread/track); FP32 CUDA/HIP portable

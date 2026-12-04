@@ -1,0 +1,55 @@
+{
+  "run_id": "20261203_162152_62fdfc_normalized_pilot",
+  "build_only": false,
+  "case_source_commit": "9280d2e",
+  "records": [
+    {
+      "case_id": "ah16_gemm_full_64",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 786432,
+      "work_unit": "MAC",
+      "cycles": 10253,
+      "e2e_cycles": 10253,
+      "sim_log": "ah16_gemm_full_64_rocc.sim.log",
+      "log_sha256": "eab1adec185e78c8d621c7a5deb5ae79b115317c49f0e425c8d0f3eea3d91591",
+      "sim_wall_s": 1170.25,
+      "cflags": [
+        "-DMATRIX_N=64",
+        "-DMATRIX_REPEATS=3"
+      ]
+    },
+    {
+      "case_id": "ah16_gemm_full_128",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 4194304,
+      "work_unit": "MAC",
+      "cycles": 25348,
+      "e2e_cycles": 25348,
+      "sim_log": "ah16_gemm_full_128_rocc.sim.log",
+      "log_sha256": "b57755ea590ee57f065dbfce2d22e4df9515274f276f597477f5e4ed0792b30f",
+      "sim_wall_s": 3172.88,
+      "cflags": [
+        "-DMATRIX_N=128",
+        "-DMATRIX_REPEATS=2"
+      ]
+    },
+    {
+      "case_id": "l1_mlayer_onchip",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 65536,
+      "work_unit": "MAC",
+      "cycles": 385,
+      "e2e_cycles": 24698,
+      "sim_log": "l1_mlayer_onchip_rocc.sim.log",
+      "log_sha256": "158a007f095dfa6b2a442a441269329e032a09430b6a049fced9036174fc551b",
+      "sim_wall_s": 666.63,
+      "cflags": []
+    }
+  ],
+  "source_bundle_sha256": "11cb7389bfecb712319c0684cc2ff4cb9885d5ba03b1bd89d89d698e1697fd36",
+  "simulator_config": "GemminiRocketConfig",
+  "sim_bin_sha256": "719bd95a3f47fe779cb94a5041def849e932753910a1c1c6c607d7ad69e36d3d"
+}

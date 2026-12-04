@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw37_NearestNeigh
+MODE=rocket_scalar
+SCALE=19 int32 2D points, top 5
+WORK_UNIT=point
+WORK_COUNT=19
+CYCLES=2902
+INSTRET=1822
+E2E_CYCLES=2902
+E2E_INSTRET=1822
+CYCLES_PER_WORK_X1000=152736
+E2E_CYCLES_PER_WORK_X1000=152736
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=direct nn_topk call; exact ranked indices and returned count
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

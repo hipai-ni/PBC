@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah10_transpose
+MODE=rocket_scalar
+SCALE=32x32 FP32 transpose (1024 outputs)
+WORK_UNIT=item
+WORK_COUNT=1024
+CYCLES=8665
+INSTRET=5327
+E2E_CYCLES=8665
+E2E_INSTRET=5327
+CYCLES_PER_WORK_X1000=8461
+E2E_CYCLES_PER_WORK_X1000=8461
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/aihot_fp32/ah10_transpose/ah10_transpose.c on Rocket RV64GC FPU
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

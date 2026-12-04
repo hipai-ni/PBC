@@ -1,0 +1,64 @@
+WARNING: Option 'experimental_downloader_config' is deprecated: Use --downloader_config instead
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --copt has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: 36 targets (1 packages loaded, 0 targets configured)
+Analyzing: 36 targets (1 packages loaded, 0 targets configured)
+
+Analyzing: 36 targets (114 packages loaded, 13579 targets configured)
+[1 / 1] no actions running
+INFO: Analyzed 36 targets (114 packages loaded, 13579 targets configured).
+[71 / 232] Compiling examples/run_coral/cw07_DFS.c; 0s linux-sandbox ... (2 actions, 1 running)
+INFO: From Compiling examples/run_coral/cw38_gaussian_elim.c:
+examples/run_coral/cw38_gaussian_elim.c: In function 'main':
+examples/run_coral/cw38_gaussian_elim.c:74:20: warning: format '%d' expects argument of type 'int', but argument 3 has type 'int32_t' {aka 'long int'} [-Wformat=]
+   74 |         printf("%s%d", i ? "," : "", x[i]);
+      |                   ~^                 ~~~~
+      |                    |                  |
+      |                    int                int32_t {aka long int}
+      |                   %ld
+INFO: From Compiling examples/run_coral/cw36_matadd.c:
+examples/run_coral/cw36_matadd.c: In function 'main':
+examples/run_coral/cw36_matadd.c:34:20: warning: format '%d' expects argument of type 'int', but argument 3 has type 'int32_t' {aka 'long int'} [-Wformat=]
+   34 |         printf("%s%d", i ? "," : "", C[i]);
+      |                   ~^                 ~~~~
+      |                    |                  |
+      |                    int                int32_t {aka long int}
+      |                   %ld
+[104 / 232] SrecCat examples/run_coral/l1_indirect.vmem; 0s linux-sandbox ... ( 1 action running)
+INFO: From Compiling examples/run_coral/cw14_linear_interpolation.c:
+examples/run_coral/cw14_linear_interpolation.c: In function 'main':
+examples/run_coral/cw14_linear_interpolation.c:68:20: warning: format '%d' expects argument of type 'int', but argument 3 has type 'int32_t' {aka 'long int'} [-Wformat=]
+   68 |         printf("%s%d", i ? "," : "", y[i]);
+      |                   ~^                 ~~~~
+      |                    |                  |
+      |                    int                int32_t {aka long int}
+      |                   %ld
+[174 / 232] Linking examples/run_coral/l1_branch1_0.elf; 0s linux-sandbox ... (2 actions, 1 running)
+INFO: From Compiling examples/run_coral/cw37_NearestNeigh.c:
+examples/run_coral/cw37_NearestNeigh.c: In function 'main':
+examples/run_coral/cw37_NearestNeigh.c:63:20: warning: format '%d' expects argument of type 'int', but argument 3 has type 'int32_t' {aka 'long int'} [-Wformat=]
+   63 |         printf("%s%d", i ? "," : "", out[i]);
+      |                   ~^                 ~~~~~~
+      |                    |                    |
+      |                    int                  int32_t {aka long int}
+      |                   %ld
+INFO: From Compiling examples/run_coral/cw35_bitplane_compression.c:
+examples/run_coral/cw35_bitplane_compression.c: In function 'main':
+examples/run_coral/cw35_bitplane_compression.c:79:20: warning: format '%d' expects argument of type 'int', but argument 2 has type 'int32_t' {aka 'long int'} [-Wformat=]
+   79 |     printf("nzero=%d xor=%d\n", nzero, xacc);
+      |                   ~^            ~~~~~
+      |                    |            |
+      |                    int          int32_t {aka long int}
+      |                   %ld
+examples/run_coral/cw35_bitplane_compression.c:79:27: warning: format '%d' expects argument of type 'int', but argument 3 has type 'int32_t' {aka 'long int'} [-Wformat=]
+   79 |     printf("nzero=%d xor=%d\n", nzero, xacc);
+      |                          ~^            ~~~~
+      |                           |            |
+      |                           int          int32_t {aka long int}
+      |                          %ld
+INFO: Found 36 targets...
+INFO: Elapsed time: 5.762s, Critical Path: 0.17s
+INFO: 170 processes: 62 action cache hit, 1 internal, 169 linux-sandbox.
+INFO: Build completed successfully, 170 total actions

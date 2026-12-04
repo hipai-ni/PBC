@@ -1,0 +1,14 @@
+case: cw34_pkt_proc
+suite: case_world
+device: AMD Radeon RX 9060 XT (RDNA 4 / gfx1200)
+toolchain: ROCm 7.14.0 (gfx1200), hipBLAS/rocBLAS
+
+[smem | hip_core | int32] PASS
+  work=32768.0 packet  grid=1  block=512  active_cu=2/32
+  elapsed_ms=0.16775  cycles_per_work=11.237548828125  cycles_source=smem-clk64
+  evidence=ISA_WMMA=0; prop=2740MHz; BW=13GB/s  max_abs_err=0.0
+
+[full | hip_core | int32] PASS
+  work=1048576.0 packet  grid=1024  block=256  active_cu=32/32
+  elapsed_ms=0.2703  cycles_per_work=0.31184910774230956  cycles_source=hw-sclk
+  evidence=ISA_WMMA=0; live=1210MHz; BW=248GB/s  max_abs_err=0.0

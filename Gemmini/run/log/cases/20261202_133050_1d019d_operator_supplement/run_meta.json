@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "run_id": "20261202_133050_1d019d_operator_supplement",
+  "git_commit": "9bd4951",
+  "gemmini_dirty": true,
+  "source_bundle_sha256": "929f595abeadcfc803cf63fb8d9228f08abe26157fab8b32aa90a37df457cc5a",
+  "bundled_files_sha256": {
+    "manifest.json": "69d34d50e44f1f0c35c616373bd132b33ecfade676da1ce5df6f09d8d5a761a0",
+    "remote_runner.py": "dab400b82d1a72272fa4322f398718a51d980b3bd18c3a7c6004da58f6f9d46d",
+    "src/common/gemmini_bench.h": "3c097d36a64522207792bfc9e055032cc8d115d326f890d1ce07319d1513e2ce",
+    "src/cases/cw35_bitplane_compression_full_gemmini.c": "7f7403c4ad4f3e66ae9023884a93a64e4c473150911ddb53c577fcc60948f0dc",
+    "app_ref/app/case_world/35_bitplane_compression/cw35_bitplane_compression.c": "73a6059fdd65ee0c23b9b723f287a07b130a8b7b71328c19902d3a6ef5089771",
+    "src/cases/cw36_matadd_gemmini.c": "bcb6363289edf8fefd4858dd3913cf540c889fdd5fe9c21a6ee09daeec993c15",
+    "app_ref/app/case_world/36_matadd/cw36_matadd.c": "d097e59140768b80c5edce4d87bcd769bb9df1d42171ee094a01441c43eba536",
+    "src/cases/ai32_ah25_attn_gemmini.c": "e4c1dc8842441d4ed89f23d32dfcf079a86482337e9f001e1827b724a17d197e",
+    "app_ref/app/aihot_int32/ah25_attn/ah25_attn.c": "798751a1730f6e351d0f519cff79af5d69b6e0e95a5e99cec765547adc672ec5",
+    "src/cases/ai32_ah27_mha_gemmini.c": "1e971fbf91f4a08de799611ce8306d3f31d1e2a0ca9e59dd69d466656b6b8de5",
+    "app_ref/app/aihot_int32/ah27_mha/ah27_mha.c": "68fff37a6ea0b98bc5c8e2084894426391ad1ff3deb314f84e70999645549e41",
+    "src/cases/l1_branch1_0_gemmini.c": "9e40d95e9ca1069047330adb0941a48f8235e6d60a64c5d5f57d65b8db9f7715",
+    "app_ref/app/l1/3_branch1_0/l1_branch1_0.c": "8b775a0ad61aa0865d34dba8baecb132798dba02f918689259537804d164ead3",
+    "app_ref/sw/design/cpu/perf_monitor.h": "290647c8d0f6bdf1975e412ea72b3af0f4a50c89d1a8fd32bd4d447d1aa2b46d"
+  },
+  "remote_host": "s202",
+  "remote_run_rel": "runs/20261202_133050_1d019d_operator_supplement",
+  "remote_rc": 0,
+  "fetch_verify_errors": [],
+  "archive_scope": "Selected tasks from original simulation batch",
+  "original_source_bundle_sha256": "5d39f41dfee1c5b1eb294696516d55e8b9d02ee3cb7db207b2697d8458bf098c",
+  "omitted_superseded_jobs": [
+    "ai32_ah25_attn_scalar",
+    "ai32_ah27_mha_scalar"
+  ]
+}

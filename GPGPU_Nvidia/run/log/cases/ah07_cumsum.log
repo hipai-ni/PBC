@@ -1,0 +1,16 @@
+case: ah07_cumsum
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=N=2048,REPS=64(SMEM)  grid=1  block=256  active_sm=1/36
+  median_us=33.664  smem_hw_cycles=51350.0  ncu_cycles_max=
+  gflops=3.8935  gbps=31.1483  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=pure in-SMEM/LDS clock64 FP32 cumsum (1 SM/CU)
+
+[full | cuda_core | fp32] PASS
+  shape=N=16777216  grid=8192  block=256  active_sm=36/36
+  median_us=832.8  smem_hw_cycles=0.0  ncu_cycles_max=2310361.0
+  gflops=20.1456  gbps=322.3288  sass_tc=0  ncu_dram_pct=61.46999493152801
+  max_abs_err=0.0  notes=3-pass hierarchical parallel block-scan FP32 cumsum (CUDA Core)

@@ -1,0 +1,25 @@
+PHASE_INPUT_PREP_CYCLES=144630
+PHASE_INVOKE_TO_COMPLETE_CYCLES=3525
+PHASE_OUTPUT_RESTORE_CYCLES=61843
+CONV_GEMM_M=64 N=64 K=72 K_STRIDE=80 OUTPUT_VALUES=4096
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah23_conv_full_64
+MODE=gemmini_rocc
+SCALE=N1/C8/OC64/10x10 3x3 valid conv, FP32 dyadic to INT8, INT32 accumulation, FP32 output
+WORK_UNIT=MAC
+WORK_COUNT=294912
+CYCLES=3525
+INSTRET=123
+E2E_CYCLES=209998
+E2E_INSTRET=105693
+CYCLES_PER_WORK_X1000=11
+E2E_CYCLES_PER_WORK_X1000=712
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=FP32 inputs and weights on the 1/8 grid. Input prep includes im2col, conversion to signed INT8 and zero padding of K stride. WS preserves full INT32 output. Recovery multiplies results by 1/64 and writes FP32 NCHW. Direct convolution reference outside timing.
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

@@ -1,0 +1,27 @@
+ONCHIP_REPEATS=15
+ONCHIP_WORK_PER_FIXTURE=64
+OUTPUTS_CHECKED=960
+PHASE_PACK_AND_MVIN_CYCLES=1360
+PHASE_ONCHIP_CYCLES=1074
+PHASE_MVOUT_AND_RESTORE_CYCLES=30437
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah01_ew_add_onchip
+MODE=gemmini_rocc
+SCALE=15 x (N=64 FP32 elementwise add) resident batch
+WORK_UNIT=item
+WORK_COUNT=960
+CYCLES=1074
+INSTRET=745
+E2E_CYCLES=32871
+E2E_INSTRET=8982
+CYCLES_PER_WORK_X1000=1118
+E2E_CYCLES_PER_WORK_X1000=34240
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=WS INT8; inputs resident; reused ones; accumulator outputs; timed issue, compute, fence; DMA separate
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

@@ -1,0 +1,14 @@
+case: cw20_maxpool2d
+suite: case_world
+device: AMD Radeon RX 9060 XT (RDNA 4 / gfx1200)
+toolchain: ROCm 7.14.0 (gfx1200), hipBLAS/rocBLAS
+
+[smem | hip_core | int32] PASS
+  work=131072.0 window  grid=1  block=512  active_cu=2/32
+  elapsed_ms=0.05075  cycles_per_work=0.3303985595703125  cycles_source=smem-clk64
+  evidence=ISA_WMMA=0; live=2741MHz; BW=52GB/s  max_abs_err=0.0
+
+[full | hip_core | int32] PASS
+  work=4194304.0 window  grid=1024  block=256  active_cu=32/32
+  elapsed_ms=0.28775  cycles_per_work=0.18915221691131592  cycles_source=hw-sclk
+  evidence=ISA_WMMA=0; live=2757MHz; BW=292GB/s  max_abs_err=0.0

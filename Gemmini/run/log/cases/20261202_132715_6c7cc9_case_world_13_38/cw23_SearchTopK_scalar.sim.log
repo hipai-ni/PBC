@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw23_SearchTopK
+MODE=rocket_scalar
+SCALE=2x6 INT32 row-wise top-3
+WORK_UNIT=item
+WORK_COUNT=12
+CYCLES=1488
+INSTRET=767
+E2E_CYCLES=1488
+E2E_INSTRET=767
+CYCLES_PER_WORK_X1000=124000
+E2E_CYCLES_PER_WORK_X1000=124000
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=default CaseWorld frame; both outputs, lower-index ties and guards
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

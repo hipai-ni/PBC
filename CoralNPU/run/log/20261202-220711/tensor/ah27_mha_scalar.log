@@ -1,0 +1,9 @@
+
+        SystemC 2.3.4-Accellera --- redacted redacted
+        Copyright (c) 1996-2022 by all Contributors,
+        ALL RIGHTS RESERVED
+ah27_mha y0=1 y31=1 sum0=-4 errors=0
+cycle u 152980 t 13532 o 46312 total 214134
+ah27_mha: PASS
+
+Info: /OSCI/SystemC: Simulation stopped by user.

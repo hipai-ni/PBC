@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ai32_ah15_gemv
+MODE=gemmini_rocc
+SCALE=M=2 K=2 INT32 gemv
+WORK_UNIT=MAC
+WORK_COUNT=4
+CYCLES=483
+INSTRET=120
+E2E_CYCLES=569
+E2E_INSTRET=149
+CYCLES_PER_WORK_X1000=120750
+E2E_CYCLES_PER_WORK_X1000=142250
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Original 2x2 fixture; exact INT8 packing, Gemmini WS full-width INT32 result and unpack included in E2E
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

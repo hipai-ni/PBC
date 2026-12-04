@@ -1,0 +1,22 @@
+case: ah15_gemv
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=M=128,K=64,reps=64  grid=1  block=512  active_sm=1/36
+  median_us=71.536  smem_hw_cycles=128781.0  ncu_cycles_max=
+  gflops=14.658  gbps=30.0031  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS warp-per-row FP32 GEMV (M=128,K=64, 32.75KB SMEM, grid=1, block=512, 64 reps, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=M=4096,K=4096  grid=512  block=256  active_sm=36/36
+  median_us=165.136  smem_hw_cycles=0.0  ncu_cycles_max=414885.0
+  gflops=203.1927  gbps=406.5839  sass_tc=0  ncu_dram_pct=95.09
+  max_abs_err=0.0  notes=warp-per-row float4 coalesced FP32 GEMV (CUDA Core)
+
+[full | cublas_fp32 | fp32] PASS
+  shape=M=4096,K=4096  grid=lib  block=lib  active_sm=-1/36
+  median_us=168.528  smem_hw_cycles=0.0  ncu_cycles_max=423763.0
+  gflops=199.103  gbps=398.4005  sass_tc=lib_external  ncu_dram_pct=93.54
+  max_abs_err=0.0  notes=cuBLAS SGEMV with CUBLAS_PEDANTIC_MATH (TC disabled)

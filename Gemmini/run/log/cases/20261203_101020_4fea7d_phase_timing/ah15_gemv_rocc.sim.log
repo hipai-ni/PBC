@@ -1,0 +1,24 @@
+PHASE_INPUT_PREP_CYCLES=4537
+PHASE_INVOKE_TO_COMPLETE_CYCLES=638
+PHASE_OUTPUT_RESTORE_CYCLES=445
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah15_gemv
+MODE=gemmini_rocc
+SCALE=16x16 FP32/INT8-scaled GEMV (256 MAC)
+WORK_UNIT=MAC
+WORK_COUNT=256
+CYCLES=638
+INSTRET=117
+E2E_CYCLES=5620
+E2E_INSTRET=3206
+CYCLES_PER_WORK_X1000=2492
+E2E_CYCLES_PER_WORK_X1000=21953
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Gemmini WS 16x1x16 full_C=true exact dyadic scale=8 vs gemv_fp32; E2E includes quant+compute+dequant
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

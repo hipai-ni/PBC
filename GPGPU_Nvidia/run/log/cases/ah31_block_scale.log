@@ -1,0 +1,16 @@
+case: ah31_block_scale
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=groups=256,n=16,reps=128  grid=1  block=1024  active_sm=1/36
+  median_us=25.248  smem_hw_cycles=51590.0  ncu_cycles_max=
+  gflops=0.0  gbps=171.3156  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident INT32 block scale (transposed zero-bank-conflict, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=groups=1048576,n=16  grid=1152  block=256  active_sm=36/36
+  median_us=481.088  smem_hw_cycles=0.0  ncu_cycles_max=1332590.0
+  gflops=0.0  gbps=287.7063  sass_tc=0  ncu_dram_pct=55.61
+  max_abs_err=0.0  notes=INT32 amax + __clz(FLO) + shift block scale matching ah31_block_scale.c (INT32 CUDA Core)

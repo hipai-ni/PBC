@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ai32_ah27_mha
+MODE=gemmini_rocc
+SCALE=D=32 H=2 KV=7+1 INT32 MHA decode U/T/O
+WORK_UNIT=MAC
+WORK_COUNT=4608
+CYCLES=592
+INSTRET=119
+E2E_CYCLES=51369
+E2E_INSTRET=34517
+CYCLES_PER_WORK_X1000=128
+E2E_CYCLES_PER_WORK_X1000=11147
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Wo only on Gemmini (exact INT8); E2E includes scalar U/T and KV cache updates, packing and output
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

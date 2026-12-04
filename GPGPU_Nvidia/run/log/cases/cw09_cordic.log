@@ -1,0 +1,16 @@
+case: cw09_cordic
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=N=2048,iter=16x2,reps=64  grid=1  block=512  active_sm=1/36
+  median_us=195.232  smem_hw_cycles=528253.0  ncu_cycles_max=
+  gflops=107.4185  gbps=10.7418  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident Q1.15 CORDIC (32 KB SMEM, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=N=4194304,iter=16x2  grid=1152  block=256  active_sm=36/36
+  median_us=204.112  smem_hw_cycles=0.0  ncu_cycles_max=493347.0
+  gflops=3287.8451  gbps=328.7845  sass_tc=0  ncu_dram_pct=61.81
+  max_abs_err=0.0  notes=Q1.15 circular CORDIC (cossin+atan2, 16 iters); 1 thread per angle

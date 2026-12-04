@@ -1,0 +1,16 @@
+case: l1_indirect
+suite: l1
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | uint32] PASS
+  shape=N=4096,bins=256,reps=64,valid=3584  grid=1  block=1024  active_sm=1/36
+  median_us=27.6  smem_hw_cycles=31298.5  ncu_cycles_max=
+  gflops=8.3107  gbps=104.4777  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem tier: 4096 indices (vec4 load) + 256 bins shared-memory atomicAdd histogram (block=1024), 64 reps, clock64()
+
+[full | cuda_core | uint32] PASS
+  shape=N=16777216,valid=14680064  grid=1152  block=256  active_sm=36/36
+  median_us=3918.9121  smem_hw_cycles=0.0  ncu_cycles_max=10483016.0
+  gflops=3.746  gbps=47.092  sass_tc=0  ncu_dram_pct=23.44
+  max_abs_err=0.0  notes=range-checked global atomicAdd uint32 wrap histogram; denom includes invalid indices matching UPU

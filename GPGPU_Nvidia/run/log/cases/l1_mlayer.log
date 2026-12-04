@@ -1,0 +1,16 @@
+case: l1_mlayer
+suite: l1
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | uint32] PASS
+  shape=M=32,K=32,N=32,reps=64  grid=1  block=128  active_sm=1/36
+  median_us=31.888  smem_hw_cycles=45295.0  ncu_cycles_max=
+  gflops=131.5324  gbps=24.6623  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem tier: 32x32x32 uint32 GEMM resident in 12KB shared memory (block=128), 64 reps, clock64()
+
+[full | cuda_core | uint32] PASS
+  shape=M=1024,K=1024,N=1024  grid=256  block=256  active_sm=36/36
+  median_us=242.832  smem_hw_cycles=0.0  ncu_cycles_max=666667.0
+  gflops=8843.4954  gbps=51.8174  sass_tc=0  ncu_dram_pct=7.26
+  max_abs_err=0.0  notes=64x64x16 shared-mem 4x4 reg-tiled; pure UINT32 CUDA Core

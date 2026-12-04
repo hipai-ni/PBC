@@ -1,0 +1,16 @@
+case: ah05_reduce
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=rows=16,cols=512,reps=64  grid=1  block=512  active_sm=1/36
+  median_us=34.336  smem_hw_cycles=49034.0  ncu_cycles_max=
+  gflops=15.2693  gbps=61.1966  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS pure compute (grid=1, block=256, 64 reps, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=rows=4096,cols=4096  grid=1152  block=256  active_sm=36/36
+  median_us=164.608  smem_hw_cycles=0.0  ncu_cycles_max=414052.0
+  gflops=101.9222  gbps=407.7885  sass_tc=0  ncu_dram_pct=95.36
+  max_abs_err=0.0  notes=float4 warp-shuffle row sum reduction (CUDA Core)

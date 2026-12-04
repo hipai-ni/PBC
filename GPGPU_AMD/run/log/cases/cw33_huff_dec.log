@@ -1,0 +1,14 @@
+case: cw33_huff_dec
+suite: case_world
+device: AMD Radeon RX 9060 XT (RDNA 4 / gfx1200)
+toolchain: ROCm 7.14.0 (gfx1200), hipBLAS/rocBLAS
+
+[smem | hip_core | uint8] PASS
+  work=1048576.0 symbol  grid=1  block=256  active_cu=2/32
+  elapsed_ms=2.4067998999999998  cycles_per_work=6.913031578063965  cycles_source=smem-clk64
+  evidence=ISA_WMMA=0; prop=2740MHz  max_abs_err=0.0
+
+[full | hip_core | uint8] PASS
+  work=4194304.0 symbol  grid=128  block=256  active_cu=32/32
+  elapsed_ms=0.9922000000000001  cycles_per_work=0.7284555387496948  cycles_source=hw-sclk
+  evidence=ISA_WMMA=0; live=3079MHz  max_abs_err=0.0

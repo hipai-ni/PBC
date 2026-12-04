@@ -1,0 +1,16 @@
+case: cw33_huff_dec
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | uint8] PASS
+  shape=B=256,N=64,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=1652.56  smem_hw_cycles=4534466.0  ncu_cycles_max=
+  gflops=0.0  gbps=0.7962  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS pure compute (grid=1, block=256, 64 reps, 38.5KB SMEM, clock64)
+
+[full | cuda_core | uint8] PASS
+  shape=B=32768,N=128  grid=128  block=256  active_sm=36/36
+  median_us=327.68  smem_hw_cycles=0.0  ncu_cycles_max=904451.0
+  gflops=0.0  gbps=16.0187  sass_tc=0  ncu_dram_pct=1.26
+  max_abs_err=0.0  notes=batched integer Huffman bitstream decoder (1 thread/stream); CUDA/HIP portable

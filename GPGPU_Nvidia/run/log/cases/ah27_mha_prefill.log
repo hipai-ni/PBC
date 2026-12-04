@@ -1,0 +1,28 @@
+case: ah27_mha_prefill
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=S=16,D=32,H=2,reps=32  grid=1  block=256  active_sm=1/36
+  median_us=115.84  smem_hw_cycles=301947.0  ncu_cycles_max=
+  gflops=41.0166  gbps=6.789  sass_tc=0  ncu_dram_pct=
+  max_abs_err=3.576279E-07  notes=smem-resident full FP32 MHA causal prefill (30.2 KB SMEM, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=S=512,D=2048,H=16  grid=1152  block=16x16  active_sm=36/36
+  median_us=11444.5281  smem_hw_cycles=0.0  ncu_cycles_max=32094765.0
+  gflops=1595.1473  gbps=7.3298  sass_tc=0  ncu_dram_pct=1.998975141896194
+  max_abs_err=2.132729E-06  notes=full FP32 MHA causal prefill: tiled GEMM + causal attn (CUDA Core)
+
+[full | cublas_fp32 | fp32] PASS
+  shape=S=512,D=2048,H=16  grid=lib  block=lib  active_sm=-1/36
+  median_us=1560.576  smem_hw_cycles=0.0  ncu_cycles_max=4236695.0
+  gflops=11698.058  gbps=53.7533  sass_tc=lib_external  ncu_dram_pct=19.221272692511505
+  max_abs_err=2.723187E-06  notes=full FP32 MHA prefill: cuBLAS SGEMM/Batched (TC disabled) + causal softmax
+
+[full | cublas_fp16_tc | fp16_in_fp32_acc] PASS
+  shape=S=512,D=2048,H=16  grid=lib  block=lib  active_sm=-1/36
+  median_us=604.336  smem_hw_cycles=0.0  ncu_cycles_max=1758069.0
+  gflops=30207.8783  gbps=138.807  sass_tc=lib_external  ncu_dram_pct=38.05798183120231
+  max_abs_err=0.0001171231  notes=full MHA prefill: cuBLAS FP16->FP32 Tensor Core GEMMs + FP32 causal softmax

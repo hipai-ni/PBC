@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ai32_ah26_kvcache
+MODE=gemmini_rocc
+SCALE=KV=2 D=2 INT32 hard attention
+WORK_UNIT=item
+WORK_COUNT=2
+CYCLES=477
+INSTRET=119
+E2E_CYCLES=569
+E2E_INSTRET=152
+CYCLES_PER_WORK_X1000=238500
+E2E_CYCLES_PER_WORK_X1000=284500
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Exact Q*K transpose on Gemmini; E2E includes packing, readback, Rocket argmax and V gather
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

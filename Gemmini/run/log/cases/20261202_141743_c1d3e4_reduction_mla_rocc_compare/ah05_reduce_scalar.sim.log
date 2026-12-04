@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah05_reduce
+MODE=rocket_scalar
+SCALE=32x32 FP32 row sum reduce (1024 inputs)
+WORK_UNIT=item
+WORK_COUNT=1024
+CYCLES=6640
+INSTRET=4302
+E2E_CYCLES=6640
+E2E_INSTRET=4302
+CYCLES_PER_WORK_X1000=6484
+E2E_CYCLES_PER_WORK_X1000=6484
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Same-source app/aihot_fp32/ah05_reduce/ah05_reduce.c on Rocket RV64GC FPU
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

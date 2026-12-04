@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ai32_ah05_reduce
+MODE=gemmini_rocc
+SCALE=2x2 INT32 row sum reduce
+WORK_UNIT=item
+WORK_COUNT=4
+CYCLES=475
+INSTRET=119
+E2E_CYCLES=576
+E2E_INSTRET=145
+CYCLES_PER_WORK_X1000=118750
+E2E_CYCLES_PER_WORK_X1000=144000
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Original INT32 row sums via Gemmini WS GEMV with an all-ones column; exact input packing and full-width output unpack included in E2E
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

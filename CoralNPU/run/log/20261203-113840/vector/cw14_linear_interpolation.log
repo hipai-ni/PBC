@@ -1,0 +1,9 @@
+
+        SystemC 2.3.4-Accellera --- redacted redacted
+        Copyright (c) 1996-2022 by all Contributors,
+        ALL RIGHTS RESERVED
+EXPECT=0,50,150,250,350,450,550,650,750,850,950,1050,1150,1250,1350,1500
+LAT linear_interpolation cycles=5809
+linear_interpolation: PASS
+
+Info: /OSCI/SystemC: Simulation stopped by user.

@@ -1,0 +1,16 @@
+case: ah14_index_add
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=N=128,D=32,R=64,reps=64  grid=1  block=512  active_sm=1/36
+  median_us=54.24  smem_hw_cycles=78941.5  ncu_cycles_max=
+  gflops=4.833  gbps=58.6006  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS atomicAdd scatter-add (N=128,D=32,R=64, 24.5KB SMEM, grid=1, block=512, 64 reps, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=N=16384,D=1024,R=4096  grid=1152  block=256  active_sm=36/36
+  median_us=268.016  smem_hw_cycles=0.0  ncu_cycles_max=704276.0
+  gflops=62.5978  gbps=751.4183  sass_tc=0  ncu_dram_pct=90.06
+  max_abs_err=7.450581E-09  notes=FP32 atomicAdd scatter-add across rows (CUDA Core)

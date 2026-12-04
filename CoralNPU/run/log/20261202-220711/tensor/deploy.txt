@@ -1,0 +1,1 @@
+highest throughput on this model is the vector program. vtfmm is a hand rewrite and is slower on these shapes. copt: none. sim: vme_core_mini_axi_sim (highmem: vme_core_mini_highmem_axi_sim).

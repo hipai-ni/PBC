@@ -1,0 +1,16 @@
+case: cw37_knn
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=B=256,N=16,K=4,reps=32  grid=1  block=256  active_sm=1/36
+  median_us=33.392  smem_hw_cycles=46891.0  ncu_cycles_max=
+  gflops=78.505  gbps=38.2712  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS pure compute (grid=1, block=256, 32 reps, 39KB SMEM, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=B=65536,N=64,K=8  grid=256  block=256  active_sm=36/36
+  median_us=1648.64  smem_hw_cycles=0.0  ncu_cycles_max=4528653.0
+  gflops=101.764  gbps=22.1019  sass_tc=0  ncu_dram_pct=7.76
+  max_abs_err=0.0  notes=batched 2D kNN top-k squared distance (1 thread/query); INT32 CUDA/HIP portable

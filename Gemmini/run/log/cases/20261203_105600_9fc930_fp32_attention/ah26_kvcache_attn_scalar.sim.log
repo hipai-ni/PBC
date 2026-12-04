@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah26_kvcache_attn
+MODE=rocket_scalar
+SCALE=B2/Hq4/Hkv2/KV16/Dh16 FP32 GQA Decode (4096 MAC)
+WORK_UNIT=product
+WORK_COUNT=4096
+CYCLES=82439
+INSTRET=52155
+E2E_CYCLES=82439
+E2E_INSTRET=52155
+CYCLES_PER_WORK_X1000=20126
+E2E_CYCLES_PER_WORK_X1000=20126
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=current source FP32 GQA; default fixture timed, nonconstant V independently checked
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

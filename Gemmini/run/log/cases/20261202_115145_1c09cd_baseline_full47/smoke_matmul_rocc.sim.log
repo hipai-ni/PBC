@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=smoke_matmul
+MODE=gemmini_rocc
+SCALE=16x16x16 INT8 matmul (C=A*I)
+WORK_UNIT=MAC
+WORK_COUNT=4096
+CYCLES=527
+INSTRET=116
+E2E_CYCLES=527
+E2E_INSTRET=116
+CYCLES_PER_WORK_X1000=128
+E2E_CYCLES_PER_WORK_X1000=128
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=tiled_matmul_auto WS INT8 smoke baseline (native int8, E2E==kernel)
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

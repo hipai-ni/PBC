@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw26_rleDecode
+MODE=rocket_scalar
+SCALE=8 int32 run pairs, output capped at 12 words
+WORK_UNIT=word
+WORK_COUNT=12
+CYCLES=300
+INSTRET=147
+E2E_CYCLES=300
+E2E_INSTRET=147
+CYCLES_PER_WORK_X1000=25000
+E2E_CYCLES_PER_WORK_X1000=25000
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=direct rleDecode call; zero/negative lengths, truncated output, cap guard
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

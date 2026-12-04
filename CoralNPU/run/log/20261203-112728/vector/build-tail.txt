@@ -1,0 +1,18 @@
+WARNING: Option 'experimental_downloader_config' is deprecated: Use --downloader_config instead
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 37 targets (0 packages loaded, 0 targets configured)
+Analyzing: 37 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 37 targets (0 packages loaded, 0 targets configured).
+ERROR: /home/pony/ref_hw_survey/repos/coralnpu/examples/run_coral/BUILD.bazel:456:19: Linking examples/run_coral/cw13_dgeev.elf failed: (Exit 1): gcc failed: error executing CppLink command (from _coralnpu_v2_binary rule target //examples/run_coral:cw13_dgeev) toolchain/wrappers/gcc -o bazel-out/k8-fastbuild-ST-dd8dc713f32d/bin/examples/run_coral/cw13_dgeev.elf bazel-out/k8-fastbuild-ST-dd8dc713f32d/bin/examples/run_coral/_objs/cw13_dgeev/cw13_dgeev.o ... (remaining 23 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+/home/pony/.cache/bazel/_bazel_pony/cache/repos/v1/contents/02b7b40f149fff07669ec659e264ba8b293f32dfef8be541c3c59dd80e38ad18/ae4653ca-3644-4112-a513-bff25c2a1197/riscv64-unknown-elf/bin/ld.bfd: bazel-out/k8-fastbuild-ST-dd8dc713f32d/bin/examples/run_coral/cw13_dgeev.elf section `.text' will not fit in region `ITCM'
+/home/pony/.cache/bazel/_bazel_pony/cache/repos/v1/contents/02b7b40f149fff07669ec659e264ba8b293f32dfef8be541c3c59dd80e38ad18/ae4653ca-3644-4112-a513-bff25c2a1197/riscv64-unknown-elf/bin/ld.bfd: region `ITCM' overflowed by 672 bytes
+collect2: error: ld returned 1 exit status
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.794s, Critical Path: 0.18s
+INFO: 21 processes: 4 action cache hit, 3 internal, 18 linux-sandbox.
+ERROR: Build did NOT complete successfully

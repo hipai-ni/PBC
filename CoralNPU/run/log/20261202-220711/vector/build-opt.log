@@ -1,0 +1,21 @@
+Starting local Bazel server (9.1.0) and connecting to it...
+WARNING: Option 'experimental_downloader_config' is deprecated: Use --downloader_config instead
+Computing main repo mapping: 
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Analyzing: 9 targets (6 packages loaded, 6 targets configured)
+Analyzing: 9 targets (6 packages loaded, 6 targets configured)
+
+Analyzing: 9 targets (109 packages loaded, 3251 targets configured)
+
+INFO: Analyzed 9 targets (119 packages loaded, 13475 targets configured).
+[7 / 34] checking cached actions
+[19 / 70] [Scann] Compiling toolchain/crt/cxx_guards.cc ... (2 actions, 0 running)
+[28 / 70] Linking examples/run_coral/ah17_maxpool2d.elf; 0s linux-sandbox ... (2 actions, 1 running)
+[47 / 70] Compiling examples/run_coral/ah27_mha_svt.c; 0s linux-sandbox ... (2 actions, 1 running)
+[67 / 70] [Prepa] Linking examples/run_coral/ah27_mha_pipe.elf
+INFO: Found 9 targets...
+INFO: Elapsed time: 13.884s, Critical Path: 1.31s
+INFO: 49 processes: 21 action cache hit, 1 internal, 48 linux-sandbox.
+INFO: Build completed successfully, 49 total actions

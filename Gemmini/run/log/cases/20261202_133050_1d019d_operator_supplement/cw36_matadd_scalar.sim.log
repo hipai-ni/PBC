@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw36_matadd
+MODE=rocket_scalar
+SCALE=64 flattened int32 elements
+WORK_UNIT=element
+WORK_COUNT=64
+CYCLES=576
+INSTRET=522
+E2E_CYCLES=576
+E2E_INSTRET=522
+CYCLES_PER_WORK_X1000=9000
+E2E_CYCLES_PER_WORK_X1000=9000
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=direct matadd call; exact modulo-2^32 sum including both wraparound directions
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

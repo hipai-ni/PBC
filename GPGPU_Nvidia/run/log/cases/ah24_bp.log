@@ -1,0 +1,28 @@
+case: ah24_bp
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=M=32,K=32,N=32,reps=64  grid=1  block=512  active_sm=1/36
+  median_us=167.504  smem_hw_cycles=401834.5  ncu_cycles_max=
+  gflops=50.08  gbps=7.825  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem tier: 32x32x32 FP32 GEMM_NT + GEMM_TN resident in 20KB SMEM/LDS, 64 reps, clock64()
+
+[full | cuda_core | fp32] PASS
+  shape=M=2048,K=2048,N=2048  grid=1152+1152  block=16x16  active_sm=36/36
+  median_us=20505.6963  smem_hw_cycles=0.0  ncu_cycles_max=57793933.0
+  gflops=1675.6192  gbps=4.0909  sass_tc=0  ncu_dram_pct=0.9300521617035477
+  max_abs_err=0.0  notes=16x16 shared-mem tiled FP32 GEMM_NT + GEMM_TN (CUDA Core)
+
+[full | cublas_fp32 | fp32] PASS
+  shape=M=2048,K=2048,N=2048  grid=lib  block=lib  active_sm=-1/36
+  median_us=2210.624  smem_hw_cycles=0.0  ncu_cycles_max=6150854.0
+  gflops=15543.0045  gbps=37.9468  sass_tc=lib_external  ncu_dram_pct=14.143721132057435
+  max_abs_err=0.0  notes=2x cuBLAS SGEMM (dX + dW) with CUBLAS_PEDANTIC_MATH (TC disabled)
+
+[full | cublas_fp16_tc | fp16_in_fp32_acc] PASS
+  shape=M=2048,K=2048,N=2048  grid=lib  block=lib  active_sm=-1/36
+  median_us=707.168  smem_hw_cycles=0.0  ncu_cycles_max=1966116.0
+  gflops=48587.8026  gbps=118.6226  sass_tc=lib_external  ncu_dram_pct=12.215146578330069
+  max_abs_err=0.0  notes=2x cuBLAS GemmEx FP16->FP32 (dX + dW, Tensor Core)

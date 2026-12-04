@@ -1,0 +1,16 @@
+case: cw30_fir
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=N=4096,Taps=32,reps=64  grid=1  block=512  active_sm=1/36
+  median_us=76.576  smem_hw_cycles=143356.0  ncu_cycles_max=
+  gflops=219.0923  gbps=27.4935  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS pure compute (grid=1, block=512, 64 reps, 32.1KB SMEM, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=N=4194304,Taps=32  grid=1152  block=256  active_sm=36/36
+  median_us=127.744  smem_hw_cycles=0.0  ncu_cycles_max=358002.0
+  gflops=2101.3546  gbps=262.6703  sass_tc=0  ncu_dram_pct=32.5
+  max_abs_err=0.0  notes=shared-memory halo tiled 1D causal FIR (int32 wrap)

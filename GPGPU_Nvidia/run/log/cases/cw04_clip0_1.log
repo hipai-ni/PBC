@@ -1,0 +1,16 @@
+case: cw04_clip0_1
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=N=4096,reps=64  grid=1  block=1024  active_sm=1/36
+  median_us=27.536  smem_hw_cycles=19615.0  ncu_cycles_max=
+  gflops=19.0401  gbps=76.1604  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS pure compute (grid=1, block=512, 64 reps, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=N=8388608  grid=1152  block=256  active_sm=36/36
+  median_us=176.8  smem_hw_cycles=0.0  ncu_cycles_max=304500.0
+  gflops=94.8938  gbps=379.575  sass_tc=0  ncu_dram_pct=90.82
+  max_abs_err=0.0  notes=float4 vectorized grid-stride; FP32 clip [0,1]

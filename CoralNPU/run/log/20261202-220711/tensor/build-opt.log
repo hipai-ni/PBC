@@ -1,0 +1,13 @@
+WARNING: Option 'experimental_downloader_config' is deprecated: Use --downloader_config instead
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 4 targets (1 packages loaded, 0 targets configured)
+Analyzing: 4 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 4 targets (1 packages loaded, 21 targets configured).
+[34 / 40] Compiling examples/run_coral/ah16_gemm.c; 0s linux-sandbox ... (2 actions, 1 running)
+INFO: Found 4 targets...
+INFO: Elapsed time: 1.447s, Critical Path: 0.49s
+INFO: 17 processes: 9 action cache hit, 1 internal, 16 linux-sandbox.
+INFO: Build completed successfully, 17 total actions

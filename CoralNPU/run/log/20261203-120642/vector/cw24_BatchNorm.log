@@ -1,0 +1,11 @@
+
+        SystemC 2.3.4-Accellera --- redacted redacted
+        Copyright (c) 1996-2022 by all Contributors,
+        ALL RIGHTS RESERVED
+LAT BatchNorm cycles=291
+[BatchNorm] n=16 mean=10 var=4 gamma=6 beta=5 eps=0
+[BatchNorm] scale=3 bias=-25
+y[0]=0x0368ffe7 y[15]=0x03690014
+RESULT: PASS
+
+Info: /OSCI/SystemC: Simulation stopped by user.

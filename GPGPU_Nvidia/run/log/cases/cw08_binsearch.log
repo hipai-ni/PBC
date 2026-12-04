@@ -1,0 +1,16 @@
+case: cw08_binsearch
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=N=4096,Q=2048,reps=128  grid=1  block=512  active_sm=1/36
+  median_us=400.736  smem_hw_cycles=1101788.0  ncu_cycles_max=
+  gflops=23.5496  gbps=36.6328  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident binary search (32 KB SMEM, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=N=65536,Q=2097152  grid=1152  block=256  active_sm=36/36
+  median_us=300.448  smem_hw_cycles=0.0  ncu_cycles_max=859114.0
+  gflops=335.044  gbps=502.566  sass_tc=0  ncu_dram_pct=5.89
+  max_abs_err=0.0  notes=batched binary search; 1 thread per query (grid-stride)

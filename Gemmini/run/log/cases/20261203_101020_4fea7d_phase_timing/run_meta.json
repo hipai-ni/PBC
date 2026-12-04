@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "run_id": "20261203_101020_4fea7d_phase_timing",
+  "cli_args": [
+    "--case",
+    "l1_mlayer",
+    "ah15_gemv",
+    "--mode",
+    "both",
+    "--jobs",
+    "4",
+    "--no-publish",
+    "--tag",
+    "phase_timing"
+  ],
+  "git_commit": "ff720a6",
+  "gemmini_dirty": true,
+  "source_bundle_sha256": "2f7247225c8234b7efedd7384d89c714d3ecd8e065bba6ba70aa637ceb6b3b3c",
+  "bundled_files_sha256": {
+    "manifest.json": "5f0f0f54079693be7e6bdbf5ac4cd0006c877f6ef9c5091a4fdf592395bc86c4",
+    "remote_runner.py": "8e3227f5ee01dc93584c26c3098afb7e09016dca4fff0ef12f9b9e29d23e614e",
+    "src/common/gemmini_bench.h": "3c097d36a64522207792bfc9e055032cc8d115d326f890d1ce07319d1513e2ce",
+    "src/cases/l1_mlayer_gemmini.c": "ec257c5bc562e605fb49bf063418017a4c913de73c41d336976b31c2f24c5c19",
+    "app_ref/app/l1/5_mlayer/l1_mlayer.c": "c60b24fa3c0aa4dd179534f6817133514b81bee7b5ec0f29692e3cb9dd0b45c3",
+    "src/cases/ah15_gemv_gemmini.c": "d15e216cb48ceebf64b7e00e321db6624bb69917aa28cae3cf67d9f818a263ad",
+    "app_ref/app/aihot_fp32/ah15_gemv/ah15_gemv.c": "8c539da500795e6149ce59e9b0317c5216eb52f01a4674ef533ac0fc952bd740"
+  },
+  "remote_host": "s202",
+  "remote_run_rel": "runs/20261203_101020_4fea7d_phase_timing",
+  "remote_rc": 0,
+  "fetch_verify_errors": []
+}

@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw38_gaussian_elim
+MODE=rocket_scalar
+SCALE=4x4 FP32 linear system, partial pivoting
+WORK_UNIT=system
+WORK_COUNT=1
+CYCLES=2697
+INSTRET=1372
+E2E_CYCLES=2697
+E2E_INSTRET=1372
+CYCLES_PER_WORK_X1000=2697000
+E2E_CYCLES_PER_WORK_X1000=2697000
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=direct gaussian_elim4 call; checked solution and solver status (1e-5)
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

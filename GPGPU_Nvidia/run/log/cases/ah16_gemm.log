@@ -1,0 +1,34 @@
+case: ah16_gemm
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=32x32x32,REPS=64(SMEM)  grid=1  block=512  active_sm=1/36
+  median_us=0.0  smem_hw_cycles=201136.0  ncu_cycles_max=
+  gflops=0.0  gbps=0.0  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=pure in-SMEM/LDS clock64 32x32x32 FP32 GEMM (1 SM/CU)
+
+[full | cuda_core | fp32] PASS
+  shape=M=2048,N=2048,K=2048  grid=1024  block=256  active_sm=36/36
+  median_us=2718.256  smem_hw_cycles=0.0  ncu_cycles_max=7759836.0
+  gflops=6320.1807  gbps=18.5162  sass_tc=0  ncu_dram_pct=3.29
+  max_abs_err=0.0  notes=64x64x16 shared-mem 4x4 reg-tiled; pure FP32 CUDA Core
+
+[full | cublas_fp32 | fp32] PASS
+  shape=M=2048,N=2048,K=2048  grid=lib_managed  block=lib_managed  active_sm=-1/36
+  median_us=1048.24  smem_hw_cycles=0.0  ncu_cycles_max=2896759.0
+  gflops=16389.2516  gbps=48.0154  sass_tc=lib_external  ncu_dram_pct=16.05
+  max_abs_err=0.0  notes=cuBLAS CUBLAS_COMPUTE_32F_PEDANTIC (TF32 disabled, CUDA Core ceiling)
+
+[full | cublas_tf32 | tf32_tc] PASS
+  shape=M=2048,N=2048,K=2048  grid=lib_managed  block=lib_managed  active_sm=-1/36
+  median_us=780.736  smem_hw_cycles=0.0  ncu_cycles_max=2175230.0
+  gflops=22004.7099  gbps=64.4669  sass_tc=lib_external  ncu_dram_pct=12.22
+  max_abs_err=0.0  notes=cuBLAS CUBLAS_COMPUTE_32F_FAST_TF32 (Tensor Core, 10-bit mantissa)
+
+[full | cublas_fp16_tc | fp16_in_fp32_acc_tc] PASS
+  shape=M=2048,N=2048,K=2048  grid=lib_managed  block=lib_managed  active_sm=-1/36
+  median_us=359.888  smem_hw_cycles=0.0  ncu_cycles_max=990588.0
+  gflops=47736.71  gbps=93.2358  sass_tc=lib_external  ncu_dram_pct=12.02
+  max_abs_err=0.0  notes=cuBLAS FP16 inputs + FP32 output/acc on Tensor Core (cast outside timing)

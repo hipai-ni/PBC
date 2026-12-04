@@ -1,0 +1,14 @@
+case: ah17_maxpool2d
+suite: aihot_fp32
+device: AMD Radeon RX 9060 XT (RDNA 4 / gfx1200)
+toolchain: ROCm 7.14.0 (gfx1200), hipBLAS/rocBLAS
+
+[smem | hip_core | fp32] PASS
+  work=262144.0 item  grid=1  block=512  active_cu=2/32
+  elapsed_ms=0.0171  cycles_per_work=0.10247802734375  cycles_source=smem-clk64
+  evidence=ISA_WMMA=0; live=2741MHz; BW=77GB/s  max_abs_err=0.0
+
+[full | hip_core | fp32] PASS
+  work=16777216.0 item  grid=1024  block=256  active_cu=32/32
+  elapsed_ms=0.29345  cycles_per_work=0.048224775195121763  cycles_source=hw-sclk
+  evidence=ISA_WMMA=0; live=2757MHz; BW=286GB/s  max_abs_err=0.0

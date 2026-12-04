@@ -1,0 +1,16 @@
+case: ah04_swiglu
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=N=3072,reps=64  grid=1  block=1024  active_sm=1/36
+  median_us=37.376  smem_hw_cycles=39167.0  ncu_cycles_max=
+  gflops=26.3014  gbps=63.1233  sass_tc=0  ncu_dram_pct=
+  max_abs_err=4.768372E-07  notes=in-SMEM/LDS pure compute (grid=1, block=512, 64 reps, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=N=16777216  grid=1152  block=256  active_sm=36/36
+  median_us=513.392  smem_hw_cycles=0.0  ncu_cycles_max=1172958.0
+  gflops=163.3958  gbps=392.1498  sass_tc=0  ncu_dram_pct=91.05
+  max_abs_err=4.768372E-07  notes=float4 vectorized FP32 SwiGLU (CUDA Core + SFU expf)

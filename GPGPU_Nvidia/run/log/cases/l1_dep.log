@@ -1,0 +1,28 @@
+case: l1_dep
+suite: l1
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | uint32] PASS
+  shape=B=256,L=32,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=30.384  smem_hw_cycles=16883.0  ncu_cycles_max=
+  gflops=17.2554  gbps=69.0216  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem tier: 256 independent 32-step strict recurrences in shared memory, 64 reps (perturbed 63 + exact 1), clock64()
+
+[full | cuda_core | uint32] PASS
+  shape=N=1048576  grid=1  block=1  active_sm=1/36
+  median_us=2371.92  smem_hw_cycles=0.0  ncu_cycles_max=6688385.0
+  gflops=0.4421  gbps=1.7683  sass_tc=0  ncu_dram_pct=0.0
+  max_abs_err=0.0  notes=strict single-thread serial recurrence (1 block x 1 thread, latency mode)
+
+[smem | cuda_core_batch | uint32] PASS
+  shape=B=256,L=32,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=31.776  smem_hw_cycles=16883.0  ncu_cycles_max=
+  gflops=16.4995  gbps=65.998  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem tier: 256 independent 32-step strict recurrences in shared memory, 64 reps (perturbed 63 + exact 1), clock64()
+
+[full | cuda_core_batch | uint32] PASS
+  shape=B=65536,L=256  grid=256  block=256  active_sm=36/36
+  median_us=164.848  smem_hw_cycles=0.0  ncu_cycles_max=321125.0
+  gflops=101.7739  gbps=407.0954  sass_tc=0  ncu_dram_pct=86.51
+  max_abs_err=0.0  notes=batch-parallel independent recurrences, 4-step unrolled uint4 store (throughput mode)

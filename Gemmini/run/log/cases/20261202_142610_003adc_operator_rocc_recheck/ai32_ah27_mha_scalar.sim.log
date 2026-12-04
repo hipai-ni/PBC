@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ai32_ah27_mha
+MODE=rocket_scalar
+SCALE=D=32 H=2 KV=7+1 INT32 MHA decode U/T/O
+WORK_UNIT=MAC
+WORK_COUNT=4608
+CYCLES=54454
+INSTRET=34333
+E2E_CYCLES=54454
+E2E_INSTRET=34333
+CYCLES_PER_WORK_X1000=11817
+E2E_CYCLES_PER_WORK_X1000=11817
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=current restricted-C U/T/O; exact stages and both 1024-word KV caches
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

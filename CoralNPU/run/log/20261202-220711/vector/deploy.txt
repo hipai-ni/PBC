@@ -1,0 +1,1 @@
+code: coral_vec.h and RVV intrinsics in the .c. copt: none (march already has zve32f). sim: rvv_core_mini_axi_sim.

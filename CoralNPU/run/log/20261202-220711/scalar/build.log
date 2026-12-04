@@ -1,0 +1,15 @@
+WARNING: Option 'experimental_downloader_config' is deprecated: Use --downloader_config instead
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --copt has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: 16 targets (1 packages loaded, 0 targets configured)
+Analyzing: 16 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 16 targets (1 packages loaded, 727 targets configured).
+[40 / 70] Compiling examples/run_coral/coral_host.c; 0s linux-sandbox ... (2 actions, 1 running)
+[83 / 100] Compiling examples/run_coral/ah27_mha_svt.c; 0s linux-sandbox ... (2 actions, 1 running)
+INFO: Found 16 targets...
+INFO: Elapsed time: 2.881s, Critical Path: 0.49s
+INFO: 86 processes: 26 action cache hit, 1 internal, 85 linux-sandbox.
+INFO: Build completed successfully, 86 total actions

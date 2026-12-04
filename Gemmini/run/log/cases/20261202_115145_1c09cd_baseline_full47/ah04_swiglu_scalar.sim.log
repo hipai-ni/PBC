@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah04_swiglu
+MODE=rocket_scalar
+SCALE=N=64 FP32 SwiGLU
+WORK_UNIT=item
+WORK_COUNT=64
+CYCLES=16532
+INSTRET=7438
+E2E_CYCLES=16532
+E2E_INSTRET=7438
+CYCLES_PER_WORK_X1000=258312
+E2E_CYCLES_PER_WORK_X1000=258312
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/aihot_fp32/ah04_swiglu/ah04_swiglu.c on Rocket RV64GC FPU (libm tol=1e-5)
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

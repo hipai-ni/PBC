@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=l1_mlayer
+MODE=rocket_scalar
+SCALE=M=8 K=16 N=16 matmul
+WORK_UNIT=MAC
+WORK_COUNT=2048
+CYCLES=22563
+INSTRET=15473
+E2E_CYCLES=22563
+E2E_INSTRET=15473
+CYCLES_PER_WORK_X1000=11017
+E2E_CYCLES_PER_WORK_X1000=11017
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/l1/5_mlayer/l1_mlayer.c on Rocket RV64GC
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

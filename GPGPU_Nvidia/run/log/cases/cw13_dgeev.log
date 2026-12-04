@@ -1,0 +1,16 @@
+case: cw13_dgeev
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=Batch=256,N=3,reps=16  grid=1  block=256  active_sm=1/36
+  median_us=70.128  smem_hw_cycles=126213.0  ncu_cycles_max=
+  gflops=31.54  gbps=4.9062  sass_tc=0  ncu_dram_pct=
+  max_abs_err=2.861023E-06  notes=in-SMEM/LDS pure compute (grid=1, block=256, 16 reps, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=Batch=65536,N=3  grid=256  block=256  active_sm=36/36
+  median_us=99.632  smem_hw_cycles=0.0  ncu_cycles_max=256472.0
+  gflops=355.2015  gbps=55.2536  sass_tc=0  ncu_dram_pct=6.68
+  max_abs_err=2.861023E-06  notes=Batched symmetric Jacobi eigensolver FP32; 1 thread per matrix

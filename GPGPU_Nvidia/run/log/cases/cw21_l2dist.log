@@ -1,0 +1,16 @@
+case: cw21_l2dist
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=B=128,D=32,reps=128  grid=1  block=128  active_sm=1/36
+  median_us=39.536  smem_hw_cycles=79569.0  ncu_cycles_max=
+  gflops=40.1975  gbps=107.7459  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident FP32 L2 distance (transposed 32.5 KB SMEM, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=B=65536,D=256  grid=1152  block=256  active_sm=36/36
+  median_us=385.008  smem_hw_cycles=0.0  ncu_cycles_max=1040364.0
+  gflops=130.8991  gbps=349.2911  sass_tc=0  ncu_dram_pct=76.23
+  max_abs_err=0.0  notes=block-per-vector shared-mem reduction; FP32 L2 distance

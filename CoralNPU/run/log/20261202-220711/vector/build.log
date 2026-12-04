@@ -1,0 +1,14 @@
+WARNING: Option 'experimental_downloader_config' is deprecated: Use --downloader_config instead
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 5 targets (1 packages loaded, 0 targets configured)
+Analyzing: 5 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 5 targets (1 packages loaded, 24 targets configured).
+[19 / 46] Compiling examples/run_coral/ah28_mla_pipe.c; 0s linux-sandbox ... (2 actions, 1 running)
+[30 / 46] SrecCat examples/run_coral/ah27_mha_pipe_rr.vmem; 0s linux-sandbox ... (2 actions, 1 running)
+INFO: Found 5 targets...
+INFO: Elapsed time: 3.325s, Critical Path: 1.70s
+INFO: 29 processes: 9 action cache hit, 1 internal, 28 linux-sandbox.
+INFO: Build completed successfully, 29 total actions

@@ -1,0 +1,55 @@
+{
+  "run_id": "20261203_163542_cc5b9f_normalized_sparse_fir",
+  "build_only": false,
+  "case_source_commit": "9280d2e",
+  "records": [
+    {
+      "case_id": "cw10_spmv_onchip",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 256,
+      "work_unit": "product",
+      "cycles": 423,
+      "e2e_cycles": 5161,
+      "sim_log": "cw10_spmv_onchip_rocc.sim.log",
+      "log_sha256": "65cc9ac890ba1bee988a609beb80ee86ed07277aa8323bc074350e44c3bcd63c",
+      "sim_wall_s": 355.82,
+      "cflags": [
+        "-DCW_ONCHIP_CASE=10"
+      ]
+    },
+    {
+      "case_id": "cw11_spmm_onchip",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 480,
+      "work_unit": "MAC",
+      "cycles": 375,
+      "e2e_cycles": 5268,
+      "sim_log": "cw11_spmm_onchip_rocc.sim.log",
+      "log_sha256": "ae7665214e801f92db721e32b8233497c7e1b90531d98b481b65425979bcc5ba",
+      "sim_wall_s": 334.8,
+      "cflags": [
+        "-DCW_ONCHIP_CASE=11"
+      ]
+    },
+    {
+      "case_id": "cw30_fir_lowpass_onchip",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 512,
+      "work_unit": "sample",
+      "cycles": 624,
+      "e2e_cycles": 15230,
+      "sim_log": "cw30_fir_lowpass_onchip_rocc.sim.log",
+      "log_sha256": "9dca136cabab564c1eae1806129eb737db0ae9739cf0b6567552171ceb7216d8",
+      "sim_wall_s": 695.18,
+      "cflags": [
+        "-DCW_ONCHIP_CASE=30"
+      ]
+    }
+  ],
+  "source_bundle_sha256": "4a998297831d8d3cbaeb94a973bd22dec73e4b82ddd5bfc4964a673de3a006fc",
+  "simulator_config": "GemminiRocketConfig",
+  "sim_bin_sha256": "719bd95a3f47fe779cb94a5041def849e932753910a1c1c6c607d7ad69e36d3d"
+}

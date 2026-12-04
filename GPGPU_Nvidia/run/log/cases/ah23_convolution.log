@@ -1,0 +1,28 @@
+case: ah23_convolution
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=N=1,C=8,OC=8,H=18,W=18,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=265.232  smem_hw_cycles=671926.0  ncu_cycles_max=
+  gflops=71.1617  gbps=5.0344  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem tier: NCHW 3x3 valid FP32 conv2d resident in 20.4KB SMEM/LDS, 64 reps, clock64()
+
+[full | cuda_core | fp32] PASS
+  shape=N=16,C=256,OC=256,H=34,W=34  grid=1152  block=256  active_sm=36/36
+  median_us=12782.8321  smem_hw_cycles=0.0  ncu_cycles_max=35570974.0
+  gflops=1511.9774  gbps=2.9787  sass_tc=0  ncu_dram_pct=0.5
+  max_abs_err=0.0  notes=direct NCHW 3x3 valid FP32 conv2d (CUDA Core)
+
+[full | cublas_fp32 | fp32] PASS
+  shape=N=16,C=256,OC=256,H=34,W=34  grid=lib  block=lib  active_sm=-1/36
+  median_us=2693.2  smem_hw_cycles=0.0  ncu_cycles_max=7508446.0
+  gflops=7176.3526  gbps=14.138  sass_tc=lib_external  ncu_dram_pct=25.386046606714626
+  max_abs_err=0.0  notes=im2col + cuBLAS SGEMM strided-batched with CUBLAS_PEDANTIC_MATH (TC disabled)
+
+[full | cublas_fp16_tc | fp16_in_fp32_acc] PASS
+  shape=N=16,C=256,OC=256,H=34,W=34  grid=lib  block=lib  active_sm=-1/36
+  median_us=1119.616  smem_hw_cycles=0.0  ncu_cycles_max=3118529.0
+  gflops=17262.484  gbps=34.0085  sass_tc=lib_external  ncu_dram_pct=31.576264001392964
+  max_abs_err=0.0  notes=im2col_fp16 + cuBLAS GemmStridedBatchedEx FP16->FP32 (Tensor Core)

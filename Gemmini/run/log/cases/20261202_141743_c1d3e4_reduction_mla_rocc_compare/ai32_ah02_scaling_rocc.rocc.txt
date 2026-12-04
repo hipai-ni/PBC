@@ -1,0 +1,39 @@
+elf: ai32_ah02_scaling_rocc.elf
+mode: rocc
+rocc_custom3_total: 29
+rocc_non_flush: 28
+fp32_fma_insns: 0
+rocc_gate_ok: True
+rocc_gate_reason: OK
+funct7_breakdown: {"k_COMPUTE_ACCUMULATE": 1, "k_COMPUTE_PRELOADED": 1, "k_CONFIG": 10, "k_FLUSH": 1, "k_LOOP_WS": 1, "k_LOOP_WS_CONFIG_ADDRS_AB": 1, "k_LOOP_WS_CONFIG_ADDRS_DC": 1, "k_LOOP_WS_CONFIG_BOUNDS": 1, "k_LOOP_WS_CONFIG_STRIDES_AB": 1, "k_LOOP_WS_CONFIG_STRIDES_DC": 1, "k_MVIN": 5, "k_MVOUT": 1, "k_PRELOAD": 4}
+
+--- sample instructions (up to 64) ---
+80000258:	0ef7b07b          	.insn	4, 0x0ef7b07b  # k_FLUSH (funct7=7)
+800002a2:	00e7b07b          	.insn	4, 0x00e7b07b  # k_CONFIG (funct7=0)
+800002b2:	00f9b07b          	.insn	4, 0x00f9b07b  # k_CONFIG (funct7=0)
+800002c8:	00f7307b          	.insn	4, 0x00f7307b  # k_CONFIG (funct7=0)
+800002dc:	00f7307b          	.insn	4, 0x00f7307b  # k_CONFIG (funct7=0)
+800002f4:	00d7307b          	.insn	4, 0x00d7307b  # k_CONFIG (funct7=0)
+800005be:	0097307b          	.insn	4, 0x0097307b  # k_CONFIG (funct7=0)
+80000632:	04efb07b          	.insn	4, 0x04efb07b  # k_MVIN (funct7=2)
+80000662:	0187307b          	.insn	4, 0x0187307b  # k_CONFIG (funct7=0)
+800006e2:	05e3307b          	.insn	4, 0x05e3307b  # k_MVIN (funct7=2)
+80000710:	01f7b07b          	.insn	4, 0x01f7b07b  # k_CONFIG (funct7=0)
+8000076a:	04f7307b          	.insn	4, 0x04f7307b  # k_MVIN (funct7=2)
+800007ac:	0477307b          	.insn	4, 0x0477307b  # k_MVIN (funct7=2)
+8000087e:	0cdfb07b          	.insn	4, 0x0cdfb07b  # k_PRELOAD (funct7=6)
+80000898:	08d6307b          	.insn	4, 0x08d6307b  # k_COMPUTE_PRELOADED (funct7=4)
+800008b8:	0c8fb07b          	.insn	4, 0x0c8fb07b  # k_PRELOAD (funct7=6)
+800008de:	0adeb07b          	.insn	4, 0x0adeb07b  # k_COMPUTE_ACCUMULATE (funct7=5)
+80000972:	06f5b07b          	.insn	4, 0x06f5b07b  # k_MVOUT (funct7=3)
+800009d4:	0cdfb07b          	.insn	4, 0x0cdfb07b  # k_PRELOAD (funct7=6)
+800009f8:	0cdfb07b          	.insn	4, 0x0cdfb07b  # k_PRELOAD (funct7=6)
+80000a28:	0187307b          	.insn	4, 0x0187307b  # k_CONFIG (funct7=0)
+80000a66:	0187307b          	.insn	4, 0x0187307b  # k_CONFIG (funct7=0)
+80000a82:	04f7307b          	.insn	4, 0x04f7307b  # k_MVIN (funct7=2)
+80000ae6:	1307307b          	.insn	4, 0x1307307b  # k_LOOP_WS_CONFIG_BOUNDS (funct7=9)
+80000aea:	14b5307b          	.insn	4, 0x14b5307b  # k_LOOP_WS_CONFIG_ADDRS_AB (funct7=10)
+80000af8:	16d5b07b          	.insn	4, 0x16d5b07b  # k_LOOP_WS_CONFIG_ADDRS_DC (funct7=11)
+80000b00:	18d7307b          	.insn	4, 0x18d7307b  # k_LOOP_WS_CONFIG_STRIDES_AB (funct7=12)
+80000b0a:	1ae3b07b          	.insn	4, 0x1ae3b07b  # k_LOOP_WS_CONFIG_STRIDES_DC (funct7=13)
+80000b3e:	10e7b07b          	.insn	4, 0x10e7b07b  # k_LOOP_WS (funct7=8)

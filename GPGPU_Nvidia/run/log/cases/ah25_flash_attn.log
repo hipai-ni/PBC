@@ -1,0 +1,28 @@
+case: ah25_flash_attn
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=B=1,H=1,S=64,Dh=32,REPS=32(SMEM)  grid=1  block=512  active_sm=1/36
+  median_us=353.92  smem_hw_cycles=907134.0  ncu_cycles_max=
+  gflops=47.404  gbps=2.9627  sass_tc=64  ncu_dram_pct=
+  max_abs_err=8.940697E-08  notes=pure in-SMEM/LDS clock64 FP32 FlashAttention (1 SM/WGP, +1 padded, 0 bank conflict)
+
+[full | cuda_core | fp32] PASS
+  shape=B=16,H=16,S=512,Dh=128  grid=tiled  block=128  active_sm=36/36
+  median_us=105467.9184  smem_hw_cycles=0.0  ncu_cycles_max=295473159.0
+  gflops=325.7838  gbps=2.5452  sass_tc=64  ncu_dram_pct=0.54
+  max_abs_err=6.556511E-07  notes=Tiled Online-Softmax FlashAttention FP32 (CUDA/HIP Core)
+
+[full | cublas_fp32 | fp32] PASS
+  shape=B=16,H=16,S=512,Dh=128  grid=lib  block=lib  active_sm=-1/36
+  median_us=5866.8799  smem_hw_cycles=0.0  ncu_cycles_max=15867201.0
+  gflops=5856.5607  gbps=45.7544  sass_tc=lib_external  ncu_dram_pct=48.35898049189646
+  max_abs_err=2.115965E-06  notes=SDPA FP32 cuBLAS/hipBLAS (TC off) + FP32 softmax
+
+[full | cublas_fp16_tc | fp16_in_fp32_acc] PASS
+  shape=B=16,H=16,S=512,Dh=128  grid=8x256  block=128  active_sm=-1/36
+  median_us=2207.536  smem_hw_cycles=0.0  ncu_cycles_max=5983821.0
+  gflops=15564.7467  gbps=60.7998  sass_tc=lib_external  ncu_dram_pct=15.27
+  max_abs_err=0.0001376271  notes=Fused FlashAttention (nvcuda::wmma FP16->FP32 TC, Br=64, Bc=32, Dh=128, online softmax)

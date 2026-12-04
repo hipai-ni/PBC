@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ai32_ah01_ew_add
+MODE=rocket_scalar
+SCALE=N=64 INT32 elementwise add
+WORK_UNIT=item
+WORK_COUNT=64
+CYCLES=590
+INSTRET=522
+E2E_CYCLES=590
+E2E_INSTRET=522
+CYCLES_PER_WORK_X1000=9218
+E2E_CYCLES_PER_WORK_X1000=9218
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Original 64-element inputs with same-source INT32 ew_add on Rocket RV64GC
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

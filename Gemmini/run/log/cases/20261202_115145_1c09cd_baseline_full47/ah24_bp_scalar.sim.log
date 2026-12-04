@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah24_bp
+MODE=rocket_scalar
+SCALE=M8/K16/N8 BP dX+dW (2048 MAC)
+WORK_UNIT=MAC
+WORK_COUNT=2048
+CYCLES=26974
+INSTRET=17781
+E2E_CYCLES=26974
+E2E_INSTRET=17781
+CYCLES_PER_WORK_X1000=13170
+E2E_CYCLES_PER_WORK_X1000=13170
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/aihot_fp32/ah24_bp/ah24_bp.c on Rocket RV64GC FPU
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

@@ -1,0 +1,16 @@
+case: ah09_rewards
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=groups=16,g=256,REPS=64(SMEM)  grid=1  block=512  active_sm=1/36
+  median_us=32.96  smem_hw_cycles=51556.0  ncu_cycles_max=
+  gflops=47.7204  gbps=63.6272  sass_tc=0  ncu_dram_pct=
+  max_abs_err=2.861023E-06  notes=pure in-SMEM/LDS clock64 FP32 GRPO rewards (1 SM/CU)
+
+[full | cuda_core | fp32] PASS
+  shape=groups=16384,g=1024  grid=1152  block=256  active_sm=36/36
+  median_us=356.128  smem_hw_cycles=0.0  ncu_cycles_max=776851.0
+  gflops=282.9365  gbps=376.8806  sass_tc=0  ncu_dram_pct=88.29
+  max_abs_err=1.037121E-05  notes=warp-shuffle multi-group FP32 GRPO rewards norm (CUDA Core + SFU sqrt)

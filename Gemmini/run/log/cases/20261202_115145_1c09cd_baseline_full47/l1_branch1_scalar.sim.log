@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=l1_branch1
+MODE=rocket_scalar
+SCALE=N=32 UINT32 shl+sat branch (+edge/len<=0 checks)
+WORK_UNIT=item
+WORK_COUNT=32
+CYCLES=363
+INSTRET=230
+E2E_CYCLES=363
+E2E_INSTRET=230
+CYCLES_PER_WORK_X1000=11343
+E2E_CYCLES_PER_WORK_X1000=11343
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/l1/3_branch1/l1_branch1.c on Rocket RV64GC
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

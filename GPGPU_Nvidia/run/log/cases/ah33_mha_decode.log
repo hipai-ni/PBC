@@ -1,0 +1,28 @@
+case: ah33_mha_decode
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=B=1,KV=64,D=128,H=4,W=81920  grid=multi  block=multi  active_sm=8/36
+  median_us=49.328  smem_hw_cycles=0.0  ncu_cycles_max=129900.0
+  gflops=3.3214  gbps=6.6636  sass_tc=0  ncu_dram_pct=1.7899234795996923
+  max_abs_err=2.561137E-09  notes=MHA Batch Decode: pure FP32 CUDA/HIP Core
+
+[full | cuda_core | fp32] PASS
+  shape=B=64,KV=512,D=2048,H=16,W=1207959552  grid=multi  block=multi  active_sm=36/36
+  median_us=2932.4  smem_hw_cycles=0.0  ncu_cycles_max=7930698.0
+  gflops=823.8709  gbps=206.3253  sass_tc=0  ncu_dram_pct=45.15963045623475
+  max_abs_err=6.286427E-09  notes=MHA Batch Decode: pure FP32 CUDA/HIP Core
+
+[full | cublas_fp32 | fp32] PASS
+  shape=B=64,KV=512,D=2048,H=16,W=1207959552  grid=multi_lib  block=multi  active_sm=-1/36
+  median_us=1552.656  smem_hw_cycles=0.0  ncu_cycles_max=4017630.0
+  gflops=1555.9912  gbps=389.6731  sass_tc=lib_external  ncu_dram_pct=91.71683787456783
+  max_abs_err=8.149073E-09  notes=MHA Batch Decode: cuBLAS/hipBLAS pedantic FP32 (TC off) + FP32 KV attn
+
+[full | cublas_fp16_tc | fp16_tc+fp32_attn] PASS
+  shape=B=64,KV=512,D=2048,H=16,W=1207959552  grid=multi_lib  block=multi  active_sm=-1/36
+  median_us=787.968  smem_hw_cycles=0.0  ncu_cycles_max=1988120.0
+  gflops=3066.0117  gbps=383.9168  sass_tc=lib_external  ncu_dram_pct=91.52156807436171
+  max_abs_err=1.365552E-06  notes=MHA Batch Decode: FP16->FP32 TC/WMMA QKVO proj + FP16 KV-cache attn

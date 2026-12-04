@@ -1,0 +1,1620 @@
+{
+  "schema_version": 2,
+  "description": "Gemmini 正式用例注册表，C 参考复用 ref_hw 的 ref_c，分 Rocket 标量与 Gemmini RoCC 两条执行路径",
+  "cases": [
+    {
+      "id": "smoke_matmul",
+      "suite": "smoke",
+      "description": "Gemmini 16x16 INT8 原生脉动阵列冒烟基线（对齐 s202 matmul_smoke）",
+      "src": "src/smoke/smoke_matmul.c",
+      "ref_c": null,
+      "ref_flags": [],
+      "modes": [
+        "rocc"
+      ],
+      "cflags": [
+        "-DMAT_DIM=16"
+      ],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 4096,
+      "scale_desc": "16x16x16 INT8 matmul (C=A*I)"
+    },
+    {
+      "id": "l1_simple",
+      "ref_case_id": "l1_simple",
+      "suite": "l1",
+      "description": "L1 逐点加标量 Y[i] = A[i] + s（INT32 回绕语义，同源链接 ref_c/l1/l1_simple.c）",
+      "src": "src/l1/l1_simple_gemmini.c",
+      "ref_c": "ref_c/l1/l1_simple.c",
+      "ref_flags": [
+        "-DL1_REFERENCE_ONLY"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 16,
+      "scale_desc": "N=16 INT32 vector add scalar",
+      "ref_deps": [
+        "ref_c/l1/perf_monitor.h"
+      ]
+    },
+    {
+      "id": "l1_compute",
+      "ref_case_id": "l1_compute",
+      "suite": "l1",
+      "description": "L1 半字交换 Y[i] = swap16(A[16+i])（同源链接 ref_c/l1/l1_compute.c）",
+      "src": "src/l1/l1_compute_gemmini.c",
+      "ref_c": "ref_c/l1/l1_compute.c",
+      "ref_flags": [
+        "-DL1_REFERENCE_ONLY"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 16,
+      "scale_desc": "N=16 UINT32 swap16 (addr_start=16)",
+      "ref_deps": [
+        "ref_c/l1/perf_monitor.h"
+      ]
+    },
+    {
+      "id": "l1_branch1",
+      "ref_case_id": "l1_branch1",
+      "suite": "l1",
+      "description": "L1 左移截断与无符号饱和分支（同源链接 ref_c/l1/l1_branch1.c）",
+      "src": "src/l1/l1_branch1_gemmini.c",
+      "ref_c": "ref_c/l1/l1_branch1.c",
+      "ref_flags": [
+        "-DL1_REFERENCE_ONLY"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 32,
+      "scale_desc": "N=32 UINT32 shl+sat branch",
+      "ref_deps": [
+        "ref_c/l1/perf_monitor.h"
+      ]
+    },
+    {
+      "id": "l1_branch2",
+      "ref_case_id": "l1_branch2",
+      "suite": "l1",
+      "description": "L1 零游程编码含尾零刷新（同源链接 ref_c/l1/l1_branch2.c）",
+      "src": "src/l1/l1_branch2_gemmini.c",
+      "ref_c": "ref_c/l1/l1_branch2.c",
+      "ref_flags": [
+        "-DL1_REFERENCE_ONLY"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 16,
+      "scale_desc": "N=16 UINT32 zero-run RLE (out_len=24)",
+      "ref_deps": [
+        "ref_c/l1/perf_monitor.h"
+      ]
+    },
+    {
+      "id": "l1_mlayer",
+      "ref_case_id": "l1_mlayer",
+      "suite": "l1",
+      "description": "L1 矩阵乘 C=A*B（UINT32 默认 8x16x16，同源链接 ref_c/l1/l1_mlayer.c；支持 Rocket 标量与 Gemmini INT8->INT32 零误差双轨对比）",
+      "src": "src/l1/l1_mlayer_gemmini.c",
+      "ref_c": "ref_c/l1/l1_mlayer.c",
+      "ref_flags": [
+        "-DL1_REFERENCE_ONLY"
+      ],
+      "modes": [
+        "scalar",
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 2048,
+      "scale_desc": "M=8 K=16 N=16 matmul (128 outputs)",
+      "ref_deps": [
+        "ref_c/l1/perf_monitor.h"
+      ]
+    },
+    {
+      "id": "l1_branch3",
+      "ref_case_id": "l1_branch3",
+      "suite": "l1",
+      "description": "L1 变长 while 压紧与哨兵早退（同源链接 ref_c/l1/l1_branch3.c，工作量按 15 有效输出对齐 arch_ppa）",
+      "src": "src/l1/l1_branch3_gemmini.c",
+      "ref_c": "ref_c/l1/l1_branch3.c",
+      "ref_flags": [
+        "-DL1_REFERENCE_ONLY"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 15,
+      "scale_desc": "in_cap=32 checked=17 out_len=15 var-while",
+      "ref_deps": [
+        "ref_c/l1/perf_monitor.h"
+      ]
+    },
+    {
+      "id": "l1_dep",
+      "ref_case_id": "l1_dep",
+      "suite": "l1",
+      "description": "L1 串行数据依赖 Fibonacci 递推（同源链接 ref_c/l1/l1_dep.c）",
+      "src": "src/l1/l1_dep_gemmini.c",
+      "ref_c": "ref_c/l1/l1_dep.c",
+      "ref_flags": [
+        "-DL1_REFERENCE_ONLY"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 32,
+      "scale_desc": "N=32 UINT32 Fibonacci serial recurrence",
+      "ref_deps": [
+        "ref_c/l1/perf_monitor.h"
+      ]
+    },
+    {
+      "id": "l1_indirect",
+      "ref_case_id": "l1_indirect",
+      "suite": "l1",
+      "description": "L1 带范围检查间接访存直方图更新（同源链接 ref_c/l1/l1_indirect.c）",
+      "src": "src/l1/l1_indirect_gemmini.c",
+      "ref_c": "ref_c/l1/l1_indirect.c",
+      "ref_flags": [
+        "-DL1_REFERENCE_ONLY"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 32,
+      "scale_desc": "N=32 signed indices (28 valid updates) histogram",
+      "ref_deps": [
+        "ref_c/l1/perf_monitor.h"
+      ]
+    },
+    {
+      "id": "ah01_ew_add",
+      "ref_case_id": "ah01_ew_add",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 逐点加 N=64",
+      "src": "src/aihot_fp32/ah01_ew_add_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah01_ew_add.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar",
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 64,
+      "scale_desc": "N=64 FP32 elementwise add",
+      "kernel_boundary_aligned": false
+    },
+    {
+      "id": "ah02_scaling",
+      "ref_case_id": "ah02_scaling",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 标量缩放 N=64",
+      "src": "src/aihot_fp32/ah02_scaling_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah02_scaling.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar",
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 64,
+      "scale_desc": "N=64 FP32 scaling",
+      "kernel_boundary_aligned": false
+    },
+    {
+      "id": "ah03_ew_silu",
+      "ref_case_id": "ah03_ew_silu",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 SiLU N=64",
+      "src": "src/aihot_fp32/ah03_ew_silu_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah03_ew_silu.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "item",
+      "work_count": 64,
+      "scale_desc": "N=64 FP32 SiLU"
+    },
+    {
+      "id": "ah04_swiglu",
+      "ref_case_id": "ah04_swiglu",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 SwiGLU N=64",
+      "src": "src/aihot_fp32/ah04_swiglu_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah04_swiglu.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "item",
+      "work_count": 64,
+      "scale_desc": "N=64 FP32 SwiGLU"
+    },
+    {
+      "id": "ah05_reduce",
+      "ref_case_id": "ah05_reduce",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 32x32 按行求和归约",
+      "src": "src/aihot_fp32/ah05_reduce_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah05_reduce.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar",
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 1024,
+      "scale_desc": "32x32 FP32 row sum reduce",
+      "kernel_boundary_aligned": false
+    },
+    {
+      "id": "ah06_argmax",
+      "ref_case_id": "ah06_argmax",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 8x8 按行 Argmax",
+      "src": "src/aihot_fp32/ah06_argmax_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah06_argmax.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 64,
+      "scale_desc": "8x8 FP32 row argmax"
+    },
+    {
+      "id": "ah07_cumsum",
+      "ref_case_id": "ah07_cumsum",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 N=64 前缀和",
+      "src": "src/aihot_fp32/ah07_cumsum_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah07_cumsum.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 64,
+      "scale_desc": "N=64 FP32 prefix cumsum"
+    },
+    {
+      "id": "ah08_rmsnorm",
+      "ref_case_id": "ah08_rmsnorm",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 16x16 RMSNorm",
+      "src": "src/aihot_fp32/ah08_rmsnorm_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah08_rmsnorm.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "item",
+      "work_count": 256,
+      "scale_desc": "16x16 FP32 RMSNorm"
+    },
+    {
+      "id": "ah09_rewards",
+      "ref_case_id": "ah09_rewards",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 G=64 GRPO 奖励归一化",
+      "src": "src/aihot_fp32/ah09_rewards_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah09_rewards.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "item",
+      "work_count": 64,
+      "scale_desc": "G=64 FP32 GRPO rewards norm"
+    },
+    {
+      "id": "ah10_transpose",
+      "ref_case_id": "ah10_transpose",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 32x32 矩阵转置",
+      "src": "src/aihot_fp32/ah10_transpose_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah10_transpose.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 1024,
+      "scale_desc": "32x32 FP32 transpose"
+    },
+    {
+      "id": "ah11_rope",
+      "ref_case_id": "ah11_rope",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 32x32 RoPE 旋转位置编码",
+      "src": "src/aihot_fp32/ah11_rope_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah11_rope.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "item",
+      "work_count": 1024,
+      "scale_desc": "32x32 FP32 RoPE"
+    },
+    {
+      "id": "ah12_causal_mask",
+      "ref_case_id": "ah12_causal_mask",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 16x16 因果掩码",
+      "src": "src/aihot_fp32/ah12_causal_mask_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah12_causal_mask.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "item",
+      "work_count": 256,
+      "scale_desc": "16x16 FP32 causal mask"
+    },
+    {
+      "id": "ah13_gather",
+      "ref_case_id": "ah13_gather",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 32x32 查表 Gather",
+      "src": "src/aihot_fp32/ah13_gather_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah13_gather.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 1024,
+      "scale_desc": "32x32 FP32 gather"
+    },
+    {
+      "id": "ah14_index_add",
+      "ref_case_id": "ah14_index_add",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 16x16 间接累加 IndexAdd",
+      "src": "src/aihot_fp32/ah14_index_add_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah14_index_add.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 256,
+      "scale_desc": "16x16 FP32 index_add"
+    },
+    {
+      "id": "ah15_gemv",
+      "ref_case_id": "ah15_gemv",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 16x16 GEMV（支持 Rocket 标量与 Gemmini INT8->INT32 零误差双轨对比）",
+      "src": "src/aihot_fp32/ah15_gemv_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah15_gemv.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar",
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 256,
+      "scale_desc": "16x16 FP32/INT8-scaled GEMV"
+    },
+    {
+      "id": "ah16_gemm",
+      "ref_case_id": "ah16_gemm",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 矩阵乘 C=A*B（8x8x16，同源链接 ref_c/aihot_fp32/ah16_gemm.c；支持严格 IEEE-754 禁 FMA 标量与 Gemmini INT8->INT32 定标零误差双轨对比）",
+      "src": "src/aihot_fp32/ah16_gemm_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah16_gemm.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar",
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "MAC",
+      "work_count": 1024,
+      "scale_desc": "M=8 N=8 K=16 FP32/INT8-scaled gemm"
+    },
+    {
+      "id": "ah17_maxpool2d",
+      "ref_case_id": "ah17_maxpool2d",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 1x1x8x8 2x2 MaxPool2D",
+      "src": "src/aihot_fp32/ah17_maxpool2d_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah17_maxpool2d.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 64,
+      "scale_desc": "1x1x8x8 2x2 FP32 MaxPool2D"
+    },
+    {
+      "id": "ah18_safety_softmax",
+      "ref_case_id": "ah18_safety_softmax",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 4x16 安全 Softmax",
+      "src": "src/aihot_fp32/ah18_safety_softmax_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah18_safety_softmax.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "item",
+      "work_count": 64,
+      "scale_desc": "4x16 FP32 safety softmax"
+    },
+    {
+      "id": "ah19_online_softmax",
+      "ref_case_id": "ah19_online_softmax",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 cols=32 chunk=8 在线 Softmax",
+      "src": "src/aihot_fp32/ah19_online_softmax_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah19_online_softmax.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "item",
+      "work_count": 32,
+      "scale_desc": "cols=32 chunk=8 FP32 online softmax"
+    },
+    {
+      "id": "ah20_topk",
+      "ref_case_id": "ah20_topk",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 16x16 K=8 TopK",
+      "src": "src/aihot_fp32/ah20_topk_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah20_topk.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 256,
+      "scale_desc": "16x16 K=8 FP32 TopK"
+    },
+    {
+      "id": "ah21_turboquant",
+      "ref_case_id": "ah21_turboquant",
+      "suite": "aihot_fp32",
+      "description": "AIHot INT32 占位合同 1x2 TurboQuant",
+      "src": "src/aihot_fp32/ah21_turboquant_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah21_turboquant.c",
+      "ref_flags": [
+        "-Dmain=aihot_orig_main_ah21"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 2,
+      "scale_desc": "1x2 INT32 TurboQuant"
+    },
+    {
+      "id": "ah22_gaussian",
+      "ref_case_id": "ah22_gaussian",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 N=64 Box-Muller 高斯生成",
+      "src": "src/aihot_fp32/ah22_gaussian_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah22_gaussian.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "item",
+      "work_count": 64,
+      "scale_desc": "N=64 FP32 Box-Muller Gaussian"
+    },
+    {
+      "id": "ah23_convolution",
+      "ref_case_id": "ah23_convolution",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 N1/C2/OC2/6x6 3x3 卷积（支持 Rocket 标量与 Gemmini im2col+GEMM 零误差双轨对比）",
+      "src": "src/aihot_fp32/ah23_convolution_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah23_convolution.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar",
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 576,
+      "scale_desc": "N1/C2/OC2/6x6 3x3 conv (576 MAC)",
+      "kernel_boundary_aligned": false
+    },
+    {
+      "id": "ah24_bp",
+      "ref_case_id": "ah24_bp",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 M8/K16/N8 BP dX+dW（支持 Rocket 标量与 Gemmini 2xGEMM 零误差双轨对比）",
+      "src": "src/aihot_fp32/ah24_bp_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah24_bp.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar",
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 2048,
+      "scale_desc": "M8/K16/N8 BP dX+dW (2048 MAC)"
+    },
+    {
+      "id": "ah25_flash_attn",
+      "ref_case_id": "ah25_flash_attn",
+      "suite": "aihot_fp32",
+      "description": "新版 FP32 FlashAttention 原 C 默认 B1/H2/S16/Dh16 非因果",
+      "src": "src/aihot_fp32/ah25_flash_attn_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah25_flash_attn.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "MAC",
+      "work_count": 16384,
+      "scale_desc": "B1/H2/S16/Dh16 FP32 FlashAttention (noncausal)",
+      "timeout_sec": 5400
+    },
+    {
+      "id": "ah26_kvcache_attn",
+      "ref_case_id": "ah26_kvcache_attn",
+      "suite": "aihot_fp32",
+      "description": "新版 FP32 KV Cache GQA Decode 原 C 默认 B2/Hq4/Hkv2/KV16/Dh16",
+      "src": "src/aihot_fp32/ah26_kvcache_attn_fp32_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah26_kvcache_attn.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "product",
+      "work_count": 4096,
+      "scale_desc": "B2/Hq4/Hkv2/KV16/Dh16 FP32 GQA Decode (4096 MAC)"
+    },
+    {
+      "id": "ah27_mha_prefill",
+      "ref_case_id": "ah27_mha_prefill",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 S8/D32/H2 MHA Prefill",
+      "src": "src/aihot_fp32/ah27_mha_prefill_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah27_mha_prefill.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "product",
+      "work_count": 35072,
+      "scale_desc": "S8/D32/H2 FP32 MHA Prefill",
+      "timeout_sec": 1800
+    },
+    {
+      "id": "ah27_mha_prefill_s16_d64",
+      "ref_case_id": "ah27_mha_prefill",
+      "suite": "aihot_fp32",
+      "description": "S16/D64/H4 FP32 MHA Prefill（279552 MAC，另 544 次分数缩放）",
+      "src": "src/aihot_fp32/ah27_mha_prefill_s16_d64_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah27_mha_prefill.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "product",
+      "work_count": 279552,
+      "scale_desc": "S16/D64/H4/KV_MAX32 FP32 MHA Prefill (279552 MAC + 544 score scales)",
+      "timeout_sec": 10800
+    },
+    {
+      "id": "ah28_mla",
+      "ref_case_id": "ah28_mla",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 DeepSeek-V2 MLA 因果 Prefill S16/D64/H4",
+      "src": "src/aihot_fp32/ah28_mla_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah28_mla_prefill.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN",
+        "-Dstatic="
+      ],
+      "modes": [
+        "scalar",
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "product",
+      "work_count": 187168,
+      "scale_desc": "DeepSeek-V2 MLA S16/D64/H4 FP32",
+      "timeout_sec": 5400,
+      "kernel_boundary_aligned": false
+    },
+    {
+      "id": "ah29_mhc",
+      "ref_case_id": "ah29_mhc",
+      "suite": "aihot_fp32",
+      "description": "AIHot INT32 占位合同 2x4 mHC Sinkhorn",
+      "src": "src/aihot_fp32/ah29_mhc_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah29_mhc.c",
+      "ref_flags": [
+        "-Dmain=aihot_orig_main_ah29"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 8,
+      "scale_desc": "2x4 INT32 mHC Sinkhorn"
+    },
+    {
+      "id": "ah30_engram",
+      "ref_case_id": "ah30_engram",
+      "suite": "aihot_fp32",
+      "description": "AIHot INT32 占位合同 3 项 Engram 查表门控",
+      "src": "src/aihot_fp32/ah30_engram_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah30_engram.c",
+      "ref_flags": [
+        "-Dmain=aihot_orig_main_ah30"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 3,
+      "scale_desc": "3-item INT32 Engram lookup gate"
+    },
+    {
+      "id": "ah31_block_scale",
+      "ref_case_id": "ah31_block_scale",
+      "suite": "aihot_fp32",
+      "description": "AIHot INT32 合同 4 项块缩放",
+      "src": "src/aihot_fp32/ah31_block_scale_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah31_block_scale.c",
+      "ref_flags": [
+        "-Dmain=aihot_orig_main_ah31"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 4,
+      "scale_desc": "N=4 INT32 block_scale"
+    },
+    {
+      "id": "ah32_kv_page",
+      "ref_case_id": "ah32_kv_page",
+      "suite": "aihot_fp32",
+      "description": "AIHot INT32 合同 16 项 PRMT+POPC KV 进页",
+      "src": "src/aihot_fp32/ah32_kv_page_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah32_kv_page.c",
+      "ref_flags": [
+        "-Dstatic=",
+        "-Dmain=aihot_orig_main_ah32"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 16,
+      "scale_desc": "16-item INT32 PRMT+POPC KV page"
+    },
+    {
+      "id": "ah33_mha_decode",
+      "ref_case_id": "ah33_mha_decode",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 D32/H2/KV8 MHA Decode",
+      "src": "src/aihot_fp32/ah33_mha_decode_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah33_mha_decode.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "product",
+      "work_count": 4608,
+      "scale_desc": "D32/H2/KV8 FP32 MHA Decode"
+    },
+    {
+      "id": "ah34_mla_decode",
+      "ref_case_id": "ah34_mla_decode",
+      "suite": "aihot_fp32",
+      "description": "AIHot FP32 B4/D64/H4/KV32 MLA Batch Decode（在线权重吸收）",
+      "src": "src/aihot_fp32/ah34_mla_decode_gemmini.c",
+      "ref_c": "ref_c/aihot_fp32/ah34_mla_decode.c",
+      "ref_flags": [
+        "-DAIHOT_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "MAC",
+      "work_count": 61440,
+      "scale_desc": "B4/D64/H4/KV32 FP32 MLA Batch Decode",
+      "timeout_sec": 5400
+    },
+    {
+      "id": "cw01_narcissus_number",
+      "ref_case_id": "cw01_narcissus",
+      "suite": "case_world",
+      "src": "src/case_world/cw01_narcissus_number_gemmini.c",
+      "ref_c": "ref_c/case_world/cw01_NarcissusNumber.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "candidate",
+      "work_count": 900,
+      "scale_desc": "INT32 Armstrong numbers (100..999, cap=8)"
+    },
+    {
+      "id": "cw02_times_table",
+      "ref_case_id": "cw02_times_table",
+      "suite": "case_world",
+      "src": "src/case_world/cw02_times_table_gemmini.c",
+      "ref_c": "ref_c/case_world/cw02_l1_times_table.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 45,
+      "scale_desc": "INT32 triangular multiplication table (n=9)"
+    },
+    {
+      "id": "cw03_relu",
+      "ref_case_id": "cw03_relu",
+      "suite": "case_world",
+      "src": "src/case_world/cw03_relu_gemmini.c",
+      "ref_c": "ref_c/case_world/cw03_l1_relu.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 64,
+      "scale_desc": "INT32 ReLU (n=64)"
+    },
+    {
+      "id": "cw04_clip0_1",
+      "ref_case_id": "cw04_clip0_1",
+      "suite": "case_world",
+      "src": "src/case_world/cw04_clip0_1_gemmini.c",
+      "ref_c": "ref_c/case_world/cw04_l1_clip0_1.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 64,
+      "scale_desc": "FP32 clip to [0,1] (n=64)"
+    },
+    {
+      "id": "cw05_topk",
+      "ref_case_id": "cw05_topk",
+      "suite": "case_world",
+      "src": "src/case_world/cw05_topk_gemmini.c",
+      "ref_c": "ref_c/case_world/cw05_topk.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 10,
+      "scale_desc": "INT32 TopK multipass (n=10, k=4)"
+    },
+    {
+      "id": "cw06_bfs",
+      "ref_case_id": "cw06_bfs",
+      "suite": "case_world",
+      "src": "src/case_world/cw06_bfs_gemmini.c",
+      "ref_c": "ref_c/case_world/cw06_BFS.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "edge",
+      "work_count": 7,
+      "scale_desc": "INT32 CSR BFS (6 vertices, 7 edges, start=0)"
+    },
+    {
+      "id": "cw07_dfs",
+      "ref_case_id": "cw07_dfs",
+      "suite": "case_world",
+      "src": "src/case_world/cw07_dfs_gemmini.c",
+      "ref_c": "ref_c/case_world/cw07_DFS.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "edge",
+      "work_count": 4,
+      "scale_desc": "INT32 CSR DFS (4 vertices, 4 edges, start=0)"
+    },
+    {
+      "id": "cw08_bin_search",
+      "ref_case_id": "cw08_binsearch",
+      "suite": "case_world",
+      "src": "src/case_world/cw08_bin_search_gemmini.c",
+      "ref_c": "ref_c/case_world/cw08_l1_BinSearch.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "query",
+      "work_count": 4,
+      "scale_desc": "INT32 binary search (n=16, 4 queries)"
+    },
+    {
+      "id": "cw09_cordic",
+      "ref_case_id": "cw09_cordic",
+      "suite": "case_world",
+      "src": "src/case_world/cw09_cordic_gemmini.c",
+      "ref_c": "ref_c/case_world/cw09_CORDIC.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "iteration",
+      "work_count": 64,
+      "scale_desc": "Q15 CORDIC (2 angles, 2 phases, 16 iterations each)"
+    },
+    {
+      "id": "cw10_spmv",
+      "ref_case_id": "cw10_spmv",
+      "suite": "case_world",
+      "src": "src/case_world/cw10_spmv_gemmini.c",
+      "ref_c": "ref_c/case_world/cw10_SpMV.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar",
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "product",
+      "work_count": 8,
+      "scale_desc": "INT32 CSR SpMV (4x5, 8 nonzero entries)",
+      "kernel_boundary_aligned": false
+    },
+    {
+      "id": "cw11_spmm",
+      "ref_case_id": "cw11_spmm",
+      "suite": "case_world",
+      "src": "src/case_world/cw11_spmm_gemmini.c",
+      "ref_c": "ref_c/case_world/cw11_SpMM.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar",
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "MAC",
+      "work_count": 15,
+      "scale_desc": "INT32 CSR SpMM (3x4 * 4x3, 5 nonzero entries)",
+      "kernel_boundary_aligned": false
+    },
+    {
+      "id": "cw12_stencil",
+      "ref_case_id": "cw12_stencil",
+      "suite": "case_world",
+      "src": "src/case_world/cw12_stencil_gemmini.c",
+      "ref_c": "ref_c/case_world/cw12_Stencil.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "cell",
+      "work_count": 36,
+      "scale_desc": "FP32 2D five-point Jacobi stencil (6x6)"
+    },
+    {
+      "id": "cw13_dgeev",
+      "ref_case_id": "cw13_dgeev",
+      "suite": "case_world",
+      "src": "src/case_world/cw13_dgeev_gemmini.c",
+      "ref_c": "ref_c/case_world/cw13_dgeev.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "row",
+      "work_count": 3,
+      "scale_desc": "3x3 symmetric FP32 Jacobi eigensolver"
+    },
+    {
+      "id": "cw14_linear_interpolation",
+      "ref_case_id": "cw14_lin_interp",
+      "suite": "case_world",
+      "src": "src/case_world/cw14_linear_interpolation_gemmini.c",
+      "ref_c": "ref_c/case_world/cw14_linear_interpolation.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "knot",
+      "work_count": 6,
+      "scale_desc": "N=6 knots FP32 linear interpolation, x=-2.5"
+    },
+    {
+      "id": "cw15_lagrange_interpolation",
+      "ref_case_id": "cw15_lagrange",
+      "suite": "case_world",
+      "src": "src/case_world/cw15_lagrange_interpolation_gemmini.c",
+      "ref_c": "ref_c/case_world/cw15_lagrange_interpolation.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "factor",
+      "work_count": 12,
+      "scale_desc": "N=4 knots FP32 cubic Lagrange interpolation, x=0.25"
+    },
+    {
+      "id": "cw16_least_square_linear",
+      "ref_case_id": "cw16_lsq_linear",
+      "suite": "case_world",
+      "src": "src/case_world/cw16_least_square_linear_gemmini.c",
+      "ref_c": "ref_c/case_world/cw16_least_square_linear.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "sample",
+      "work_count": 8,
+      "scale_desc": "N=8 FP32 least-squares samples"
+    },
+    {
+      "id": "cw17_solve3",
+      "ref_case_id": "cw17_solve3",
+      "suite": "case_world",
+      "src": "src/case_world/cw17_solve3_gemmini.c",
+      "ref_c": "ref_c/case_world/cw17_solve3.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "system",
+      "work_count": 1,
+      "scale_desc": "3x3 FP32 pivoted linear system"
+    },
+    {
+      "id": "cw18_warpAffine",
+      "ref_case_id": "cw18_warp_affine",
+      "suite": "case_world",
+      "src": "src/case_world/cw18_warpAffine_gemmini.c",
+      "ref_c": "ref_c/case_world/cw18_warpAffine.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "pixel",
+      "work_count": 16,
+      "scale_desc": "4x4 to 4x4 FP32 bilinear affine warp"
+    },
+    {
+      "id": "cw19_MaxPool",
+      "ref_case_id": "cw19_maxpool1d",
+      "suite": "case_world",
+      "src": "src/case_world/cw19_MaxPool_gemmini.c",
+      "ref_c": "ref_c/case_world/cw19_MaxPool.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 16,
+      "scale_desc": "N=16 INT32 max pool, K=2 stride=2"
+    },
+    {
+      "id": "cw20_MaxPool2D",
+      "ref_case_id": "cw20_maxpool2d",
+      "suite": "case_world",
+      "src": "src/case_world/cw20_MaxPool2D_gemmini.c",
+      "ref_c": "ref_c/case_world/cw20_MaxPool2D.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "window",
+      "work_count": 4,
+      "scale_desc": "5x5 to 2x2 INT32 max pool, K=2 stride=2"
+    },
+    {
+      "id": "cw21_L2Distance",
+      "ref_case_id": "cw21_l2dist",
+      "suite": "case_world",
+      "src": "src/case_world/cw21_L2Distance_gemmini.c",
+      "ref_c": "ref_c/case_world/cw21_L2Distance.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "pair",
+      "work_count": 32,
+      "scale_desc": "N=32 FP32 L2 distance input pairs"
+    },
+    {
+      "id": "cw23_SearchTopK",
+      "ref_case_id": "cw23_search_topk",
+      "suite": "case_world",
+      "src": "src/case_world/cw23_SearchTopK_gemmini.c",
+      "ref_c": "ref_c/case_world/cw23_SearchTopK.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "item",
+      "work_count": 12,
+      "scale_desc": "2x6 INT32 row-wise top-3"
+    },
+    {
+      "id": "cw24_BatchNorm",
+      "ref_case_id": "cw24_batchnorm",
+      "suite": "case_world",
+      "src": "src/case_world/cw24_BatchNorm_gemmini.c",
+      "ref_c": "ref_c/case_world/cw24_BatchNorm.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "item",
+      "work_count": 32,
+      "scale_desc": "N=32 FP32 batch normalization"
+    },
+    {
+      "id": "cw25_rleEncode",
+      "ref_case_id": "cw25_rle_enc",
+      "suite": "case_world",
+      "src": "src/case_world/cw25_rleEncode_gemmini.c",
+      "ref_c": "ref_c/case_world/cw25_rleEncode.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "word",
+      "work_count": 32,
+      "scale_desc": "32 int32 words, 13 run pairs"
+    },
+    {
+      "id": "cw26_rleDecode",
+      "ref_case_id": "cw26_rle_dec",
+      "suite": "case_world",
+      "src": "src/case_world/cw26_rleDecode_gemmini.c",
+      "ref_c": "ref_c/case_world/26_rleDecode.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "word",
+      "work_count": 12,
+      "scale_desc": "8 int32 run pairs, output capped at 12 words"
+    },
+    {
+      "id": "cw27_rle2DEncode",
+      "ref_case_id": "cw27_rle2d_enc",
+      "suite": "case_world",
+      "src": "src/case_world/cw27_rle2DEncode_gemmini.c",
+      "ref_c": "ref_c/case_world/27_rle2DEncode.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "pixel",
+      "work_count": 12,
+      "scale_desc": "3x4 int32 image, output capacity 32 words"
+    },
+    {
+      "id": "cw28_ReedSolomon_encode",
+      "ref_case_id": "cw28_rs_enc",
+      "suite": "case_world",
+      "src": "src/case_world/cw28_ReedSolomon_encode_gemmini.c",
+      "ref_c": "ref_c/case_world/cw28_ReedSolomon_encode.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "symbol",
+      "work_count": 11,
+      "scale_desc": "GF(16) RS(15,11), 1 codeword"
+    },
+    {
+      "id": "cw29_ReedSolomon_decode",
+      "ref_case_id": "cw29_rs_dec",
+      "suite": "case_world",
+      "src": "src/case_world/cw29_ReedSolomon_decode_gemmini.c",
+      "ref_c": "ref_c/case_world/29_ReedSolomon_decode.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "symbol",
+      "work_count": 15,
+      "scale_desc": "GF(16) RS(15,11), 1 symbol error"
+    },
+    {
+      "id": "cw30_fir_lowpass",
+      "ref_case_id": "cw30_fir",
+      "suite": "case_world",
+      "src": "src/case_world/cw30_fir_lowpass_gemmini.c",
+      "ref_c": "ref_c/case_world/cw30_fir_lowpass.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar",
+        "rocc"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "sample",
+      "work_count": 16,
+      "scale_desc": "16 int32 samples, 4 taps",
+      "kernel_boundary_aligned": false
+    },
+    {
+      "id": "cw31_kalman_filter",
+      "ref_case_id": "cw31_kalman",
+      "suite": "case_world",
+      "src": "src/case_world/cw31_kalman_filter_gemmini.c",
+      "ref_c": "ref_c/case_world/cw31_kalman_filter.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "sample",
+      "work_count": 8,
+      "scale_desc": "8 FP32 observations, q=0.05 r=0.25"
+    },
+    {
+      "id": "cw32_Huffman_encode",
+      "ref_case_id": "cw32_huff_enc",
+      "suite": "case_world",
+      "src": "src/case_world/cw32_Huffman_encode_gemmini.c",
+      "ref_c": "ref_c/case_world/32_Huffman_encode.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "symbol",
+      "work_count": 18,
+      "scale_desc": "18 input symbols, 7 distinct, 50 output bits"
+    },
+    {
+      "id": "cw33_Huffman_decode",
+      "ref_case_id": "cw33_huff_dec",
+      "suite": "case_world",
+      "src": "src/case_world/cw33_Huffman_decode_gemmini.c",
+      "ref_c": "ref_c/case_world/33_Huffman_decode.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "symbol",
+      "work_count": 6,
+      "scale_desc": "9 input bits, 3 leaves, 6 output symbols"
+    },
+    {
+      "id": "cw34_packet_proc",
+      "ref_case_id": "cw34_pkt_proc",
+      "suite": "case_world",
+      "src": "src/case_world/cw34_packet_proc_gemmini.c",
+      "ref_c": "ref_c/case_world/cw34_packet_proc.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "packet",
+      "work_count": 5,
+      "scale_desc": "5 packets, 3 match-action rules"
+    },
+    {
+      "id": "cw35_bitplane_compression",
+      "ref_case_id": "cw35_bpc",
+      "suite": "case_world",
+      "src": "src/case_world/cw35_bitplane_compression_gemmini.c",
+      "ref_c": "ref_c/case_world/cw35_bitplane_compression.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "plane",
+      "work_count": 4,
+      "scale_desc": "4 int32 words, 4 DBX planes"
+    },
+    {
+      "id": "cw35_bitplane_compression_full",
+      "ref_case_id": "cw35_bpc",
+      "suite": "case_world",
+      "src": "src/case_world/cw35_bitplane_compression_full_gemmini.c",
+      "ref_c": "ref_c/case_world/cw35_bitplane_compression.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "plane",
+      "work_count": 32,
+      "scale_desc": "32 int32 words, 32 DBX planes"
+    },
+    {
+      "id": "cw36_matadd",
+      "ref_case_id": "cw36_matadd",
+      "suite": "case_world",
+      "src": "src/case_world/cw36_matadd_gemmini.c",
+      "ref_c": "ref_c/case_world/cw36_matadd.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "element",
+      "work_count": 64,
+      "scale_desc": "64 flattened int32 elements"
+    },
+    {
+      "id": "cw37_NearestNeigh",
+      "ref_case_id": "cw37_knn",
+      "suite": "case_world",
+      "src": "src/case_world/cw37_NearestNeigh_gemmini.c",
+      "ref_c": "ref_c/case_world/cw37_NearestNeigh.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [],
+      "work_unit": "point",
+      "work_count": 19,
+      "scale_desc": "19 int32 2D points, top 5"
+    },
+    {
+      "id": "cw38_gaussian_elim",
+      "ref_case_id": "cw38_gauss_elim",
+      "suite": "case_world",
+      "src": "src/case_world/cw38_gaussian_elim_gemmini.c",
+      "ref_c": "ref_c/case_world/cw38_gaussian_elim.c",
+      "ref_flags": [
+        "-DCASE_NO_MAIN"
+      ],
+      "modes": [
+        "scalar"
+      ],
+      "cflags": [],
+      "libs": [
+        "-lm"
+      ],
+      "work_unit": "system",
+      "work_count": 1,
+      "scale_desc": "4x4 FP32 linear system, partial pivoting"
+    }
+  ]
+}

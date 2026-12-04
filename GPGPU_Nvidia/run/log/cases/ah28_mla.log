@@ -1,0 +1,28 @@
+case: ah28_mla
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=S=16,D=32,H=2,reps=32  grid=1  block=256  active_sm=1/36
+  median_us=169.312  smem_hw_cycles=447795.0  ncu_cycles_max=
+  gflops=29.859  gbps=3.8707  sass_tc=0  ncu_dram_pct=
+  max_abs_err=4.470348E-08  notes=smem-resident full FP32 DeepSeek-V2 MLA prefill (36.3 KB SMEM, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=S=512,D=2048,H=16,W=5844570112  grid=multi(cap=0)  block=multi  active_sm=36/36
+  median_us=4141.216  smem_hw_cycles=0.0  ncu_cycles_max=12207651.0
+  gflops=2822.6347  gbps=11.774  sass_tc=0  ncu_dram_pct=3.8679449789316553
+  max_abs_err=0.0002880096  notes=full MLA causal prefill (hand-written FP32 GEMM + Norm + RoPE + padded tiled FlashAttn); pure CUDA Core
+
+[full | cublas_fp32 | fp32] PASS
+  shape=S=512,D=2048,H=16,W=5844570112  grid=multi_lib  block=multi  active_sm=-1/36
+  median_us=1227.856  smem_hw_cycles=0.0  ncu_cycles_max=3338853.0
+  gflops=9519.9599  gbps=39.7105  sass_tc=lib_external  ncu_dram_pct=22.258515684877413
+  max_abs_err=0.0002202988  notes=projections & batched QK/PV via cuBLAS pedantic FP32 (TF32 off) + FP32 Norm/RoPE/Softmax; pure CUDA Core ceiling
+
+[full | cublas_fp16_tc | fp16_tc+fp32_norm_sm] PASS
+  shape=S=512,D=2048,H=16,W=5844570112  grid=multi_lib  block=multi  active_sm=-1/36
+  median_us=491.36  smem_hw_cycles=0.0  ncu_cycles_max=1440166.0
+  gflops=23789.3609  gbps=99.2323  sass_tc=lib_external  ncu_dram_pct=45.5113039746807
+  max_abs_err=0.00944519  notes=mixed precision: offline FP16 weights + online FP16 act cast + Tensor Core GEMM & batched QK/PV; FP32 Norm/RoPE/Softmax

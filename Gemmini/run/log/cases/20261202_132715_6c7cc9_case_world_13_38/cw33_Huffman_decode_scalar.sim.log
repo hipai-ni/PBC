@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw33_Huffman_decode
+MODE=rocket_scalar
+SCALE=9 input bits, 3 leaves, 6 output symbols
+WORK_UNIT=symbol
+WORK_COUNT=6
+CYCLES=519
+INSTRET=331
+E2E_CYCLES=519
+E2E_INSTRET=331
+CYCLES_PER_WORK_X1000=86500
+E2E_CYCLES_PER_WORK_X1000=86500
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=direct Huffman_decode call; exact decoded sequence and unwritten tail
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

@@ -1,0 +1,16 @@
+case: cw28_rs_enc
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | uint8] PASS
+  shape=B=512,RS(15,11),reps=64  grid=1  block=512  active_sm=1/36
+  median_us=454.24  smem_hw_cycles=1231415.5  ncu_cycles_max=
+  gflops=15.8704  gbps=1.8756  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS pure compute (grid=1, block=512, 64 reps, 13.1KB SMEM, clock64)
+
+[full | cuda_core | uint8] PASS
+  shape=B=65536,RS(15,11)  grid=256  block=256  active_sm=36/36
+  median_us=84.624  smem_hw_cycles=0.0  ncu_cycles_max=222708.0
+  gflops=170.3763  gbps=20.1354  sass_tc=0  ncu_dram_pct=1.98
+  max_abs_err=0.0  notes=thread-per-codeword batched GF(16) RS(15,11) encode

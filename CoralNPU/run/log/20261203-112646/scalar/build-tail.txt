@@ -1,0 +1,24 @@
+Starting local Bazel server (9.1.0) and connecting to it...
+WARNING: Option 'experimental_downloader_config' is deprecated: Use --downloader_config instead
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Analyzing: 38 targets (6 packages loaded, 6 targets configured)
+Analyzing: 38 targets (6 packages loaded, 6 targets configured)
+
+Analyzing: 38 targets (119 packages loaded, 13593 targets configured)
+[1 / 1] no actions running
+INFO: Analyzed 38 targets (119 packages loaded, 13593 targets configured).
+[7 / 110] [Prepa] Expanding template examples/run_coral/cw14_linear_interpolation_ITCM8KB_DTCM32KB_STACK4096_HEAP2KDTCM.ld ... (2 actions, 0 running)
+[31 / 160] checking cached actions
+[37 / 196] checking cached actions
+[42 / 230] [Prepa] Expanding template examples/run_coral/cw01_NarcissusNumber_ITCM8KB_DTCM32KB_STACK4096_HEAP2KDTCM.ld
+ERROR: /home/pony/ref_hw_survey/repos/coralnpu/examples/run_coral/BUILD.bazel:344:19: Linking examples/run_coral/l1_mlayer.elf failed: (Exit 1): gcc failed: error executing CppLink command (from _coralnpu_v2_binary rule target //examples/run_coral:l1_mlayer) toolchain/wrappers/gcc -o bazel-out/k8-fastbuild-ST-dd8dc713f32d/bin/examples/run_coral/l1_mlayer.elf bazel-out/k8-fastbuild-ST-dd8dc713f32d/bin/examples/run_coral/_objs/l1_mlayer/l1_mlayer.o ... (remaining 24 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+/home/pony/.cache/bazel/_bazel_pony/cache/repos/v1/contents/02b7b40f149fff07669ec659e264ba8b293f32dfef8be541c3c59dd80e38ad18/ae4653ca-3644-4112-a513-bff25c2a1197/riscv64-unknown-elf/bin/ld.bfd: cannot find -latomic: No such file or directory
+collect2: error: ld returned 1 exit status
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 10.504s, Critical Path: 0.54s
+INFO: 48 processes: 15 action cache hit, 41 internal, 7 linux-sandbox.
+ERROR: Build did NOT complete successfully

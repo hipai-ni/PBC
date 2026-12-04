@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah23_convolution
+MODE=gemmini_rocc
+SCALE=N1/C2/OC2/6x6 3x3 valid conv (576 MAC)
+WORK_UNIT=MAC
+WORK_COUNT=576
+CYCLES=521
+INSTRET=117
+E2E_CYCLES=12420
+E2E_INSTRET=9037
+CYCLES_PER_WORK_X1000=904
+E2E_CYCLES_PER_WORK_X1000=21562
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Gemmini WS im2col+GEMM (2x16x18) full_C=true exact dyadic scale=8 vs convolution_fp32; E2E includes im2col+quant+compute+dequant
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

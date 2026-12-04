@@ -1,0 +1,10 @@
+
+        SystemC 2.3.4-Accellera --- redacted redacted
+        Copyright (c) 1996-2022 by all Contributors,
+        ALL RIGHTS RESERVED
+test_l1_all: DATA_DISTRIBUTION=0 (linear)
+ref_out0 len=64 (K1=16 K2=16 K7=32); ref_out1 len=16
+cycle dut: 556
+test_l1_all: PASS
+
+Info: /OSCI/SystemC: Simulation stopped by user.

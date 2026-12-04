@@ -1,0 +1,16 @@
+case: cw26_rle_dec
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=B=256,P=8,Cap=24,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=94.08  smem_hw_cycles=188608.0  ncu_cycles_max=
+  gflops=4.1367  gbps=28.3891  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS pure compute (grid=1, block=256, 64 reps, 41KB SMEM, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=B=32768,P=64,Cap=256  grid=128  block=256  active_sm=36/36
+  median_us=516.56  smem_hw_cycles=0.0  ncu_cycles_max=1133611.0
+  gflops=16.0136  gbps=96.7869  sass_tc=0  ncu_dram_pct=27.9
+  max_abs_err=0.0  notes=thread-per-stream batched 1D RLE decode with capacity truncation

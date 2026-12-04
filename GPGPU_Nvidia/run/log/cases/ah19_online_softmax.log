@@ -1,0 +1,16 @@
+case: ah19_online_softmax
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=rows=8,cols=512,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=57.696  smem_hw_cycles=137938.0  ncu_cycles_max=
+  gflops=27.2612  gbps=36.3483  sass_tc=0  ncu_dram_pct=
+  max_abs_err=9.313226E-10  notes=smem-resident online (m,l) FP32 softmax (clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=rows=4096,cols=4096  grid=1152  block=256  active_sm=36/36
+  median_us=367.104  smem_hw_cycles=0.0  ncu_cycles_max=846457.0
+  gflops=274.2092  gbps=365.6123  sass_tc=0  ncu_dram_pct=81.45
+  max_abs_err=1.74623E-10  notes=online (m,l) warp-reduce + normalize FP32 softmax (CUDA Core + SFU expf)

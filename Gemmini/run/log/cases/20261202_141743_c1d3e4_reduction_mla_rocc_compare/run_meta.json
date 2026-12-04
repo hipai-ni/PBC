@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "run_id": "20261202_141743_c1d3e4_reduction_mla_rocc_compare",
+  "cli_args": [
+    "--case",
+    "ah02_scaling",
+    "ai32_ah02_scaling",
+    "ah05_reduce",
+    "ai32_ah05_reduce",
+    "ai32_ah28_mla",
+    "--mode",
+    "both",
+    "--jobs",
+    "10",
+    "--tag",
+    "reduction_mla_rocc_compare"
+  ],
+  "git_commit": "9bd4951",
+  "gemmini_dirty": true,
+  "source_bundle_sha256": "64758e5fc1b24693733e861dc2aca907dfe6b9772ab44abef659080dd0a48389",
+  "bundled_files_sha256": {
+    "manifest.json": "2b0b5aaf89cee6de30231a1850bbb82bcbdf6577cacb65012eb5adc4b87fde03",
+    "remote_runner.py": "8e3227f5ee01dc93584c26c3098afb7e09016dca4fff0ef12f9b9e29d23e614e",
+    "src/common/gemmini_bench.h": "3c097d36a64522207792bfc9e055032cc8d115d326f890d1ce07319d1513e2ce",
+    "src/cases/ah02_scaling_gemmini.c": "54cbbeb4e62bd6108905e7cf1c9989f2851e176334e1d94581b90f97f37c4d63",
+    "app_ref/app/aihot_fp32/ah02_scaling/ah02_scaling.c": "828d1993dfd332f90a06fb76cb8801d64d9ebdef6284f78cdbf5e5cb5105a77c",
+    "src/cases/ai32_ah02_scaling_gemmini.c": "7eaafda412f96b11674fd43fa2c6c7aec8a687d36024ee7a1315178f7227d692",
+    "app_ref/app/aihot_int32/ah02_scaling/ah02_scaling.c": "da5faa36a8bc9edce02bcdf5b3d3ddcdd0dca7ce7a689590363777544e4df311",
+    "src/cases/ah05_reduce_gemmini.c": "bdf5ea6727eebb732533dc792e6ca34b3af67628eba4760e34143cad670af6c2",
+    "app_ref/app/aihot_fp32/ah05_reduce/ah05_reduce.c": "d127bae0586763af782bd441261c053731946f0fa3acd3c957e4935adb84395a",
+    "src/cases/ai32_ah05_reduce_gemmini.c": "9339d0306ea83ef6c0f4919de248b620ad8dee2732b5c4d03adbca8b3b26a165",
+    "app_ref/app/aihot_int32/ah05_reduce/ah05_reduce.c": "af09bca324856b056739044ef73423f1ae5e08ce2aba0e5bdec72d9c7a7015fb",
+    "src/cases/ai32_ah28_mla_gemmini.c": "0a27b252b8575aae986c4d813a4d81723f09037ad3467b536e0a537170ee9785",
+    "app_ref/app/aihot_int32/ah28_mla/ah28_mla.c": "08ecfdcc900033393229964a6ca2a6046bdfb40bbd5223be1fbf2892a2344709"
+  },
+  "remote_host": "s202",
+  "remote_run_rel": "runs/20261202_141743_c1d3e4_reduction_mla_rocc_compare",
+  "remote_rc": 0,
+  "fetch_verify_errors": []
+}

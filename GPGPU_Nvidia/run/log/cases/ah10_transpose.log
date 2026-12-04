@@ -1,0 +1,16 @@
+case: ah10_transpose
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=M=64,K=64,REPS=64(SMEM)  grid=1  block=1024  active_sm=1/36
+  median_us=31.84  smem_hw_cycles=38519.0  ncu_cycles_max=
+  gflops=0.0  gbps=65.8653  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=pure in-SMEM/LDS clock64 padded FP32 transpose (1 SM/CU)
+
+[full | cuda_core | fp32] PASS
+  shape=M=4096,K=4096  grid=2304  block=32x8  active_sm=36/36
+  median_us=392.624  smem_hw_cycles=0.0  ncu_cycles_max=831656.0
+  gflops=0.0  gbps=341.848  sass_tc=0  ncu_dram_pct=80.85
+  max_abs_err=0.0  notes=32x32 padded shared-memory coalesced FP32 transpose (CUDA Core)

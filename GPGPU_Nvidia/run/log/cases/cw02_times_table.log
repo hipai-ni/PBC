@@ -1,0 +1,16 @@
+case: cw02_times_table
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=B=256,N=9,T=45,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=29.152  smem_hw_cycles=48374.0  ncu_cycles_max=
+  gflops=25.2909  gbps=103.4116  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident triangular times_table (transposed zero-bank-conflict, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=B=65536,N=9,T=45  grid=256  block=256  active_sm=36/36
+  median_us=88.416  smem_hw_cycles=0.0  ncu_cycles_max=245161.0
+  gflops=33.355  gbps=136.3851  sass_tc=0  ncu_dram_pct=12.7
+  max_abs_err=0.0  notes=batched triangular multiplication table; 1 thread per task

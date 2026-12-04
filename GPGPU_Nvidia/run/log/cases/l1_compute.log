@@ -1,0 +1,16 @@
+case: l1_compute
+suite: l1
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | uint32] PASS
+  shape=N=4096,start=16,reps=64  grid=1  block=1024  active_sm=1/36
+  median_us=30.144  smem_hw_cycles=17108.5  ncu_cycles_max=
+  gflops=8.6964  gbps=69.5711  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS vec4+PRMT compute (grid=1, block=1024, 64 reps, clock64)
+
+[full | cuda_core | uint32] PASS
+  shape=N=16777216,start=16  grid=1152  block=256  active_sm=36/36
+  median_us=358.24  smem_hw_cycles=0.0  ncu_cycles_max=771388.0
+  gflops=46.8323  gbps=374.6587  sass_tc=0  ncu_dram_pct=87.67
+  max_abs_err=0.0  notes=uint4 vectorized half-word swap16; pure INT32 CUDA Core

@@ -1,0 +1,40 @@
+{
+  "run_id": "20261203_163317_fe3488_normalized_ewise",
+  "build_only": false,
+  "case_source_commit": "9280d2e",
+  "records": [
+    {
+      "case_id": "ah05_reduce_onchip",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 15360,
+      "work_unit": "item",
+      "cycles": 1059,
+      "e2e_cycles": 32470,
+      "sim_log": "ah05_reduce_onchip_rocc.sim.log",
+      "log_sha256": "a428de5a29124bb1ad1e02775e62be146bbd2f12c851553dc97079781efa8731",
+      "sim_wall_s": 742.19,
+      "cflags": [
+        "-DONCHIP_REDUCE=1"
+      ]
+    },
+    {
+      "case_id": "ah01_ew_add_onchip",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 960,
+      "work_unit": "item",
+      "cycles": 1074,
+      "e2e_cycles": 32871,
+      "sim_log": "ah01_ew_add_onchip_rocc.sim.log",
+      "log_sha256": "e666f83b6116202cd02cbcdfa563e7e0ce79c0159cc48a8900a2269140933eb1",
+      "sim_wall_s": 1110.39,
+      "cflags": [
+        "-DONCHIP_REDUCE=0"
+      ]
+    }
+  ],
+  "source_bundle_sha256": "e1b502adf3622d314333bcd17730447a861799f2655e702ba03dbc84732554ee",
+  "simulator_config": "GemminiRocketConfig",
+  "sim_bin_sha256": "719bd95a3f47fe779cb94a5041def849e932753910a1c1c6c607d7ad69e36d3d"
+}

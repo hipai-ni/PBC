@@ -1,0 +1,4 @@
+{
+  "description": "复制本文件为 configs/host.local.json 并填写你的 s202 登录账号（host.local.json 已加入 .gitignore，不入库；严禁填写密码或私钥）",
+  "user": "<your_s202_username>"
+}

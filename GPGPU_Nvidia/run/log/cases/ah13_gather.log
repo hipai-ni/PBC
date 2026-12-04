@@ -1,0 +1,16 @@
+case: ah13_gather
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=N=128,D=32,V=128,reps=64  grid=1  block=1024  active_sm=1/36
+  median_us=31.152  smem_hw_cycles=19507.0  ncu_cycles_max=
+  gflops=0.0  gbps=68.3719  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS embedding gather (N=128,D=32,V=128, 32.5KB SMEM, grid=1, block=512, 64 reps, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=N=16384,D=1024,V=32768  grid=1152  block=256  active_sm=36/36
+  median_us=357.52  smem_hw_cycles=0.0  ncu_cycles_max=768607.0
+  gflops=0.0  gbps=375.5965  sass_tc=0  ncu_dram_pct=88.45
+  max_abs_err=0.0  notes=row-wise float4 coalesced FP32 embedding gather (CUDA Core)

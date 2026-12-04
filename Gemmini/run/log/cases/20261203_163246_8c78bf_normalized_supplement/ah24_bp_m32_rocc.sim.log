@@ -1,0 +1,27 @@
+BP_DX_CHECKED=1024
+BP_DW_CHECKED=1024
+BP_DX_MISMATCH=0
+BP_DW_MISMATCH=0
+BP_INPUT_PREP_CYCLES=22294
+BP_OUTPUT_RECOVER_CYCLES=20137
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah24_bp_m32
+MODE=gemmini_rocc
+SCALE=M32/K32/N32 BP dX+dW (65536 MAC)
+WORK_UNIT=MAC
+WORK_COUNT=65536
+CYCLES=2519
+INSTRET=246
+E2E_CYCLES=44950
+E2E_INSTRET=33490
+CYCLES_PER_WORK_X1000=38
+E2E_CYCLES_PER_WORK_X1000=685
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Both full-width WS GEMMs timed through fence; E2E includes exact dyadic pack and restore
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

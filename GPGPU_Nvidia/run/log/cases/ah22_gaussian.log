@@ -1,0 +1,16 @@
+case: ah22_gaussian
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=N=4096,reps=64  grid=1  block=1024  active_sm=1/36
+  median_us=39.648  smem_hw_cycles=92428.0  ncu_cycles_max=
+  gflops=52.8943  gbps=26.4471  sass_tc=0  ncu_dram_pct=
+  max_abs_err=2.421439E-06  notes=smem-resident Box-Muller FP32 Gaussian RNG (clock64)
+
+[full | cuda_core | fp32] FAIL(max_abs_err=4.832132E-05)
+  shape=N=16777216  grid=1152  block=256  active_sm=36/36
+  median_us=164.736  smem_hw_cycles=0.0  ncu_cycles_max=312614.0
+  gflops=814.7444  gbps=407.3722  sass_tc=0  ncu_dram_pct=87.18
+  max_abs_err=4.832132E-05  notes=Box-Muller FP32 Gaussian RNG (CUDA Core + SFU log/sqrt/cos)

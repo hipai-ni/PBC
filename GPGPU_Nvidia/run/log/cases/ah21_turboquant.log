@@ -1,0 +1,16 @@
+case: ah21_turboquant
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=N=512,D=8,reps=128  grid=1  block=512  active_sm=1/36
+  median_us=46.4  smem_hw_cycles=105123.0  ncu_cycles_max=
+  gflops=0.0  gbps=90.3945  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident INT32 TurboQuant (transposed zero-bank-conflict, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=N=2097152,D=8  grid=1152  block=256  active_sm=36/36
+  median_us=364.864  smem_hw_cycles=0.0  ncu_cycles_max=894698.0
+  gflops=0.0  gbps=367.8569  sass_tc=0  ncu_dram_pct=78.88
+  max_abs_err=0.0  notes=INT32 LCG + floor_log2 + quantize matching ah21_turboquant.c (INT32 CUDA Core)

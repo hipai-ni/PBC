@@ -1,0 +1,16 @@
+case: cw06_bfs
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=B=128,V=64,E=250,reps=32  grid=1  block=128  active_sm=1/36
+  median_us=508.64  smem_hw_cycles=1399951.0  ncu_cycles_max=
+  gflops=2.5286  gbps=2.2052  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident CSR BFS (transposed zero-bank-conflict, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=B=32768,V=64,E=250  grid=128  block=256  active_sm=36/36
+  median_us=156.224  smem_hw_cycles=0.0  ncu_cycles_max=417369.0
+  gflops=65.8615  gbps=55.3821  sass_tc=0  ncu_dram_pct=11.42
+  max_abs_err=0.0  notes=batched exact CSR BFS; 1 thread per traversal task

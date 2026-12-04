@@ -1,0 +1,10 @@
+
+        SystemC 2.3.4-Accellera --- redacted redacted
+        Copyright (c) 1996-2022 by all Contributors,
+        ALL RIGHTS RESERVED
+test_l1_compute_upc: DATA_DISTRIBUTION=0 (linear)
+out[16]: 56881234 56891234 568a1234 568b1234 568c1234 568d1234 568e1234 568f1234 56901234 56911234 56921234 56931234 56941234 56951234 56961234 56971234
+cycle dut: 156
+test_l1_compute_upc: PASS
+
+Info: /OSCI/SystemC: Simulation stopped by user.

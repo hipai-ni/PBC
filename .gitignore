@@ -1,0 +1,10 @@
+GPGPU_Nvidia/run/build/
+GPGPU_AMD/run/build/
+__pycache__/
+*.pyc
+*.obj
+*.o
+*.exe
+*.exp
+*.lib
+*.pdb

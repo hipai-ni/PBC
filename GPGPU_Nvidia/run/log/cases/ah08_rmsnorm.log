@@ -1,0 +1,16 @@
+case: ah08_rmsnorm
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=rows=16,cols=256,REPS=64(SMEM)  grid=1  block=512  active_sm=1/36
+  median_us=37.024  smem_hw_cycles=36800.0  ncu_cycles_max=
+  gflops=28.3215  gbps=56.643  sass_tc=0  ncu_dram_pct=
+  max_abs_err=2.384186E-07  notes=pure in-SMEM/LDS clock64 FP32 RMSNorm (1 SM/CU)
+
+[full | cuda_core | fp32] PASS
+  shape=rows=4096,cols=4096  grid=1152  block=256  active_sm=36/36
+  median_us=353.52  smem_hw_cycles=0.0  ncu_cycles_max=757497.0
+  gflops=189.8768  gbps=379.7073  sass_tc=0  ncu_dram_pct=87.82
+  max_abs_err=0.0  notes=warp-shuffle + block-reduce FP32 CUDA Core + SFU sqrt

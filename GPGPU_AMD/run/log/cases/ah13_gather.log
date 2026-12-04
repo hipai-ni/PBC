@@ -1,0 +1,14 @@
+case: ah13_gather
+suite: aihot_fp32
+device: AMD Radeon RX 9060 XT (RDNA 4 / gfx1200)
+toolchain: ROCm 7.14.0 (gfx1200), hipBLAS/rocBLAS
+
+[smem | hip_core | fp32] PASS
+  work=262144.0 item  grid=1  block=1024  active_cu=2/32
+  elapsed_ms=0.03195  cycles_per_work=0.07187271118164062  cycles_source=smem-clk64
+  evidence=ISA_WMMA=0; prop=2740MHz; BW=67GB/s  max_abs_err=0.0
+
+[full | hip_core | fp32] PASS
+  work=16777216.0 item  grid=1024  block=256  active_cu=32/32
+  elapsed_ms=0.48414999999999997  cycles_per_work=0.08553118646144867  cycles_source=hw-sclk
+  evidence=ISA_WMMA=0; live=2964MHz; BW=277GB/s  max_abs_err=0.0

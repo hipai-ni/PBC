@@ -1,0 +1,16 @@
+case: cw03_relu
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=N=4096,reps=64  grid=1  block=1024  active_sm=1/36
+  median_us=30.928  smem_hw_cycles=18323.0  ncu_cycles_max=
+  gflops=8.4759  gbps=67.8076  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=in-SMEM/LDS pure compute (grid=1, block=512, 64 reps, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=N=8388608  grid=1152  block=256  active_sm=36/36
+  median_us=178.368  smem_hw_cycles=0.0  ncu_cycles_max=304541.0
+  gflops=47.0298  gbps=376.2383  sass_tc=0  ncu_dram_pct=91.24
+  max_abs_err=0.0  notes=int4 vectorized grid-stride; signed INT32 ReLU

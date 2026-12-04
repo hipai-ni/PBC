@@ -1,0 +1,19 @@
+case: ah34_mla_decode
+suite: aihot_fp32
+device: AMD Radeon RX 9060 XT (RDNA 4 / gfx1200)
+toolchain: ROCm 7.14.0 (gfx1200), hipBLAS/rocBLAS
+
+[full | hip_core | fp32] PASS
+  work=1217208320.0 product  grid=multi  block=multi  active_cu=32/32
+  elapsed_ms=22.066319500000002  cycles_per_work=0.05582499765529043  cycles_source=hw-sclk
+  evidence=ISA_WMMA=0; live=3079MHz; 0.11TF/s  max_abs_err=2.551824E-07
+
+[full | hipblas_fp32 | fp32] PASS
+  work=1217208320.0 product  grid=multi_lib  block=multi  active_cu=32/32
+  elapsed_ms=1.82954  cycles_per_work=0.004628504864311147  cycles_source=hw-sclk
+  evidence=ISA_WMMA=lib_external; live=3079MHz; BW=64GB/s; 1.33TF/s  max_abs_err=2.551824E-07
+
+[full | hipblas_fp16_wmma | fp16_tc+fp32_norm_sm] PASS
+  work=1217208320.0 product  grid=multi_lib  block=multi  active_cu=32/32
+  elapsed_ms=0.6775800000000001  cycles_per_work=0.0015347995485275685  cycles_source=hw-sclk
+  evidence=ISA_WMMA=lib_external; live=2757MHz; BW=173GB/s; 3.59TF/s  max_abs_err=1.783669E-05

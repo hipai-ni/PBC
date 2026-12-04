@@ -1,0 +1,16 @@
+case: cw38_gauss_elim
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=B=256,4x4,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=93.504  smem_hw_cycles=190612.5  ncu_cycles_max=
+  gflops=17.1718  gbps=17.5222  sass_tc=0  ncu_dram_pct=
+  max_abs_err=5.960464E-08  notes=in-SMEM/LDS pure compute (grid=1, block=256, 64 reps, 25KB SMEM, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=B=65536,4x4  grid=512  block=128  active_sm=36/36
+  median_us=16.992  smem_hw_cycles=0.0  ncu_cycles_max=42441.0
+  gflops=377.9736  gbps=385.6874  sass_tc=0  ncu_dram_pct=72.12
+  max_abs_err=5.960464E-08  notes=batched 4x4 Gauss-Jordan with partial pivoting (1 thread/system); FP32 CUDA/HIP portable

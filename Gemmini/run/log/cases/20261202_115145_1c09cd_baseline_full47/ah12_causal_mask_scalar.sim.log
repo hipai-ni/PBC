@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah12_causal_mask
+MODE=rocket_scalar
+SCALE=16x16 FP32 causal mask (upper=-inf exact check)
+WORK_UNIT=item
+WORK_COUNT=256
+CYCLES=2291
+INSTRET=1592
+E2E_CYCLES=2291
+E2E_INSTRET=1592
+CYCLES_PER_WORK_X1000=8949
+E2E_CYCLES_PER_WORK_X1000=8949
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/aihot_fp32/ah12_causal_mask/ah12_causal_mask.c on Rocket RV64GC FPU
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

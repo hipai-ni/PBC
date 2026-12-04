@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah22_gaussian
+MODE=rocket_scalar
+SCALE=N=64 FP32 Box-Muller Gaussian
+WORK_UNIT=item
+WORK_COUNT=64
+CYCLES=28118
+INSTRET=14883
+E2E_CYCLES=28118
+E2E_INSTRET=14883
+CYCLES_PER_WORK_X1000=439343
+E2E_CYCLES_PER_WORK_X1000=439343
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/aihot_fp32/ah22_gaussian/ah22_gaussian.c on Rocket RV64GC FPU (libm tol=5e-5)
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

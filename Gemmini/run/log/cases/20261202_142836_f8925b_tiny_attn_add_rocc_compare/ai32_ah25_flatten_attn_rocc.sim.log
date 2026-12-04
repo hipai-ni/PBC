@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ai32_ah25_flatten_attn
+MODE=gemmini_rocc
+SCALE=2x2 INT32 shift-attention
+WORK_UNIT=item
+WORK_COUNT=4
+CYCLES=469
+INSTRET=118
+E2E_CYCLES=3061
+E2E_INSTRET=2422
+CYCLES_PER_WORK_X1000=117250
+E2E_CYCLES_PER_WORK_X1000=765250
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=QK^T only on Gemmini (exact INT8); E2E includes packing, scoring, original shift normalization and Rocket PV
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

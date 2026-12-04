@@ -1,0 +1,14 @@
+case: cw38_gauss_elim
+suite: case_world
+device: AMD Radeon RX 9060 XT (RDNA 4 / gfx1200)
+toolchain: ROCm 7.14.0 (gfx1200), hipBLAS/rocBLAS
+
+[smem | hip_core | fp32] PASS
+  work=16384.0 system  grid=1  block=256  active_cu=2/32
+  elapsed_ms=0.20980000000000001  cycles_per_work=28.215179443359375  cycles_source=smem-clk64
+  evidence=ISA_WMMA=0; prop=2740MHz  max_abs_err=5.960464E-08
+
+[full | hip_core | fp32] PASS
+  work=65536.0 system  grid=512  block=128  active_cu=32/32
+  elapsed_ms=0.09384999999999999  cycles_per_work=3.9483018493652344  cycles_source=hw-sclk
+  evidence=ISA_WMMA=0; live=2757MHz; BW=70GB/s  max_abs_err=5.960464E-08

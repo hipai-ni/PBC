@@ -1,0 +1,25 @@
+{
+  "run_id": "20261203_165347_ce8cba_normalized_bp_retry",
+  "build_only": false,
+  "case_source_commit": "9280d2e",
+  "records": [
+    {
+      "case_id": "ah24_bp_m64",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 524288,
+      "work_unit": "MAC",
+      "cycles": 5666,
+      "e2e_cycles": 209398,
+      "sim_log": "ah24_bp_m64_rocc.sim.log",
+      "log_sha256": "df19f404586c4d55a4d59e826105676f4d4615d4f2e831db520373938d78c66f",
+      "sim_wall_s": 2359.67,
+      "cflags": [
+        "-DBP_DIM=64"
+      ]
+    }
+  ],
+  "source_bundle_sha256": "2599e67e71c3bb81b30074f2461d38a5c026c638e39a519224a0400245dfac81",
+  "simulator_config": "GemminiRocketConfig",
+  "sim_bin_sha256": "719bd95a3f47fe779cb94a5041def849e932753910a1c1c6c607d7ad69e36d3d"
+}

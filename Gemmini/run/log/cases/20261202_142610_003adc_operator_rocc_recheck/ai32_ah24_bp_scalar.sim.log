@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ai32_ah24_bp
+MODE=rocket_scalar
+SCALE=M=1 K=1 N=1 FP32 backpropagation
+WORK_UNIT=MAC
+WORK_COUNT=2
+CYCLES=230
+INSTRET=78
+E2E_CYCLES=230
+E2E_INSTRET=78
+CYCLES_PER_WORK_X1000=115000
+E2E_CYCLES_PER_WORK_X1000=115000
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=Original FP32 inputs with same-source bp_kernel on Rocket RV64GC
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

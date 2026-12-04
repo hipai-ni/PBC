@@ -1,0 +1,16 @@
+case: ah20_topk
+suite: aihot_fp32
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=rows=256,cols=16,K=8,reps=128  grid=1  block=512  active_sm=1/36
+  median_us=94.88  smem_hw_cycles=241356.0  ncu_cycles_max=
+  gflops=5.5258  gbps=44.2064  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident row-wise top-K (transposed zero-bank-conflict, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=rows=4096,cols=4096,K=8  grid=1152  block=128  active_sm=36/36
+  median_us=1912.688  smem_hw_cycles=0.0  ncu_cycles_max=5248888.0
+  gflops=8.7715  gbps=35.2232  sass_tc=0  ncu_dram_pct=7.57
+  max_abs_err=0.0  notes=per-thread local top-K + shared-mem merge tree with exact tie break (CUDA Core)

@@ -1,0 +1,16 @@
+case: cw01_narcissus
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | int32] PASS
+  shape=B=256,range=[100,999],reps=16  grid=1  block=256  active_sm=1/36
+  median_us=164.464  smem_hw_cycles=443156.0  ncu_cycles_max=
+  gflops=201.7317  gbps=1.0958  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident 3-digit Armstrong search (transposed zero-bank-conflict, clock64)
+
+[full | cuda_core | int32] PASS
+  shape=B=65536,range=[100,999]  grid=256  block=256  active_sm=36/36
+  median_us=53.776  smem_hw_cycles=0.0  ncu_cycles_max=139707.0
+  gflops=9871.3479  gbps=53.6221  sass_tc=0  ncu_dram_pct=2.32
+  max_abs_err=0.0  notes=batched 3-digit Armstrong search; 1 thread per task

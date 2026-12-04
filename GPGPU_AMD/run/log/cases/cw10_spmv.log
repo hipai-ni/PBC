@@ -1,0 +1,14 @@
+case: cw10_spmv
+suite: case_world
+device: AMD Radeon RX 9060 XT (RDNA 4 / gfx1200)
+toolchain: ROCm 7.14.0 (gfx1200), hipBLAS/rocBLAS
+
+[smem | hip_core | int32] PASS
+  work=491520.0 nnz  grid=1  block=256  active_cu=2/32
+  elapsed_ms=0.2394  cycles_per_work=1.1055887858072917  cycles_source=smem-clk64
+  evidence=ISA_WMMA=0; live=2757MHz; BW=26GB/s  max_abs_err=0.0
+
+[full | hip_core | int32] PASS
+  work=3932160.0 nnz  grid=1024  block=256  active_cu=32/32
+  elapsed_ms=0.25730000000000003  cycles_per_work=0.1804116643269857  cycles_source=hw-sclk
+  evidence=ISA_WMMA=0; live=2757MHz; BW=192GB/s  max_abs_err=0.0

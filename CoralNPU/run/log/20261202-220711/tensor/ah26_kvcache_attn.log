@@ -1,0 +1,9 @@
+
+        SystemC 2.3.4-Accellera --- redacted redacted
+        Copyright (c) 1996-2022 by all Contributors,
+        ALL RIGHTS RESERVED
+cycle dut 49
+O=2,4
+PASS ah26_kvcache_attn
+
+Info: /OSCI/SystemC: Simulation stopped by user.

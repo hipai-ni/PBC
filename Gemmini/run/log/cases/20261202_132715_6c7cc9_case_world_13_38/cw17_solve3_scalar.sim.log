@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw17_solve3
+MODE=rocket_scalar
+SCALE=3x3 FP32 pivoted linear system
+WORK_UNIT=system
+WORK_COUNT=1
+CYCLES=1358
+INSTRET=602
+E2E_CYCLES=1358
+E2E_INSTRET=602
+CYCLES_PER_WORK_X1000=1358000
+E2E_CYCLES_PER_WORK_X1000=1358000
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=default CaseWorld frame; status and known three-component solution
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

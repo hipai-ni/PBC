@@ -1,0 +1,16 @@
+case: cw16_lsq_linear
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=Batch=256,N=16,reps=64  grid=1  block=256  active_sm=1/36
+  median_us=22.976  smem_hw_cycles=36548.0  ncu_cycles_max=
+  gflops=75.5877  gbps=96.9805  sass_tc=0  ncu_dram_pct=
+  max_abs_err=3.576279E-07  notes=smem-resident least-squares linear fit (transposed zero-bank-conflict, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=Batch=65536,N=64  grid=256  block=256  active_sm=36/36
+  median_us=105.616  smem_hw_cycles=0.0  ncu_cycles_max=283606.0
+  gflops=244.4817  gbps=322.6663  sass_tc=0  ncu_dram_pct=70.08
+  max_abs_err=2.384186E-07  notes=Batched ordinary least-squares linear fit FP32; 1 thread per fit

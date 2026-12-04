@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw18_warpAffine
+MODE=rocket_scalar
+SCALE=4x4 to 4x4 FP32 bilinear affine warp
+WORK_UNIT=pixel
+WORK_COUNT=16
+CYCLES=1926
+INSTRET=1096
+E2E_CYCLES=1926
+E2E_INSTRET=1096
+CYCLES_PER_WORK_X1000=120375
+E2E_CYCLES_PER_WORK_X1000=120375
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=default CaseWorld frame; affine ramp and zero border
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

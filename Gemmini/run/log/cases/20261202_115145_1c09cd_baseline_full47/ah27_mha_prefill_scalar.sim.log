@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=ah27_mha_prefill
+MODE=rocket_scalar
+SCALE=S8/D32/H2 FP32 MHA Prefill (35072 product)
+WORK_UNIT=product
+WORK_COUNT=35072
+CYCLES=312659
+INSTRET=215081
+E2E_CYCLES=312659
+E2E_INSTRET=215081
+CYCLES_PER_WORK_X1000=8914
+E2E_CYCLES_PER_WORK_X1000=8914
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source ah27_mha_prefill.c on Rocket RV64GC FPU (verified Y + K_cache + V_cache)
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

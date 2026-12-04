@@ -1,0 +1,21 @@
+GEMMINI_REPORT_BEGIN
+CASE_ID=cw07_dfs
+MODE=rocket_scalar
+SCALE=INT32 CSR DFS (4 vertices, 4 edges, start=0)
+WORK_UNIT=edge
+WORK_COUNT=4
+CYCLES=999
+INSTRET=473
+E2E_CYCLES=999
+E2E_INSTRET=473
+CYCLES_PER_WORK_X1000=249750
+E2E_CYCLES_PER_WORK_X1000=249750
+MISMATCH=0
+NAN_OR_INF=0
+MAX_ABS_ERR_E6=0
+NOTE=same-source app/case_world/07_DFS/cw07_DFS.c on Rocket RV64GC
+STATUS=PASS
+GEMMINI_REPORT_END
+GEMMINI_CASE_PASS
+[UART] UART0 is here (stdin/stdout).
+- /home/benchmark_software/chipyard_bak/sims/verilator/generated-src/chipyard.harness.TestHarness.GemminiRocketConfig/gen-collateral/TestDriver.v:158: Verilog $finish

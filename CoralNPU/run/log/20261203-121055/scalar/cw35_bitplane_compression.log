@@ -1,0 +1,10 @@
+
+        SystemC 2.3.4-Accellera --- redacted redacted
+        Copyright (c) 1996-2022 by all Contributors,
+        ALL RIGHTS RESERVED
+LAT bpc_dbx cycles=628
+dbx: 1 1 0 14
+nzero=1 xor=14
+bitplane_compression: PASS
+
+Info: /OSCI/SystemC: Simulation stopped by user.

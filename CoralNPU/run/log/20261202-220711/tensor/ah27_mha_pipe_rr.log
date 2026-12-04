@@ -1,0 +1,8 @@
+
+        SystemC 2.3.4-Accellera --- redacted redacted
+        Copyright (c) 1996-2022 by all Contributors,
+        ALL RIGHTS RESERVED
+ah27_pipe y0=1 y31=1 sum0=-4 errors=0
+cycle dut 569485
+ah27_pipe: PASS
+SIM_EXIT 0

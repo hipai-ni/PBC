@@ -1,0 +1,26 @@
+{
+  "run_id": "20261203_163659_51b787_normalized_scaling",
+  "build_only": false,
+  "case_source_commit": "9280d2e",
+  "records": [
+    {
+      "case_id": "ah02_scaling_onchip",
+      "mode": "rocc",
+      "status": "PASS",
+      "work_count": 960,
+      "work_unit": "item",
+      "cycles": 1071,
+      "e2e_cycles": 32760,
+      "sim_log": "ah02_scaling_onchip_rocc.sim.log",
+      "log_sha256": "ad33c6265889107715a27780cf1fa07f43ce79d644940e142e3c0bee43b644c3",
+      "sim_wall_s": 1108.62,
+      "cflags": [
+        "-DONCHIP_REDUCE=0",
+        "-DONCHIP_SCALING=1"
+      ]
+    }
+  ],
+  "source_bundle_sha256": "b6b4c46bd545cce82d7bff433105d42b919519fb6d47d03b7f3338988d551778",
+  "simulator_config": "GemminiRocketConfig",
+  "sim_bin_sha256": "719bd95a3f47fe779cb94a5041def849e932753910a1c1c6c607d7ad69e36d3d"
+}

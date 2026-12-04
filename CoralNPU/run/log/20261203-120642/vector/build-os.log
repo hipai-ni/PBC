@@ -1,0 +1,17 @@
+WARNING: Option 'experimental_downloader_config' is deprecated: Use --downloader_config instead
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --copt has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //examples/run_coral:cw13_dgeev (0 packages loaded, 0 targets configured)
+Analyzing: target //examples/run_coral:cw13_dgeev (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //examples/run_coral:cw13_dgeev (0 packages loaded, 663 targets configured).
+INFO: Found 1 target...
+Target //examples/run_coral:cw13_dgeev up-to-date:
+  bazel-bin/examples/run_coral/cw13_dgeev.elf
+  bazel-bin/examples/run_coral/cw13_dgeev.bin
+  bazel-bin/examples/run_coral/cw13_dgeev.vmem
+INFO: Elapsed time: 0.521s, Critical Path: 0.21s
+INFO: 11 processes: 11 action cache hit, 1 internal, 10 linux-sandbox.
+INFO: Build completed successfully, 11 total actions

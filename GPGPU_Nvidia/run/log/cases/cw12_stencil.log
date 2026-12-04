@@ -1,0 +1,16 @@
+case: cw12_stencil
+suite: case_world
+device: NVIDIA GeForce RTX 5060 Ti (sm_120)
+toolchain: Driver 610.88, CUDA 12.9 (V12.9.41), ncu
+
+[smem | cuda_core | fp32] PASS
+  shape=H=64,W=64,reps=128  grid=1  block=1024  active_sm=1/36
+  median_us=78.496  smem_hw_cycles=200236.0  ncu_cycles_max=
+  gflops=33.3958  gbps=53.4333  sass_tc=0  ncu_dram_pct=
+  max_abs_err=0.0  notes=smem-resident 2D 5-point Jacobi stencil (+1 pad, clock64)
+
+[full | cuda_core | fp32] PASS
+  shape=H=4096,W=4096  grid=1152  block=256  active_sm=36/36
+  median_us=376.064  smem_hw_cycles=0.0  ncu_cycles_max=900847.0
+  gflops=223.0633  gbps=356.9013  sass_tc=0  ncu_dram_pct=80.33
+  max_abs_err=0.0  notes=2D 5-point FP32 Jacobi stencil; coalesced grid-stride
